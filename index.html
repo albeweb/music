@@ -15,7 +15,7 @@
 <link rel="preload" as="font" type="font/woff2" href="Geist-Bold.woff2" crossorigin>
 
 <style>
-/* ============ ШРИФТЫ GEIST (как в исходнике) ============ */
+/* ============ ШРИФТЫ GEIST ============ */
 @font-face{font-family:'Geist';src:url('Geist-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Geist';src:url('Geist-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'Geist';src:url('Geist-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
@@ -43,6 +43,8 @@ img,iframe,video{max-width:100%;display:block}
     --bounce:cubic-bezier(0.34,1.56,0.64,1);
     --smooth:cubic-bezier(0.2,0.8,0.2,1);
     --font-main:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --dock-height:64px;
+    --dock-bottom:16px;
 }
 
 ::-webkit-scrollbar{width:6px;height:6px}
@@ -50,8 +52,7 @@ img,iframe,video{max-width:100%;display:block}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#FC3C44,#1DB954);border-radius:10px}
 *{scrollbar-width:thin;scrollbar-color:#FC3C44 #0b0716}
 
-/* Якоря — отступ под фиксированную шапку */
-#hero,#player,#discography,#copyright-free,#radio,#about,#faq,#platforms{scroll-margin-top:90px}
+#hero,#player,#discography,#copyright-free,#radio,#about,#faq,#platforms{scroll-margin-top:20px}
 
 .accent{
     background:linear-gradient(135deg,#FF3A01 0%,#1DB954 100%);
@@ -74,137 +75,8 @@ img,iframe,video{max-width:100%;display:block}
 .btn-green:hover{background:#17a047;border-color:#17a047;transform:translateY(-3px);box-shadow:0 8px 30px rgba(29,185,84,.5)}
 .btn-gradient{background:linear-gradient(135deg,#FF3A01,#1DB954);color:#fff;border:none;box-shadow:0 4px 20px rgba(255,58,1,.35)}
 .btn-gradient:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(29,185,84,.45);filter:brightness(1.08)}
-.btn-heart{
-    background:transparent;border:2px solid transparent;
-    background-image:linear-gradient(#000,#000),linear-gradient(135deg,var(--red),var(--green));
-    background-origin:border-box;background-clip:padding-box,border-box;
-    color:#fff;padding:8px 18px;min-height:auto;font-size:14px;font-weight:500;
-}
-.btn-heart:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(252,60,68,.35)}
 .btn-full{width:100%}
 .btn-disabled{opacity:.4;pointer-events:none}
-
-/* ============ ШАПКА С МЕНЮ ============ */
-.header{
-    position:fixed;top:0;left:0;width:100%;z-index:100;
-    background:rgba(5,3,12,.7);
-    backdrop-filter:blur(20px) saturate(140%);
-    -webkit-backdrop-filter:blur(20px) saturate(140%);
-    border-bottom:1px solid rgba(255,255,255,.08);
-    transition:background .3s ease, border-color .3s ease;
-}
-.header.scrolled{
-    background:rgba(5,3,12,.88);
-    border-bottom-color:rgba(255,255,255,.14);
-}
-.header-inner{
-    max-width:1600px;margin:0 auto;
-    padding:0 40px;
-    height:72px;
-    display:flex;align-items:center;
-    gap:20px;
-}
-.header-logo{
-    font-family:var(--font-main);font-weight:700;
-    font-size:20px;letter-spacing:.1em;
-    text-decoration:none;white-space:nowrap;flex-shrink:0;
-    background:linear-gradient(135deg,#fff 0%,#a8a8a8 100%);
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:transparent;
-    transition:opacity .3s ease;
-}
-.header-logo:hover{opacity:.8}
-.header-nav{
-    flex:1;display:flex;align-items:center;justify-content:center;
-    gap:2px;
-}
-.header-nav a{
-    padding:8px 14px;
-    color:rgba(255,255,255,.7);
-    text-decoration:none;
-    font-family:var(--font-main);font-size:14px;font-weight:500;
-    border-radius:10px;
-    transition:all .2s ease;
-    white-space:nowrap;
-    position:relative;
-}
-.header-nav a:hover{
-    color:#fff;
-    background:rgba(255,255,255,.08);
-}
-.header-nav a:active{transform:scale(.96)}
-.header-actions{
-    display:flex;align-items:center;gap:10px;
-    flex-shrink:0;
-}
-.header-social-icon{
-    width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;
-    color:#fff;font-size:16px;text-decoration:none;
-    border-radius:10px;transition:all .3s ease;
-    background:rgba(255,255,255,.05);
-}
-.header-social-icon:hover{
-    transform:translateY(-2px);
-    color:var(--green);
-    background:rgba(29,185,84,.15);
-    box-shadow:0 0 20px rgba(29,185,84,.3);
-}
-.hamburger{
-    display:none;
-    background:none;border:none;cursor:pointer;
-    padding:0;width:40px;height:40px;
-    flex-direction:column;gap:5px;
-    align-items:center;justify-content:center;
-    border-radius:10px;
-    transition:background .2s ease;
-}
-.hamburger:hover{background:rgba(255,255,255,.08)}
-.hamburger span{
-    display:block;width:22px;height:2px;
-    background:#fff;border-radius:2px;
-    transition:all .3s var(--bounce);
-    transform-origin:center;
-}
-.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.hamburger.active span:nth-child(2){opacity:0;transform:scaleX(0)}
-.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-
-@media(max-width:1400px){.header-inner{padding:0 30px;height:68px}}
-@media(max-width:1100px){
-    .header-nav{
-        position:fixed;top:68px;left:0;right:0;
-        flex-direction:column;align-items:stretch;justify-content:flex-start;
-        gap:4px;padding:12px 20px 20px;
-        background:rgba(5,3,12,.97);
-        backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-        border-bottom:1px solid rgba(255,255,255,.1);
-        transform:translateY(-15px);opacity:0;
-        pointer-events:none;
-        transition:transform .35s var(--bounce), opacity .25s ease;
-        max-height:calc(100vh - 68px);overflow-y:auto;
-    }
-    .header-nav.open{
-        transform:translateY(0);opacity:1;
-        pointer-events:auto;
-    }
-    .header-nav a{
-        padding:14px 16px;
-        font-size:15px;
-        text-align:left;
-        border-radius:12px;
-    }
-    .hamburger{display:flex}
-    .header-support span{display:none}
-    .header-support{padding:9px 12px;font-size:14px}
-    .header-social-icon{width:34px;height:34px;font-size:15px}
-}
-@media(max-width:576px){
-    .header-inner{padding:0 16px;height:64px}
-    .header-logo{font-size:17px;letter-spacing:.08em}
-    .header-nav{top:64px;max-height:calc(100vh - 64px)}
-    .header-actions{gap:8px}
-    .header-social-icon{width:32px;height:32px;font-size:14px}
-}
 
 /* ============ ЗВУКОВАЯ ВОЛНА ============ */
 #audiowave{
@@ -213,39 +85,122 @@ img,iframe,video{max-width:100%;display:block}
     will-change:transform;transform:translateZ(0);
 }
 
-/* ============ БОКОВАЯ НАВИГАЦИЯ ============ */
-.track-progress{
-    position:fixed;right:20px;top:50%;transform:translateY(-50%);
-    z-index:60;display:flex;flex-direction:column;gap:12px;
-    padding:16px 12px;background:rgba(0,0,0,.55);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border-radius:30px;border:1px solid rgba(255,255,255,.1);
+/* ============ DOCK — ПЛАВАЮЩЕЕ МЕНЮ ВНИЗУ ============ */
+.dock{
+    position:fixed;
+    left:50%;bottom:var(--dock-bottom);
+    transform:translateX(-50%);
+    z-index:1000;
+    display:flex;align-items:center;justify-content:center;
+    gap:2px;
+    padding:8px;
+    background:rgba(15,12,30,.85);
+    backdrop-filter:blur(28px) saturate(180%);
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:22px;
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.7),
+        0 0 0 1px rgba(255,255,255,.04),
+        inset 0 1px 0 rgba(255,255,255,.12),
+        0 0 60px rgba(29,185,84,.12);
+    transition:transform .35s var(--bounce), box-shadow .35s ease;
+    max-width:calc(100vw - 20px);
+    overflow-x:auto;
+    overflow-y:hidden;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
 }
-.track-dot{
-    width:8px;height:8px;border-radius:50%;
-    background:rgba(255,255,255,.3);
-    transition:all .35s var(--bounce);
-    position:relative;cursor:pointer;border:0;padding:0;
+.dock::-webkit-scrollbar{display:none}
+
+.dock-item{
+    position:relative;
+    width:60px;height:58px;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    gap:4px;
+    padding:6px 4px;
+    text-decoration:none;
+    color:rgba(255,255,255,.72);
+    border-radius:14px;
+    transition:all .3s var(--bounce);
+    flex-shrink:0;
+    -webkit-tap-highlight-color:transparent;
 }
-.track-dot:hover{background:rgba(255,255,255,.7);transform:scale(1.2)}
-.track-dot.active{
-    background:linear-gradient(135deg,#FF3A01,#1DB954);
-    box-shadow:0 0 14px rgba(29,185,84,.7);
-    transform:scale(1.5);
+.dock-item i{
+    font-size:19px;
+    line-height:1;
+    transition:transform .3s var(--bounce), color .3s ease;
 }
-.track-dot::after{
-    content:attr(data-label);
-    position:absolute;right:24px;top:50%;
-    transform:translateY(-50%) translateX(6px);
-    background:rgba(0,0,0,.92);color:#fff;
-    padding:5px 12px;border-radius:8px;
-    font-size:11px;font-family:var(--font-main);font-weight:500;
-    white-space:nowrap;opacity:0;pointer-events:none;
-    transition:opacity .3s ease,transform .3s var(--bounce);
-    border:1px solid rgba(255,255,255,.1);
+.dock-label{
+    font-family:var(--font-main);
+    font-size:9px;
+    font-weight:500;
+    line-height:1;
+    letter-spacing:.02em;
+    text-align:center;
+    max-width:100%;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    opacity:.85;
+    transition:opacity .25s ease;
 }
-.track-dot:hover::after{opacity:1;transform:translateY(-50%) translateX(0)}
-@media(max-width:992px){.track-progress{display:none}}
+.dock-item:hover{
+    color:#fff;
+    background:rgba(255,255,255,.08);
+    transform:translateY(-3px);
+}
+.dock-item:hover i{transform:scale(1.15)}
+.dock-item:hover .dock-label{opacity:1}
+.dock-item.active{
+    color:#fff;
+    background:linear-gradient(135deg,rgba(255,58,1,.32),rgba(29,185,84,.32));
+    box-shadow:
+        0 0 0 1px rgba(29,185,84,.5),
+        0 8px 24px rgba(29,185,84,.35),
+        inset 0 1px 0 rgba(255,255,255,.15);
+    transform:translateY(-2px);
+}
+.dock-item.active i{
+    color:#fff;
+    text-shadow:0 0 12px rgba(29,185,84,.9), 0 0 4px rgba(255,255,255,.4);
+}
+.dock-item.active .dock-label{opacity:1;color:#fff}
+.dock-item.active::after{
+    content:'';
+    position:absolute;
+    bottom:2px;left:50%;
+    transform:translateX(-50%);
+    width:22px;height:2px;
+    border-radius:2px;
+    background:linear-gradient(90deg,#FF3A01,#1DB954);
+    box-shadow:0 0 12px rgba(29,185,84,.95);
+}
+
+/* Планшет */
+@media(max-width:900px){
+    .dock{padding:7px;gap:2px}
+    .dock-item{width:54px;height:54px;gap:3px;padding:5px 3px}
+    .dock-item i{font-size:17px}
+    .dock-label{font-size:8.5px}
+}
+
+/* Мобильный */
+@media(max-width:640px){
+    :root{--dock-height:52px;--dock-bottom:12px}
+    .dock{padding:6px;gap:1px;border-radius:18px}
+    .dock-item{width:46px;height:48px;gap:3px;padding:5px 2px;border-radius:12px}
+    .dock-item i{font-size:16px}
+    .dock-label{font-size:7.5px}
+    .dock-item.active::after{width:18px;height:2px;bottom:1px}
+}
+
+@media(max-width:420px){
+    .dock-item{width:42px;height:46px}
+    .dock-item i{font-size:15px}
+    .dock-label{font-size:7px}
+}
 
 /* ============ 3D REVEAL ============ */
 [data-reveal]{
@@ -310,17 +265,19 @@ img,iframe,video{max-width:100%;display:block}
 .track-eyebrow-sep{color:rgba(255,255,255,.35)}
 .track-eyebrow-label{color:#fff;font-weight:500}
 .track-eyebrow i{font-size:11px;color:var(--green)}
+@media(max-width:480px){
+    .track-eyebrow{font-size:10px;padding:6px 12px;letter-spacing:.18em;margin-bottom:14px;gap:8px}
+}
 
 /* ============ HERO ============ */
 .main-content{
     min-height:auto;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;
-    width:100%;position:relative;z-index:20;transition:all .5s ease;margin-top:0;padding-top:30vh;
+    width:100%;position:relative;z-index:20;transition:all .5s ease;margin-top:0;padding-top:20vh;
 }
 .logo-container{
     position:relative;display:flex;justify-content:center;align-items:center;
-    margin-top:10vh;margin-bottom:6vh;
+    margin-top:8vh;margin-bottom:5vh;
     transition:all .5s cubic-bezier(.4,0,.2,1);
-    transform:translateY(-130px);
     width:100%;
 }
 .main-logo{
@@ -331,27 +288,29 @@ img,iframe,video{max-width:100%;display:block}
     position:relative;transition:all .5s cubic-bezier(.4,0,.2,1);
     text-shadow:0 0 50px rgba(255,58,0,.4), 0 4px 100px rgba(29,185,84,.3);
 }
-.header.scrolled~.content-wrapper .main-content .logo-container{opacity:0;transform:translateY(-230px) scale(.3);pointer-events:none}
-.header.scrolled~.content-wrapper .main-content .main-logo{opacity:0;transform:scale(.3)}
+.logo-hidden .logo-container{opacity:0;transform:translateY(-100px) scale(.4);pointer-events:none}
+.logo-hidden .main-logo{opacity:0;transform:scale(.3)}
 
 .text-sticky-container{position:relative;width:100%;height:300vh;pointer-events:none}
 .sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;width:100%;pointer-events:none}
-.text-wrapper{width:100%;max-width:1400px;padding:20px;margin:0 auto;pointer-events:none;text-align:center}
+.text-wrapper{width:100%;max-width:1400px;padding:20px;margin:0 auto;pointer-events:none}
 .text-left,.text-right{
     opacity:0;transform:translateY(30px);will-change:opacity,transform;
-    font-size:clamp(42px,8vw,110px);font-weight:700;line-height:1.05;color:#fff;
-    text-align:center;
+    font-size:clamp(37px,7vw,92px);font-weight:700;line-height:1;color:#fff;
 }
-.text-left{text-align:center}
-.text-right{text-align:center;margin-top:.15em}
+.text-left{text-align:left}
+.text-right{text-align:right;margin-top:.2em}
+
 @media(max-width:768px){
-    .text-left{text-align:center}
-    .sticky{position:static !important;height:auto !important;align-items:flex-start;justify-content:center}
+    .main-content{padding-top:12vh}
+    .logo-container{margin-top:6vh;margin-bottom:4vh}
+    .text-left{text-align:left}
+    .sticky{position:static !important;height:auto !important;align-items:flex-start}
     .main-logo{font-size:clamp(48px,18vw,110px)}
     .text-sticky-container{height:auto !important;margin-bottom:40px}
-    .text-wrapper{padding-top:120px;padding-bottom:20px}
-    .text-right{text-align:center;margin-top:.8em}
-    .text-left,.text-right{opacity:1 !important;transform:none !important;transition:none !important;font-size:clamp(28px,7vw,52px)}
+    .text-wrapper{padding-top:20px;padding-bottom:20px}
+    .text-right{text-align:left;margin-top:1em}
+    .text-left,.text-right{opacity:1 !important;transform:none !important;transition:none !important;font-size:clamp(28px,7.5vw,52px)}
 }
 
 /* ============ ВИДЕО ============ */
@@ -364,10 +323,10 @@ img,iframe,video{max-width:100%;display:block}
 .spinner{width:40px;height:40px;border:4px solid rgba(255,255,255,.3);border-top-color:#FF3A01;border-radius:50%;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ============ СЕКЦИИ (СТЕКЛЯННЫЕ) ============ */
+/* ============ СЕКЦИИ ============ */
 .additional-sections{
     width:100%;position:relative;z-index:20;
-    margin-top:80px;padding-top:30px;
+    margin-top:60px;padding-top:20px;
     display:flex;flex-direction:column;align-items:center;
     perspective:1500px;
     perspective-origin:center 40%;
@@ -386,12 +345,12 @@ img,iframe,video{max-width:100%;display:block}
     box-shadow:0 30px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);
     transform-style:preserve-3d;
 }
-@media(max-width:768px){.section-block{padding:40px 16px;border-radius:28px;width:calc(100% - 20px)}}
+@media(max-width:768px){.section-block{padding:40px 14px;border-radius:24px;width:calc(100% - 16px);margin:14px auto}}
 
 /* ============ ПЛЕЕР ============ */
-.player-section{width:100%;padding:100px 40px;position:relative;display:flex;flex-direction:column;align-items:center}
+.player-section{width:100%;padding:100px 40px 140px;position:relative;display:flex;flex-direction:column;align-items:center}
 .player-section-inner{max-width:1000px;width:100%;margin:0 auto;display:flex;flex-direction:column;align-items:center}
-.player-title{font-family:var(--font-main);font-size:clamp(32px,5vw,68px);font-weight:700;color:#fff;line-height:1.1;margin-bottom:30px;text-align:center;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.player-title{font-family:var(--font-main);font-size:clamp(32px,5vw,68px);font-weight:700;color:#fff;line-height:1.1;margin-bottom:30px;text-align:center;text-shadow:0 4px 30px rgba(0,0,0,.6);letter-spacing:-.01em}
 .genre-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px;padding:0 4px}
 .genre-tab{
     padding:8px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.18);
@@ -404,10 +363,16 @@ img,iframe,video{max-width:100%;display:block}
 .player-box{width:100%;max-width:640px;background:rgba(18,13,34,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:20px;padding:14px;border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 50px rgba(0,0,0,.5);margin-bottom:20px}
 .player-box iframe{width:100%;height:120px;border:0;border-radius:12px;display:block}
 .player-label{text-align:center;font-size:12px;color:rgba(255,255,255,.55);margin-top:10px;letter-spacing:.5px;font-family:var(--font-main)}
-@media(max-width:768px){.player-section{padding:60px 20px}.player-box{padding:10px;border-radius:16px}.player-box iframe{height:100px}.genre-tab{padding:7px 14px;font-size:11px}}
-@media(max-width:480px){.genre-tab{padding:6px 12px;font-size:10px}.player-box iframe{height:90px}}
+@media(max-width:768px){.player-section{padding:60px 14px 110px}.player-box{padding:10px;border-radius:16px}.player-box iframe{height:100px}.genre-tab{padding:7px 14px;font-size:11px}}
+@media(max-width:480px){
+    .player-section{padding:40px 10px 100px}
+    .player-title{font-size:clamp(24px,7vw,40px);margin-bottom:20px}
+    .genre-tabs{gap:5px}
+    .genre-tab{padding:6px 11px;font-size:10px}
+    .player-box iframe{height:90px}
+}
 
-/* ============ ДИСКОГРАФИЯ — КОМПАКТНАЯ (Apple Music стиль) ============ */
+/* ============ ДИСКОГРАФИЯ ============ */
 .afisha-grid-header{
     grid-column:1/-1;font-family:var(--font-main);
     font-size:clamp(40px,6vw,88px);font-weight:700;color:#fff;
@@ -424,8 +389,8 @@ img,iframe,video{max-width:100%;display:block}
     margin:0 auto;
     width:100%;
 }
-@media(max-width:1200px){.posters-grid{padding:0 20px;gap:20px 16px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
-@media(max-width:768px){.posters-grid{grid-template-columns:repeat(3,1fr);gap:16px 12px;padding:0 12px}.afisha-grid-header{font-size:clamp(32px,7vw,48px);padding:8px 0 16px 0}}
+@media(max-width:1200px){.posters-grid{padding:0 20px;gap:20px 16px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media(max-width:768px){.posters-grid{grid-template-columns:repeat(3,1fr);gap:16px 12px;padding:0 12px}.afisha-grid-header{font-size:clamp(30px,7vw,48px);padding:8px 0 16px 0}}
 @media(max-width:480px){.posters-grid{grid-template-columns:repeat(2,1fr);gap:14px 10px;padding:0 8px}}
 
 .discography-subheader{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:26px 0 8px;text-align:left;width:100%}
@@ -433,13 +398,16 @@ img,iframe,video{max-width:100%;display:block}
 .discography-subheader .sub-name{font-family:var(--font-main);font-size:clamp(14px,1.6vw,18px);font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.1em}
 .discography-subheader .sub-count{font-family:var(--font-main);font-size:10px;font-weight:700;color:#fff;padding:3px 10px;background:linear-gradient(135deg,#FF3A01,#1DB954);border-radius:20px;white-space:nowrap;letter-spacing:.05em}
 .discography-subheader .sub-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(29,185,84,.5),transparent)}
+@media(max-width:480px){
+    .discography-subheader{gap:10px;margin:18px 0 6px}
+    .discography-subheader .sub-name{font-size:12px}
+    .discography-subheader .sub-count{font-size:9px;padding:2px 8px}
+}
 
-/* --- КАРТОЧКА (Apple Music-like) --- */
 .poster-card{
     position:relative;
     background:transparent;
     border-radius:12px;
-    overflow:visible;
     display:flex;flex-direction:column;
     opacity:0;
     transform:perspective(1000px) rotateY(var(--start-angle,35deg)) translateZ(-80px) translateY(40px);
@@ -479,13 +447,8 @@ img,iframe,video{max-width:100%;display:block}
     box-shadow:0 8px 20px rgba(29,185,84,.5);
     z-index:3;
 }
-.poster-card:hover .poster-card-play{
-    opacity:1;transform:translateY(0) scale(1);
-}
-.poster-card-play:hover{
-    transform:scale(1.12) !important;
-    box-shadow:0 12px 28px rgba(29,185,84,.7);
-}
+.poster-card:hover .poster-card-play{opacity:1;transform:translateY(0) scale(1)}
+.poster-card-play:hover{transform:scale(1.12) !important;box-shadow:0 12px 28px rgba(29,185,84,.7)}
 .type-badge{
     position:absolute;top:8px;left:8px;
     font-family:var(--font-main);font-size:9px;font-weight:700;
@@ -493,8 +456,7 @@ img,iframe,video{max-width:100%;display:block}
     padding:3px 7px;border-radius:10px;
     z-index:4;
     box-shadow:0 2px 8px rgba(0,0,0,.4);
-    backdrop-filter:blur(4px);
-    -webkit-backdrop-filter:blur(4px);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
 }
 .type-badge.album{background:rgba(0,0,0,.75);color:#fff;border:1px solid rgba(255,255,255,.15)}
 .type-badge.ep{background:linear-gradient(135deg,#FF3A01,#1DB954);color:#fff}
@@ -520,8 +482,9 @@ img,iframe,video{max-width:100%;display:block}
     .type-badge{font-size:8px;padding:2px 6px;top:6px;left:6px}
 }
 @media(max-width:480px){
-    .poster-card-title{font-size:12px}
-    .poster-card-sub{font-size:10.5px}
+    .poster-card-title{font-size:11.5px}
+    .poster-card-sub{font-size:10px}
+    .poster-card-play{width:30px;height:30px;font-size:11px;bottom:6px;right:6px}
 }
 
 /* ============ БЕЗ АВТОРСКИХ ПРАВ ============ */
@@ -538,8 +501,8 @@ img,iframe,video{max-width:100%;display:block}
 }
 .repertoire-header{flex:1;text-align:left;padding-left:10%}
 .repertoire-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(29,185,84,.15);border:1px solid rgba(29,185,84,.45);padding:7px 20px;border-radius:60px;font-size:12px;letter-spacing:.1em;color:var(--green);text-transform:uppercase;margin-bottom:20px;font-family:var(--font-main);font-weight:500}
-.repertoire-title-main{font-size:clamp(40px,6vw,90px);font-weight:700;line-height:1;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6);letter-spacing:-.01em}
-.repertoire-title-sub{font-size:clamp(16px,2vw,24px);font-weight:400;color:#bbb;margin-top:24px;line-height:1.4}
+.repertoire-title-main{font-size:clamp(40px,6vw,90px);font-weight:700;line-height:1;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6);letter-spacing:-.01em;text-align:left}
+.repertoire-title-sub{font-size:clamp(16px,2vw,24px);font-weight:400;color:#bbb;margin-top:24px;line-height:1.4;text-align:left}
 .repertoire-title-sub strong{color:#fff;font-weight:700}
 .repertoire-features{list-style:none;margin:24px 0;display:flex;flex-direction:column;gap:10px}
 .repertoire-features li{color:#ddd;font-size:15px;display:flex;align-items:center;gap:12px;font-family:var(--font-main);text-align:left}
@@ -563,20 +526,33 @@ img,iframe,video{max-width:100%;display:block}
 .repertoire-dot{width:9px;height:9px;border-radius:50%;background:#555;cursor:pointer;transition:background-color .3s,transform .2s}
 .repertoire-dot.active{background:var(--accent);transform:scale(1.2)}
 .repertoire-dot:hover{background:var(--accent)}
+
 @media(max-width:992px){
-    .repertoire-section{flex-direction:column;align-items:center;padding:60px 20px 20px;gap:0;width:calc(100% - 20px)}
+    .repertoire-section{flex-direction:column;align-items:center;padding:60px 20px 40px;gap:0;width:calc(100% - 16px);margin:14px auto;border-radius:24px}
     .repertoire-header{text-align:center;padding-left:0}
-    .repertoire-title-sub{color:#fff;margin-top:20px}
-    .repertoire-features{align-items:center}
-    .repertoire-carousel{width:100%;max-width:500px;height:450px;margin-top:40px}
-    .repertoire-slides{height:450px}
-    .instrument-static{max-height:240px;margin-bottom:0}
-    .repertoire-label{font-size:clamp(18px,4vw,24px);padding:.2em .8em}
-    .repertoire-indicators{justify-content:center;margin-top:5px}
+    .repertoire-title-main{text-align:center;font-size:clamp(32px,7vw,56px)}
+    .repertoire-title-sub{color:#fff;margin-top:20px;text-align:center;font-size:15px}
+    .repertoire-features{align-items:flex-start;display:inline-flex}
+    .repertoire-features li{text-align:left;font-size:13px}
+    .repertoire-carousel{width:100%;max-width:420px;height:380px;margin-top:30px}
+    .repertoire-slides{height:380px}
+    .instrument-static{max-height:200px;margin-bottom:10px}
+    .repertoire-label{font-size:clamp(16px,4vw,22px);padding:.2em .8em}
+    .repertoire-indicators{justify-content:center;margin-top:10px}
+    .repertoire-badge{font-size:10px;padding:5px 14px;margin-bottom:14px}
+}
+@media(max-width:480px){
+    .repertoire-section{padding:40px 14px 30px}
+    .repertoire-carousel{height:330px;margin-top:20px}
+    .repertoire-slides{height:330px}
+    .instrument-static{max-height:170px}
+    .repertoire-label{font-size:16px}
+    .repertoire-features{gap:8px;margin:18px 0}
+    .repertoire-features li{font-size:12px;gap:10px}
 }
 
 /* ============ DEMO RADIO ============ */
-.demo-section{width:100%;padding:80px 40px 120px;display:flex;flex-direction:column;align-items:center;gap:30px}
+.demo-section{width:100%;padding:80px 40px 150px;display:flex;flex-direction:column;align-items:center;gap:30px}
 .demo-radio{max-width:640px;width:100%;background:rgba(18,13,34,.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:20px;padding:24px;border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 50px rgba(0,0,0,.5)}
 .demo-track{display:flex;align-items:center;gap:16px;margin-bottom:16px}
 .demo-art{width:52px;height:52px;border-radius:14px;background:linear-gradient(145deg,#1DB954,#0d7a34);display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;border:1px solid rgba(255,255,255,.12);flex-shrink:0;box-shadow:0 8px 20px rgba(29,185,84,.4)}
@@ -592,12 +568,19 @@ img,iframe,video{max-width:100%;display:block}
 .radio-lock-overlay span{font-size:13px;color:#fff;font-weight:600;font-family:var(--font-main);background:linear-gradient(135deg,#FF3A01,#1DB954);padding:8px 18px;border-radius:30px;box-shadow:0 4px 16px rgba(0,0,0,.4)}
 .radio-lock-overlay:hover{background:rgba(0,0,0,.55)}
 .demo-buttons{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
-@media(max-width:768px){.demo-section{padding:40px 20px 60px}.demo-radio{padding:16px}.demo-buttons{width:100%}.demo-buttons .btn{flex:1 1 200px}}
+@media(max-width:768px){.demo-section{padding:50px 14px 100px;gap:20px}.demo-radio{padding:14px}.demo-buttons{width:100%}.demo-buttons .btn{flex:1 1 200px;font-size:14px;min-height:48px}}
+@media(max-width:480px){
+    .demo-section{padding:40px 10px 90px}
+    .demo-radio{padding:12px}
+    .demo-art{width:44px;height:44px;font-size:1.1rem}
+    .demo-meta .name{font-size:.9rem}
+    .demo-meta .artist{font-size:.75rem}
+}
 
 /* ============ О ПРОЕКТЕ ============ */
 .team-section{
     width:calc(100% - 40px);max-width:1600px;
-    margin:20px auto;
+    margin:20px auto;padding:100px 40px 80px;
     background:var(--glass-bg);
     backdrop-filter:blur(20px) saturate(140%);
     -webkit-backdrop-filter:blur(20px) saturate(140%);
@@ -605,37 +588,67 @@ img,iframe,video{max-width:100%;display:block}
     border:1px solid var(--glass-border);
     box-shadow:0 30px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);
 }
-.team-header{text-align:left;margin-bottom:40px;padding-left:12%;padding-top:5%}
-.team-title-main{font-size:clamp(40px,6vw,90px);font-weight:700;line-height:1;color:#fff;display:block;text-shadow:0 4px 30px rgba(0,0,0,.6);letter-spacing:-.01em}
-.team-title-sub{font-size:clamp(16px,2.2vw,28px);font-weight:400;max-width:900px;color:#ddd;margin-top:30px;display:block;line-height:1.4}
+.team-header{text-align:left;margin-bottom:50px;padding-left:8%;padding-top:2%}
+.team-title-main{font-size:clamp(40px,6vw,90px);font-weight:700;line-height:1;color:#fff;display:block;text-shadow:0 4px 30px rgba(0,0,0,.6);letter-spacing:-.01em;text-align:left}
+.team-title-sub{font-size:clamp(16px,2.2vw,28px);font-weight:400;max-width:900px;color:#ddd;margin-top:30px;display:block;line-height:1.4;text-align:left}
 .team-title-sub strong{color:var(--accent);font-weight:700}
-.bio-text-block{max-width:1000px;margin:0 auto;padding:0 12% 40px;text-align:left}
-.bio-text{font-family:var(--font-main);font-size:clamp(15px,1.6vw,18px);line-height:1.7;color:#ccc;margin-bottom:16px;font-weight:400}
+
+.bio-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+    padding:0 8%;
+    max-width:1400px;
+    margin:0 auto;
+}
+.bio-img{
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 30px 80px rgba(0,0,0,.6);
+    border:1px solid rgba(255,255,255,.1);
+    width:100%;
+}
+.bio-img img{width:100%;height:auto;display:block;object-fit:cover}
+.bio-content{text-align:left}
+.bio-text{font-family:var(--font-main);font-size:clamp(15px,1.5vw,17px);line-height:1.7;color:#ccc;margin-bottom:16px;font-weight:400;text-align:left}
 .bio-text strong{color:#fff;font-weight:700}
-.bio-stats{display:flex;gap:40px;margin:30px 0;flex-wrap:wrap}
+.bio-stats{display:flex;gap:36px;margin:28px 0;flex-wrap:wrap}
 .bio-stat{display:flex;flex-direction:column;align-items:flex-start}
-.bio-stat .num{font-family:var(--font-main);font-size:clamp(24px,3vw,36px);font-weight:700;color:var(--accent);line-height:1;text-shadow:0 0 20px rgba(255,58,1,.5)}
+.bio-stat .num{font-family:var(--font-main);font-size:clamp(24px,3vw,34px);font-weight:700;color:var(--accent);line-height:1;text-shadow:0 0 20px rgba(255,58,1,.5)}
 .bio-stat .num.green{color:var(--green);text-shadow:0 0 20px rgba(29,185,84,.5)}
 .bio-stat .lbl{font-family:var(--font-main);font-size:11px;font-weight:600;color:#aaa;letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
-.bio-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-.team-image-container{width:100%;text-align:center;padding:0 12% 5%}
-.team-image{max-width:600px;height:auto;display:block;margin:0 auto;border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.bio-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+
+@media(max-width:992px){
+    .bio-grid{grid-template-columns:1fr;gap:40px;padding:0 5%}
+}
 @media(max-width:768px){
-    .team-section{width:calc(100% - 20px);border-radius:28px}
-    .team-header{text-align:center;padding-left:0;padding-top:10%}
-    .team-title-sub{margin-top:20px;padding:0 20px}
-    .bio-text-block{padding:0 20px 30px;text-align:center}
-    .bio-stats{justify-content:center;gap:20px}
-    .bio-stat{align-items:center}
-    .bio-cta{justify-content:center}
-    .team-image-container{padding:0 20px 5%}
+    .team-section{width:calc(100% - 16px);border-radius:24px;padding:50px 14px 50px;margin:14px auto}
+    .team-header{text-align:center;padding-left:0;padding-top:0;margin-bottom:30px}
+    .team-title-main{text-align:center;font-size:clamp(30px,7vw,52px)}
+    .team-title-sub{margin-top:20px;text-align:center;font-size:15px}
+    .bio-content{text-align:left}
+    .bio-stats{justify-content:flex-start;gap:20px}
+    .bio-stat{align-items:flex-start}
+    .bio-text{font-size:14px}
+    .bio-cta{flex-direction:column}
+    .bio-cta .btn{width:100%}
+}
+@media(max-width:480px){
+    .team-section{padding:40px 12px 40px}
+    .bio-grid{gap:24px;padding:0 2%}
+    .bio-text{font-size:13px;line-height:1.65}
+    .bio-stats{gap:14px}
+    .bio-stat .num{font-size:22px}
+    .bio-stat .lbl{font-size:10px}
 }
 
 /* ============ FAQ ============ */
-.faq-section{width:100%;padding:100px 40px;position:relative;z-index:20}
+.faq-section{width:100%;padding:100px 40px 150px;position:relative;z-index:20}
 .faq-inner{max-width:900px;margin:0 auto}
 .faq-title-block{text-align:center;margin-bottom:50px}
-.faq-title{font-family:var(--font-main);font-size:clamp(32px,5vw,68px);font-weight:700;color:#fff;line-height:1.1;text-shadow:0 4px 30px rgba(0,0,0,.6);letter-spacing:-.01em}
+.faq-title{font-family:var(--font-main);font-size:clamp(32px,5vw,68px);font-weight:700;color:#fff;line-height:1.1;text-shadow:0 4px 30px rgba(0,0,0,.6);letter-spacing:-.01em;text-align:center}
 .faq-list{display:flex;flex-direction:column;gap:14px}
 .faq-item{background:rgba(15,12,30,.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden;transition:border-color .3s,background .3s,transform .4s var(--bounce)}
 .faq-item:hover{border-color:rgba(29,185,84,.4);transform:translateX(4px) rotateY(-2deg)}
@@ -653,13 +666,22 @@ img,iframe,video{max-width:100%;display:block}
 .faq-a a{color:var(--green);text-decoration:none;border-bottom:1px solid rgba(29,185,84,.4);transition:border-color .2s}
 .faq-a a:hover{border-color:var(--green)}
 .faq-a .hl{color:var(--accent);font-weight:700}
-@media(max-width:768px){.faq-section{padding:60px 20px}.faq-q{font-size:14px;padding:16px 18px}.faq-a p{font-size:13px}.faq-a{padding:0 18px 16px}.faq-icon{width:26px;height:26px;font-size:.7rem}.faq-title-block{margin-bottom:30px}}
+@media(max-width:768px){.faq-section{padding:50px 14px 110px}.faq-q{font-size:14px;padding:16px 18px}.faq-a p{font-size:13px}.faq-a{padding:0 18px 16px}.faq-icon{width:26px;height:26px;font-size:.7rem}.faq-title-block{margin-bottom:30px}}
+@media(max-width:480px){
+    .faq-section{padding:40px 10px 100px}
+    .faq-title{font-size:clamp(26px,7vw,38px)}
+    .faq-item{border-radius:14px}
+    .faq-q{padding:14px 14px;font-size:13px}
+    .faq-a{padding:0 14px 14px}
+    .faq-a p{font-size:12.5px}
+    .faq-icon{width:22px;height:22px;font-size:.65rem}
+}
 
 /* ============ ПЛОЩАДКИ ============ */
-.social-section{width:100%;padding:100px 40px;background:transparent;padding-left:10%;position:relative;z-index:20}
+.social-section{width:100%;padding:100px 40px 160px;background:transparent;padding-left:10%;position:relative;z-index:20}
 .social-container{max-width:1400px;margin:0 auto;display:flex;flex-direction:row;justify-content:space-between;align-items:stretch;gap:40px}
 .social-left{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left}
-.social-title{font-size:clamp(40px,6vw,88px);font-weight:700;line-height:1;color:#fff;margin-bottom:30px;text-shadow:0 4px 30px rgba(0,0,0,.6);letter-spacing:-.01em}
+.social-title{font-size:clamp(40px,6vw,88px);font-weight:700;line-height:1;color:#fff;margin-bottom:30px;text-shadow:0 4px 30px rgba(0,0,0,.6);letter-spacing:-.01em;text-align:left}
 .social-right{flex:1;display:flex;flex-direction:column;gap:24px}
 .social-right-row{display:flex;flex-direction:row;align-items:center;gap:30px}
 .social-line-vertical{width:3px;height:80%;background:#fff;border-radius:2px;align-self:center;box-shadow:0 0 20px rgba(255,255,255,.4)}
@@ -670,23 +692,28 @@ img,iframe,video{max-width:100%;display:block}
 .social-btn i{font-size:1.3em}
 .social-btn:hover{background:linear-gradient(135deg,#FF3A01,#1DB954);border-color:transparent;transform:translateY(-2px) scale(1.05);box-shadow:0 8px 24px rgba(29,185,84,.4)}
 @media(max-width:992px){
-    .social-section{padding-left:20px;padding-right:20px;padding-top:60px;padding-bottom:60px}
+    .social-section{padding-left:20px;padding-right:20px;padding-top:60px;padding-bottom:130px}
     .social-container{flex-direction:column;gap:15px}
     .social-left{align-items:flex-start;text-align:left}
-    .social-title{text-align:left;margin-bottom:5px}
+    .social-title{text-align:left;margin-bottom:5px;font-size:clamp(32px,7vw,56px)}
     .social-right-row{flex-direction:column;gap:10px}
     .social-line-vertical{width:100%;height:2px;margin:0 auto}
-    .social-list{text-align:left}
-    .social-buttons{justify-content:left}
+    .social-list{text-align:left;font-size:15px}
+    .social-buttons{justify-content:flex-start}
 }
-@media(max-width:576px){.social-section{padding-left:20px;padding-right:20px}.social-btn{padding:10px 18px;font-size:13px;gap:8px}}
+@media(max-width:576px){
+    .social-section{padding-left:14px;padding-right:14px;padding-top:50px;padding-bottom:120px}
+    .social-btn{padding:9px 16px;font-size:12.5px;gap:8px}
+    .social-btn i{font-size:1.1em}
+    .social-list{font-size:14px;line-height:1.6}
+}
 
-/* ============ ПОДВАЛ (с ссылками и ALBE DIGITAL) ============ */
+/* ============ ПОДВАЛ ============ */
 .footer{
     width:100%;
     background:rgba(0,0,0,.92);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    padding:40px 20px 30px;
+    padding:40px 20px 120px;
     box-sizing:border-box;
     position:relative;z-index:20;
     border-top:1px solid rgba(255,255,255,.12);
@@ -701,7 +728,7 @@ img,iframe,video{max-width:100%;display:block}
 .footer-logo{
     font-family:var(--font-main);font-weight:700;
     font-size:clamp(28px,3.4vw,52px);
-    letter-spacing:.06em;color:#fff;line-height:1;
+    letter-spacing:.06em;line-height:1;
     background:linear-gradient(135deg,#fff 0%,#a0a0a0 100%);
     -webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;color:transparent;
@@ -717,9 +744,7 @@ img,iframe,video{max-width:100%;display:block}
     align-items:flex-end;gap:16px;
     text-align:right;
 }
-.footer-links{
-    display:flex;flex-direction:column;gap:8px;align-items:flex-end;
-}
+.footer-links{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 .footer-links a{
     font-family:var(--font-main);font-size:13px;
     color:#aaa;text-decoration:none;
@@ -728,9 +753,43 @@ img,iframe,video{max-width:100%;display:block}
     padding-bottom:1px;
 }
 .footer-links a:hover{color:#fff;border-bottom-color:var(--green)}
-.footer-copyright{
-    font-family:var(--font-main);font-size:12px;color:#777;line-height:1.4;
+.footer-copyright{font-family:var(--font-main);font-size:12px;color:#777;line-height:1.4}
+
+/* Соц+поддержка в подвале */
+.footer-actions{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;
 }
+.footer-action-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 16px;
+    border-radius:60px;
+    background:transparent;
+    border:2px solid transparent;
+    background-image:linear-gradient(#000,#000),linear-gradient(135deg,var(--red),var(--green));
+    background-origin:border-box;background-clip:padding-box,border-box;
+    color:#fff;
+    font-family:var(--font-main);font-size:13px;font-weight:500;
+    text-decoration:none;
+    transition:all .3s ease;
+}
+.footer-action-btn:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(252,60,68,.35)}
+.footer-action-btn i{font-size:1em}
+.footer-socials{display:flex;gap:8px}
+.footer-social-btn{
+    width:38px;height:38px;
+    display:inline-flex;align-items:center;justify-content:center;
+    border-radius:12px;
+    background:rgba(255,255,255,.06);
+    color:#fff;text-decoration:none;font-size:15px;
+    transition:all .3s ease;
+    border:1px solid rgba(255,255,255,.1);
+}
+.footer-social-btn:hover{
+    transform:translateY(-2px);
+}
+.footer-social-btn.vk:hover{background:rgba(0,119,255,.2);color:#0077FF;border-color:rgba(0,119,255,.4);box-shadow:0 0 16px rgba(0,119,255,.3)}
+.footer-social-btn.tg:hover{background:rgba(29,185,84,.2);color:#1DB954;border-color:rgba(29,185,84,.4);box-shadow:0 0 16px rgba(29,185,84,.3)}
+
 .footer-made-by{
     font-family:var(--font-main);font-size:12px;color:#777;
     display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;
@@ -749,11 +808,13 @@ img,iframe,video{max-width:100%;display:block}
     box-shadow:0 4px 16px rgba(29,185,84,.4);
 }
 @media(max-width:768px){
+    .footer{padding:30px 16px 100px}
     .footer-container{flex-direction:column;align-items:center;text-align:center;gap:20px}
     .footer-left{align-items:center;text-align:center}
     .footer-logo{font-size:32px}
     .footer-right{align-items:center;text-align:center;width:100%}
     .footer-links{align-items:center}
+    .footer-actions{justify-content:center}
     .footer-made-by{justify-content:center}
 }
 
@@ -815,52 +876,44 @@ img,iframe,video{max-width:100%;display:block}
 </head>
 <body>
 
-<!-- ============ ШАПКА С МЕНЮ ============ -->
-<div class="header" id="header">
-    <div class="header-inner">
-        <a href="#hero" class="header-logo" aria-label="БИЭЛЭМ — на главную">БИЭЛЭМ</a>
-
-        <nav class="header-nav" id="headerNav" aria-label="Главное меню">
-            <a href="#player">Плеер</a>
-            <a href="#discography">Дискография</a>
-            <a href="#copyright-free">Royalty Free</a>
-            <a href="#radio">Radio</a>
-            <a href="#about">О проекте</a>
-            <a href="#faq">FAQ</a>
-            <a href="#platforms">Площадки</a>
-        </nav>
-
-        <div class="header-actions">
-            <a href="https://vk.ru/albe_music" target="_blank" rel="noopener noreferrer" class="social-link" data-social="vk" aria-label="VK">
-                <i class="fab fa-vk header-social-icon"></i>
-            </a>
-            <a href="https://t.me/albe_spb" target="_blank" rel="noopener noreferrer" class="social-link" data-social="tg" aria-label="Telegram">
-                <i class="fab fa-telegram header-social-icon"></i>
-            </a>
-            <a href="https://tips.tips/000481710" target="_blank" rel="noopener noreferrer" class="btn btn-heart header-support">
-                <i class="fas fa-heart"></i> <span>Поддержать</span>
-            </a>
-            <button class="hamburger" id="hamburger" aria-label="Меню" aria-expanded="false" aria-controls="headerNav">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </div>
-</div>
+<!-- ============ DOCK — ПЛАВАЮЩЕЕ МЕНЮ ============ -->
+<nav class="dock" id="dock" aria-label="Навигация по секциям">
+    <a href="#hero" class="dock-item" data-target="hero">
+        <i class="fas fa-home"></i>
+        <span class="dock-label">Главная</span>
+    </a>
+    <a href="#player" class="dock-item" data-target="player">
+        <i class="fas fa-play-circle"></i>
+        <span class="dock-label">Плеер</span>
+    </a>
+    <a href="#discography" class="dock-item" data-target="discography">
+        <i class="fas fa-compact-disc"></i>
+        <span class="dock-label">Дискография</span>
+    </a>
+    <a href="#copyright-free" class="dock-item" data-target="copyright-free">
+        <i class="fas fa-shield-alt"></i>
+        <span class="dock-label">Royalty</span>
+    </a>
+    <a href="#radio" class="dock-item" data-target="radio">
+        <i class="fas fa-broadcast-tower"></i>
+        <span class="dock-label">Radio</span>
+    </a>
+    <a href="#about" class="dock-item" data-target="about">
+        <i class="fas fa-user"></i>
+        <span class="dock-label">О нас</span>
+    </a>
+    <a href="#faq" class="dock-item" data-target="faq">
+        <i class="fas fa-question-circle"></i>
+        <span class="dock-label">FAQ</span>
+    </a>
+    <a href="#platforms" class="dock-item" data-target="platforms">
+        <i class="fas fa-globe"></i>
+        <span class="dock-label">Площадки</span>
+    </a>
+</nav>
 
 <!-- ============ ЗВУКОВАЯ ВОЛНА ============ -->
 <canvas id="audiowave"></canvas>
-
-<!-- ============ БОКОВАЯ НАВИГАЦИЯ ============ -->
-<nav class="track-progress" aria-label="Навигация по трекам">
-    <a href="#hero" class="track-dot" data-label="01 · Главная"></a>
-    <a href="#player" class="track-dot" data-label="02 · Плеер"></a>
-    <a href="#discography" class="track-dot" data-label="03 · Дискография"></a>
-    <a href="#copyright-free" class="track-dot" data-label="04 · Без авторских прав"></a>
-    <a href="#radio" class="track-dot" data-label="05 · Радио"></a>
-    <a href="#about" class="track-dot" data-label="06 · О проекте"></a>
-    <a href="#faq" class="track-dot" data-label="07 · FAQ"></a>
-    <a href="#platforms" class="track-dot" data-label="08 · Площадки"></a>
-</nav>
 
 <div class="content-wrapper">
 
@@ -908,7 +961,7 @@ img,iframe,video{max-width:100%;display:block}
             </div>
         </section>
 
-        <!-- ============ 03 ДИСКОГРАФИЯ (Apple Music стиль) ============ -->
+        <!-- ============ 03 ДИСКОГРАФИЯ ============ -->
         <div class="section-block" id="discography">
             <div class="posters-grid" id="dynamic-posters-container">
                 <div class="track-eyebrow" data-reveal style="grid-column:1/-1;justify-self:start;margin-bottom:0">
@@ -1247,40 +1300,41 @@ img,iframe,video{max-width:100%;display:block}
                     <span class="track-eyebrow-num">06</span>
                     <span class="track-eyebrow-sep">—</span>
                     <span class="track-eyebrow-label">О проекте</span>
-                    <i class="fas fa-user-music"></i>
+                    <i class="fas fa-user"></i>
                 </div>
                 <span class="team-title-main" data-reveal>О проекте <span class="accent">БИЭЛЭМ</span></span>
                 <span class="team-title-sub" data-reveal>Музыкальный проект <strong>Алексея Беляева</strong> из Санкт-Петербурга</span>
             </div>
 
-            <div class="bio-text-block">
-                <div data-reveal-stagger>
-                    <p class="bio-text">
-                        <strong>БИЭЛЭМ</strong> — это музыкальный проект Алексея Беляева из Санкт-Петербурга. На стыке разных жанров рождается уникальный звук для тех, кто ищет настоящую эмоцию и качественный музыкальный контент без ограничений по авторским правам.
-                    </p>
-                    <p class="bio-text">
-                        Основная миссия проекта — сделать качественную музыку доступной для бизнеса и творческих проектов. Мы создаём коммерческую, детскую и фоновую музыку, а также пишем песни и стихи для мультипликации на заказ. Работаем в любых жанрах: от джаза до рока, от электроники до хип-хопа.
-                    </p>
-                    <p class="bio-text">
-                        <strong>Ключевое преимущество:</strong> вся фоновая музыка БИЭЛЭМ свободна от авторских отчислений РАО и ВОИС. Вы можете использовать её в любых коммерческих целях без дополнительных платежей.
-                    </p>
+            <div class="bio-grid">
+                <div class="bio-img" data-reveal>
+                    <img src="BALM.webp" alt="БИЭЛЭМ" loading="lazy">
+                </div>
+                <div class="bio-content">
+                    <div data-reveal-stagger>
+                        <p class="bio-text">
+                            <strong>БИЭЛЭМ</strong> — это музыкальный проект Алексея Беляева из Санкт-Петербурга. На стыке разных жанров рождается уникальный звук для тех, кто ищет настоящую эмоцию и качественный музыкальный контент без ограничений по авторским правам.
+                        </p>
+                        <p class="bio-text">
+                            Основная миссия проекта — сделать качественную музыку доступной для бизнеса и творческих проектов. Мы создаём коммерческую, детскую и фоновую музыку, а также пишем песни и стихи для мультипликации на заказ. Работаем в любых жанрах: от джаза до рока, от электроники до хип-хопа.
+                        </p>
+                        <p class="bio-text">
+                            <strong>Ключевое преимущество:</strong> вся фоновая музыка БИЭЛЭМ свободна от авторских отчислений РАО и ВОИС. Вы можете использовать её в любых коммерческих целях без дополнительных платежей.
+                        </p>
 
-                    <div class="bio-stats">
-                        <div class="bio-stat"><span class="num">СПб</span><span class="lbl">База проекта</span></div>
-                        <div class="bio-stat"><span class="num green">15+</span><span class="lbl">Релизов</span></div>
-                        <div class="bio-stat"><span class="num">162 000 ₽</span><span class="lbl">Экономия в год</span></div>
-                        <div class="bio-stat"><span class="num green">0 ₽</span><span class="lbl">Отчисления РАО</span></div>
-                    </div>
+                        <div class="bio-stats">
+                            <div class="bio-stat"><span class="num">СПб</span><span class="lbl">База проекта</span></div>
+                            <div class="bio-stat"><span class="num green">15+</span><span class="lbl">Релизов</span></div>
+                            <div class="bio-stat"><span class="num">162 000 ₽</span><span class="lbl">Экономия в год</span></div>
+                            <div class="bio-stat"><span class="num green">0 ₽</span><span class="lbl">Отчисления РАО</span></div>
+                        </div>
 
-                    <div class="bio-cta">
-                        <a href="https://disk.yandex.com/d/-E67dJQXa2KYsg" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fas fa-download"></i> Скачать демо</a>
-                        <a href="https://t.me/albe_spb" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="background:transparent;color:#fff;border:2px solid #fff;"><i class="fab fa-telegram"></i> Написать в Telegram</a>
+                        <div class="bio-cta">
+                            <a href="https://disk.yandex.com/d/-E67dJQXa2KYsg" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fas fa-download"></i> Скачать демо</a>
+                            <a href="https://t.me/albe_spb" target="_blank" rel="noopener noreferrer" class="btn" style="background:transparent;color:#fff;border:2px solid #fff;"><i class="fab fa-telegram"></i> Написать в Telegram</a>
+                        </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="team-image-container" data-reveal>
-                <img src="BALM.webp" alt="БИЭЛЭМ" class="team-image">
             </div>
         </div>
 
@@ -1363,6 +1417,19 @@ img,iframe,video{max-width:100%;display:block}
             <div class="footer-tagline">Фоновая музыка без авторских прав для бизнеса, рекламы и видео</div>
         </div>
         <div class="footer-right">
+            <div class="footer-actions">
+                <a href="https://tips.tips/000481710" target="_blank" rel="noopener noreferrer" class="footer-action-btn">
+                    <i class="fas fa-heart"></i> Поддержать
+                </a>
+                <div class="footer-socials">
+                    <a href="https://vk.ru/albe_music" target="_blank" rel="noopener noreferrer" class="footer-social-btn vk social-link" data-social="vk" aria-label="VK">
+                        <i class="fab fa-vk"></i>
+                    </a>
+                    <a href="https://t.me/albe_spb" target="_blank" rel="noopener noreferrer" class="footer-social-btn tg social-link" data-social="tg" aria-label="Telegram">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                </div>
+            </div>
             <div class="footer-links">
                 <a href="#" data-agreement>Пользовательское соглашение</a>
                 <a href="#" id="privacyPolicyLink">Политика конфиденциальности</a>
@@ -1642,58 +1709,27 @@ function animateWave(now) {
     requestAnimationFrame(animateWave);
 }
 
-/* ============ HEADER — только logo скрытие в hero ============ */
-function animateHeaderOnScroll(){
-    const header=document.getElementById('header');
-    const logoContainer=document.getElementById('logoContainer');
-    const scrollThreshold=100,logoHideThreshold=200;
-    window.addEventListener('scroll',()=>{
-        const scrollPosition=window.pageYOffset||document.documentElement.scrollTop;
-        if(scrollPosition>scrollThreshold){
-            header.classList.add('scrolled');
-            if(scrollPosition<=logoHideThreshold){
-                const progress=(scrollPosition-scrollThreshold)/(logoHideThreshold-scrollThreshold);
-                logoContainer.style.opacity=Math.max(0,1-progress);
-                logoContainer.style.transform=`translateY(${-50*progress-130}px) scale(${1-.7*progress})`;
-            }else{
-                logoContainer.style.opacity=0;
-                logoContainer.style.transform=`translateY(-180px) scale(0.3)`;
+/* ============ ЛОГОТИП HERO — скрытие при скролле ============ */
+function setupLogoHideOnScroll(){
+    const logoContainer = document.getElementById('logoContainer');
+    if(!logoContainer) return;
+    const scrollThreshold = 100;
+    const logoHideThreshold = 250;
+    window.addEventListener('scroll', () => {
+        const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+        if(scrollPosition > scrollThreshold){
+            document.body.classList.add('logo-hidden');
+            if(scrollPosition <= logoHideThreshold){
+                const progress = (scrollPosition - scrollThreshold) / (logoHideThreshold - scrollThreshold);
+                logoContainer.style.opacity = Math.max(0, 1 - progress);
+                logoContainer.style.transform = `translateY(${-50 * progress - 40}px) scale(${1 - 0.7 * progress})`;
             }
-        }else{
-            header.classList.remove('scrolled');
-            logoContainer.style.opacity=1;
-            logoContainer.style.transform='translateY(-130px) scale(1)';
+        } else {
+            document.body.classList.remove('logo-hidden');
+            logoContainer.style.opacity = 1;
+            logoContainer.style.transform = 'translateY(0) scale(1)';
         }
-    });
-}
-
-/* ============ HAMBURGER MENU ============ */
-function setupHamburger(){
-    const hamburger = document.getElementById('hamburger');
-    const headerNav = document.getElementById('headerNav');
-    if(!hamburger || !headerNav) return;
-
-    hamburger.addEventListener('click', () => {
-        const open = hamburger.classList.toggle('active');
-        headerNav.classList.toggle('open', open);
-        hamburger.setAttribute('aria-expanded', open);
-    });
-
-    headerNav.querySelectorAll('a').forEach(a => {
-        a.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            headerNav.classList.remove('open');
-            hamburger.setAttribute('aria-expanded', 'false');
-        });
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && headerNav.classList.contains('open')) {
-            hamburger.classList.remove('active');
-            headerNav.classList.remove('open');
-            hamburger.setAttribute('aria-expanded', 'false');
-        }
-    });
+    }, { passive: true });
 }
 
 /* ============ STICKY ТЕКСТ ============ */
@@ -1727,7 +1763,7 @@ function setupTextScrollAnimation(){
     window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(update,100)});
 }
 
-/* ============ REVEAL + 3D (карточки — быстрее) ============ */
+/* ============ REVEAL + 3D ============ */
 function setupRevealAnimations() {
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -1739,7 +1775,6 @@ function setupRevealAnimations() {
     }, { threshold: 0.12, rootMargin: '0px 0px -80px 0px' });
     document.querySelectorAll('[data-reveal], [data-reveal-stagger]').forEach(el => revealObserver.observe(el));
 
-    // 3D карточки — быстрее
     const cardObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -1759,7 +1794,6 @@ function setupRevealAnimations() {
                     });
                 });
 
-                // Сброс задержки после появления — чтобы hover не был с задержкой
                 setTimeout(() => {
                     card.style.transitionDelay = '0s';
                 }, 800 + delay * 1000);
@@ -1771,29 +1805,41 @@ function setupRevealAnimations() {
     document.querySelectorAll('.poster-card').forEach(card => cardObserver.observe(card));
 }
 
-/* ============ TRACK PROGRESS ============ */
-function setupTrackProgress() {
-    const dots = document.querySelectorAll('.track-dot');
+/* ============ DOCK ACTIVE STATE ============ */
+function setupDock() {
+    const dockItems = document.querySelectorAll('.dock-item');
     const sections = [];
-    dots.forEach(dot => {
-        const href = dot.getAttribute('href');
-        if (!href) return;
-        const id = href.substring(1);
-        const el = document.getElementById(id);
-        if (el) sections.push({ id, el, dot });
+    dockItems.forEach(item => {
+        const target = item.getAttribute('data-target');
+        if (!target) return;
+        const el = document.getElementById(target);
+        if (el) sections.push({ id: target, el, item });
     });
     if (sections.length === 0) return;
+
     function updateActive() {
         const scrollY = window.scrollY + window.innerHeight * 0.35;
         let active = sections[0];
         for (const s of sections) {
             if (s.el.offsetTop <= scrollY) active = s;
         }
-        dots.forEach(d => d.classList.remove('active'));
-        if (active) active.dot.classList.add('active');
+        dockItems.forEach(d => d.classList.remove('active'));
+        if (active) active.item.classList.add('active');
     }
     window.addEventListener('scroll', updateActive, { passive: true });
     updateActive();
+
+    // Плавный скролл по клику (Safari фикс для smooth scroll)
+    dockItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            const target = item.getAttribute('data-target');
+            const el = document.getElementById(target);
+            if (el) {
+                e.preventDefault();
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
 }
 
 /* ============ ЖАНРЫ / ТРЕКИ ============ */
@@ -1865,7 +1911,6 @@ function setupModals(){
     const footerOrderBtn=document.getElementById('footerOrderBtn');
     if(footerOrderBtn){footerOrderBtn.addEventListener('click',(e)=>{e.preventDefault();openModal('buyModal')})}
 
-    // Privacy policy
     const privacyLink = document.getElementById('privacyPolicyLink');
     if(privacyLink){
         privacyLink.addEventListener('click',(e)=>{
@@ -2002,11 +2047,10 @@ document.addEventListener('DOMContentLoaded',function(){
     requestAnimationFrame(animateWave);
 
     updateScroll2();
-    animateHeaderOnScroll();
-    setupHamburger();
+    setupLogoHideOnScroll();
     setupTextScrollAnimation();
     setupRevealAnimations();
-    setupTrackProgress();
+    setupDock();
     setupGenreTabs();
     setupModals();
     setupRepertoireCarousel();
