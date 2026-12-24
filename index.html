@@ -36,6 +36,8 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .accent{color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.025em rgba(255,255,255,.7);paint-order:stroke fill;background:none;-webkit-background-clip:initial;background-clip:initial;text-shadow:none;filter:drop-shadow(0 0 10px rgba(255,255,255,.1)) drop-shadow(0 2px 8px rgba(0,0,0,.6))}
 .accent-red{color:var(--accent)!important;-webkit-text-fill-color:var(--accent)!important;-webkit-text-stroke:0!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;filter:drop-shadow(0 0 20px rgba(255,58,1,.45)) drop-shadow(0 2px 8px rgba(0,0,0,.6))!important}
 .accent-white{color:#d8d8d8!important;-webkit-text-fill-color:#d8d8d8!important;-webkit-text-stroke:0!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;filter:drop-shadow(0 0 12px rgba(255,255,255,.15)) drop-shadow(0 2px 8px rgba(0,0,0,.6))!important}
+.accent-green{color:var(--green)!important;-webkit-text-fill-color:var(--green)!important;-webkit-text-stroke:0!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;filter:drop-shadow(0 0 20px rgba(29,185,84,.45)) drop-shadow(0 2px 8px rgba(0,0,0,.6))!important}
+.hl-red{color:var(--red)!important;font-weight:700;text-shadow:0 0 14px rgba(252,60,68,.45),0 2px 8px rgba(0,0,0,.5)}
 /* ----- BUTTONS ----- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:60px;font-family:var(--font-main);font-size:16px;font-weight:500;cursor:pointer;text-decoration:none;transition:transform .3s ease,box-shadow .3s ease,background .3s ease,border-color .3s ease;border:2px solid transparent;white-space:nowrap;min-height:52px;letter-spacing:.02em}
 .btn i{font-size:1.1em}
@@ -511,7 +513,7 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 
 <canvas id="audiowave"></canvas>
 
-<div class="content-wrapper">
+<main class="content-wrapper">
 <div class="main-content" id="hero">
 <div class="logo-container" id="logoContainer"><div class="main-logo" id="mainLogo">БИЭЛЭМ</div></div>
 <div class="text-sticky-container">
@@ -533,7 +535,7 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 <section class="player-section" id="player">
 <div class="player-section-inner">
 <div class="track-eyebrow" data-reveal><span class="track-eyebrow-num">02</span><span class="track-eyebrow-sep">—</span><span class="track-eyebrow-label">Плеер</span></div>
-<h2 class="player-title" data-reveal>Слушайте <span class="accent accent-red">бесплатно</span></h2>
+<h2 class="player-title" data-reveal>Слушайте <span class="accent accent-green">бесплатно</span></h2>
 <div class="genre-tabs" id="heroGenreTabs" role="tablist" aria-label="Выбор жанра" data-reveal-stagger></div>
 <div class="player-box" data-reveal>
 <iframe id="playerIframe" src="https://bandcamp.com/EmbeddedPlayer/track=1094038954/size=large/bgcol=333333/linkcol=ffffff/tracklist=false/artwork=small/transparent=true/" seamless loading="lazy" title="Демо-трек Chillout"></iframe>
@@ -552,7 +554,7 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 <div class="track-eyebrow" data-reveal><span class="track-eyebrow-num">04</span><span class="track-eyebrow-sep">—</span><span class="track-eyebrow-label">Без авторских прав</span></div>
 <div class="repertoire-badge" data-reveal>Royalty Free</div>
 <div class="repertoire-title-main" data-reveal>Без <span class="accent">авторских</span> прав</div>
-<div class="repertoire-title-sub" data-reveal>Музыка для <strong>бизнеса, рекламы, видео</strong> и детской мультипликации. <strong>Никаких отчислений РАО и ВОИС</strong> — платите один раз и пользуетесь бессрочно.</div>
+<div class="repertoire-title-sub" data-reveal>Музыка для <strong>бизнеса, рекламы, видео</strong> и детской мультипликации. <strong>Никаких отчислений <span class="hl-red">РАО и ВОИС</span></strong> — платите один раз и пользуетесь бессрочно.</div>
 <ul class="repertoire-features" data-reveal-stagger>
 <li><i class="fas fa-check-circle"></i> Для ресторанов, ТЦ, салонов красоты</li>
 <li><i class="fas fa-check-circle"></i> Для YouTube, TikTok, рекламы</li>
@@ -588,7 +590,7 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 <div class="team-section" id="about">
 <div class="team-header">
 <div class="track-eyebrow" data-reveal><span class="track-eyebrow-num">06</span><span class="track-eyebrow-sep">—</span><span class="track-eyebrow-label">О проекте</span></div>
-<span class="team-title-main" data-reveal>О проекте <span class="accent">БИЭЛЭМ</span></span>
+<span class="team-title-main" data-reveal>О проекте <span class="accent-white">БИЭЛЭМ</span></span>
 <span class="team-title-sub" data-reveal>Музыкальный проект <strong>Алексея Беляева</strong> из Санкт-Петербурга</span>
 </div>
 <div class="bio-grid">
@@ -597,7 +599,7 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 <div data-reveal-stagger>
 <p class="bio-text"><strong>БИЭЛЭМ</strong> — это музыкальный проект Алексея Беляева из Санкт-Петербурга. На стыке разных жанров рождается уникальный звук для тех, кто ищет настоящую эмоцию и качественный музыкальный контент без ограничений по авторским правам.</p>
 <p class="bio-text">Основная миссия проекта — сделать качественную музыку доступной для бизнеса и творческих проектов. Мы создаём коммерческую, детскую и фоновую музыку, а также пишем песни и стихи для мультипликации на заказ. Работаем в любых жанрах: от джаза до рока, от электроники до хип-хопа.</p>
-<p class="bio-text"><strong>Ключевое преимущество:</strong> вся фоновая музыка БИЭЛЭМ свободна от авторских отчислений РАО и ВОИС. Вы можете использовать её в любых коммерческих целях без дополнительных платежей.</p>
+<p class="bio-text"><strong>Ключевое преимущество:</strong> вся фоновая музыка БИЭЛЭМ свободна от авторских отчислений <span class="hl-red">РАО и ВОИС</span>. Вы можете использовать её в любых коммерческих целях без дополнительных платежей.</p>
 <div class="bio-stats">
 <div class="bio-stat"><span class="num">СПб</span><span class="lbl">База проекта</span></div>
 <div class="bio-stat"><span class="num green">15+</span><span class="lbl">Релизов</span></div>
@@ -620,7 +622,7 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 <h2 class="faq-title" data-reveal>Часто задаваемые <span class="accent">вопросы</span></h2>
 </div>
 <div class="faq-list" data-reveal-stagger>
-<details class="faq-item"><summary class="faq-q"><span>Нужно ли платить РАО и ВОИС за использование музыки БИЭЛЭМ?</span><span class="faq-icon"><i class="fas fa-chevron-down"></i></span></summary><div class="faq-a"><p><strong>Нет, не нужно.</strong> Музыка БИЭЛЭМ полностью свободна от авторских отчислений. Вы платите <span class="hl">один раз</span> и больше никогда не платите РАО, ВОИС или другим организациям. Экономия до 162 000 ₽ в год. Подробнее в <a href="#" data-agreement>Соглашении</a>.</p></div></details>
+<details class="faq-item"><summary class="faq-q"><span>Нужно ли платить <span class="hl-red">РАО и ВОИС</span> за использование музыки БИЭЛЭМ?</span><span class="faq-icon"><i class="fas fa-chevron-down"></i></span></summary><div class="faq-a"><p><strong>Нет, не нужно.</strong> Музыка БИЭЛЭМ полностью свободна от авторских отчислений. Вы платите <span class="hl">один раз</span> и больше никогда не платите <span class="hl-red">РАО, ВОИС</span> или другим организациям. Экономия до 162 000 ₽ в год. Подробнее в <a href="#" data-agreement>Соглашении</a>.</p></div></details>
 <details class="faq-item"><summary class="faq-q"><span>Вы пишете музыку для детских мультфильмов и анимации?</span><span class="faq-icon"><i class="fas fa-chevron-down"></i></span></summary><div class="faq-a"><p><strong>Да, мы создаём музыку для детской мультипликации.</strong> БИЭЛЭМ пишет саундтреки, фоновую музыку и песенки для мультфильмов, детских программ и анимационных проектов. <a href="https://t.me/albe_spb" target="_blank" rel="noopener noreferrer">Обсудим вашу идею в Telegram</a>.</p></div></details>
 <details class="faq-item"><summary class="faq-q"><span>Пишете ли вы стихи и песни для исполнителей с нуля?</span><span class="faq-icon"><i class="fas fa-chevron-down"></i></span></summary><div class="faq-a"><p><strong>Да, мы пишем стихи, тексты песен и полноценные треки для исполнителей на заказ.</strong> Можем создать материал под ваш образ, голос и стиль. <a href="https://t.me/albe_spb" target="_blank" rel="noopener noreferrer">Напишите в Telegram</a>.</p></div></details>
 <details class="faq-item"><summary class="faq-q"><span>Можно ли приобрести готовые стихи и песни из каталога?</span><span class="faq-icon"><i class="fas fa-chevron-down"></i></span></summary><div class="faq-a"><p><strong>Да, некоторые авторские стихи и песни доступны для приобретения.</strong> Стоимость и условия обсуждаются индивидуально. <a href="https://t.me/albe_spb" target="_blank" rel="noopener noreferrer">Свяжитесь с нами в Telegram</a>.</p></div></details>
@@ -658,7 +660,7 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 </div>
 </section>
 </div>
-</div>
+</main>
 
 <footer class="footer">
 <div class="footer-container">
@@ -693,7 +695,7 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 <ul class="modal-features">
 <li><i class="fas fa-check"></i> Все жанры: Chillout, Jazz, Asian, Turkish, Alternative, Funk, Piano</li>
 <li><i class="fas fa-check"></i> Неограниченный доступ к любой музыке</li>
-<li><i class="fas fa-check"></i> Без отчислений РАО и ВОИС</li>
+<li><i class="fas fa-check"></i> Без отчислений <span class="hl-red">РАО и ВОИС</span></li>
 <li><i class="fas fa-check"></i> Использование в любых коммерческих проектах</li>
 <li><i class="fas fa-check"></i> Постоянное обновление библиотеки</li>
 </ul>
