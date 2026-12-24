@@ -73,15 +73,44 @@ body::after{
 
 #hero,#player,#discography,#copyright-free,#radio,#about,#faq,#platforms{scroll-margin-top:20px}
 
-/* ============ АКЦЕНТ — ФИКС: убираем унаследованную text-shadow, добавляем drop-shadow ============ */
+/* ============ АКЦЕНТЫ ============ */
+/* Базовый акцент — прозрачные буквы с белой обводкой */
 .accent{
-    background:var(--grad);
-    -webkit-background-clip:text;
-    background-clip:text;
-    -webkit-text-fill-color:transparent;
     color:transparent;
+    -webkit-text-fill-color:transparent;
+    -webkit-text-stroke:0.045em #fff;
+    paint-order:stroke fill;
+    background:none;
+    -webkit-background-clip:initial;
+    background-clip:initial;
     text-shadow:none;
-    filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));
+    filter:
+        drop-shadow(0 0 14px rgba(255,255,255,.18))
+        drop-shadow(0 2px 8px rgba(0,0,0,.6));
+}
+/* Красный акцент */
+.accent-red{
+    color:var(--accent) !important;
+    -webkit-text-fill-color:var(--accent) !important;
+    -webkit-text-stroke:0 !important;
+    background:none !important;
+    -webkit-background-clip:initial !important;
+    background-clip:initial !important;
+    filter:
+        drop-shadow(0 0 20px rgba(255,58,1,.45))
+        drop-shadow(0 2px 8px rgba(0,0,0,.6)) !important;
+}
+/* Белый акцент */
+.accent-white{
+    color:#fff !important;
+    -webkit-text-fill-color:#fff !important;
+    -webkit-text-stroke:0 !important;
+    background:none !important;
+    -webkit-background-clip:initial !important;
+    background-clip:initial !important;
+    filter:
+        drop-shadow(0 0 16px rgba(255,255,255,.25))
+        drop-shadow(0 2px 8px rgba(0,0,0,.6)) !important;
 }
 
 /* ============ КНОПКИ ============ */
@@ -203,7 +232,16 @@ body::after{
     text-shadow:0 1px 4px rgba(0,0,0,.5);
 }
 @keyframes floatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.track-eyebrow-num{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;font-weight:700;text-shadow:none;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
+.track-eyebrow-num{
+    color:var(--accent);
+    -webkit-text-fill-color:var(--accent);
+    background:none;
+    -webkit-background-clip:initial;
+    background-clip:initial;
+    font-weight:700;
+    text-shadow:0 0 16px rgba(255,58,1,.5);
+    filter:none;
+}
 .track-eyebrow-sep{color:rgba(255,255,255,.35)}
 .track-eyebrow-label{color:#fff;font-weight:500}
 .track-eyebrow i{font-size:11px;color:var(--green)}
@@ -212,26 +250,34 @@ body::after{
 .main-content{
     min-height:auto;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;
     width:100%;position:relative;z-index:20;transition:all .5s ease;
-    margin-top:0;padding-top:0; /* ФИКС: убрано 20vh — теперь логотип центрируется через logo-container */
+    margin-top:0;padding-top:0;
 }
 .logo-container{
     position:relative;display:flex;justify-content:center;align-items:center;
-    min-height:100vh; /* ФИКС: полноэкранный контейнер — логотип в центре (50vh) */
-    margin:0; /* ФИКС: убраны margin-top 8vh / margin-bottom 5vh */
+    min-height:100vh;
+    margin:0;
     transition:all .5s cubic-bezier(.4,0,.2,1);
     width:100%;
 }
 .main-logo{
     width:100%;font-family:var(--font-main);font-weight:700;
     font-size:clamp(70px,16vw,240px);letter-spacing:.06em;line-height:1;
-    color:#fff;text-align:center;white-space:nowrap;opacity:1;z-index:250;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+    -webkit-text-stroke:0.028em #fff;
+    paint-order:stroke fill;
+    text-align:center;white-space:nowrap;opacity:1;z-index:250;
     position:relative;transition:all .5s cubic-bezier(.4,0,.2,1);
-    text-shadow:0 0 50px rgba(255,58,0,.4),0 4px 100px rgba(29,185,84,.3),0 4px 24px rgba(0,0,0,.7),0 2px 8px rgba(0,0,0,.5);
+    text-shadow:none;
+    filter:
+        drop-shadow(0 0 40px rgba(255,58,0,.45))
+        drop-shadow(0 0 90px rgba(29,185,84,.35))
+        drop-shadow(0 4px 20px rgba(0,0,0,.75));
 }
 .logo-hidden .logo-container{opacity:0;transform:translateY(-100px) scale(.4);pointer-events:none}
 .logo-hidden .main-logo{opacity:0;transform:scale(.3)}
 
-.text-sticky-container{position:relative;width:100%;height:300vh;pointer-events:none}
+.text-sticky-container{position:relative;width:100%;height:150vh;pointer-events:none}
 .sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;width:100%;pointer-events:none}
 .text-wrapper{width:100%;max-width:1400px;padding:20px;margin:0 auto;pointer-events:none}
 .text-left,.text-right{
@@ -531,9 +577,15 @@ body::after{
 .footer-logo{
     font-family:var(--font-main);font-weight:700;
     font-size:clamp(28px,3.4vw,52px);letter-spacing:.06em;line-height:1;
-    background:linear-gradient(135deg,#fff 0%,#a0a0a0 100%);
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:transparent;white-space:nowrap;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+    -webkit-text-stroke:0.03em rgba(255,255,255,.85);
+    paint-order:stroke fill;
+    white-space:nowrap;
+    background:none;
+    -webkit-background-clip:initial;
+    background-clip:initial;
+    filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));
 }
 .footer-tagline{font-family:var(--font-main);font-size:13px;color:#888;max-width:320px;line-height:1.5}
 .footer-right{flex:1;min-width:260px;display:flex;flex-direction:column;align-items:flex-end;gap:16px;text-align:right}
@@ -674,7 +726,6 @@ body::after{
     .genre-tab{background:rgba(15,12,30,.75)}
     .social-btn{background:rgba(15,12,30,.8)}
 
-    /* Акцент — упрощаем filter для мобильных */
     .accent{filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}
 
     [data-reveal]{transform:translateY(28px) scale(0.97) !important;transition:opacity .55s ease-out, transform .55s cubic-bezier(.2,.7,.3,1) !important;will-change:auto}
@@ -711,12 +762,12 @@ body::after{
     .repertoire-item{opacity:0;pointer-events:none}
     .repertoire-item.active{opacity:1;pointer-events:auto}
 
-    /* Мобильный hero — отступы от logo-container */
     .main-content{padding-top:0}
-    .logo-container{min-height:80vh;margin:0} /* 80vh — логотип чуть выше центра на мобиле */
+    .logo-container{min-height:80vh;margin:0}
 
     .sticky{position:static !important;height:auto !important;align-items:flex-start}
-    .main-logo{font-size:clamp(48px,18vw,110px)}
+    .main-logo{font-size:clamp(48px,18vw,110px);-webkit-text-stroke-width:0.025em}
+    .accent{-webkit-text-stroke-width:0.05em}
     .text-sticky-container{height:auto !important;margin-bottom:40px}
     .text-wrapper{padding-top:20px;padding-bottom:20px}
     .text-right{text-align:left;margin-top:1em}
@@ -803,6 +854,8 @@ body::after{
     .player-section{padding:40px 10px 110px}
     .social-section{padding-left:14px;padding-right:14px;padding-top:50px;padding-bottom:130px}
     .footer{padding:24px 14px 100px}
+    .accent{-webkit-text-stroke-width:1px}
+    .footer-logo{-webkit-text-stroke-width:1px}
 }
 
 /* ============ PREFERS-REDUCED-MOTION ============ */
@@ -866,7 +919,7 @@ body::after{
                     <span class="track-eyebrow-label">Плеер</span>
                     <i class="fas fa-play"></i>
                 </div>
-                <h2 class="player-title" data-reveal>Слушайте <span class="accent">бесплатно</span></h2>
+                <h2 class="player-title" data-reveal>Слушайте <span class="accent accent-red">бесплатно</span></h2>
                 <div class="genre-tabs" id="heroGenreTabs" role="tablist" aria-label="Выбор жанра" data-reveal-stagger></div>
                 <div class="player-box" data-reveal>
                     <iframe id="playerIframe" src="https://bandcamp.com/EmbeddedPlayer/track=1094038954/size=large/bgcol=333333/linkcol=ffffff/tracklist=false/artwork=small/transparent=true/" seamless loading="lazy" title="Демо-трек Chillout"></iframe>
@@ -1014,7 +1067,7 @@ body::after{
                         <span class="track-eyebrow-label">Площадки</span>
                         <i class="fas fa-globe"></i>
                     </div>
-                    <h2 class="social-title" data-reveal>Слушайте на <span class="accent">площадках</span></h2>
+                    <h2 class="social-title" data-reveal>Слушайте на <span class="accent accent-red">площадках</span></h2>
                 </div>
                 <div class="social-right">
                     <div class="social-right-row" data-reveal>
@@ -1064,7 +1117,7 @@ body::after{
             </div>
             <div class="footer-links">
                 <a href="#" data-agreement>Пользовательское соглашение</a>
-                <a href="#" id="privacyPolicyLink">Политика конфиденциальности</a>
+                <a href="#" id="privacyPolicyLink" data-agreement>Политика конфиденциальности</a>
             </div>
             <button class="btn btn-gradient" id="footerOrderBtn"><i class="fas fa-music"></i> Заказать музыку</button>
             <div class="footer-copyright">© БИЭЛЭМ 2026 · Беляев Алексей</div>
@@ -1196,6 +1249,21 @@ let IS_MOBILE = window.innerWidth <= 768;
 const YANDEX_URL = 'https://music.yandex.ru/artist/26625510';
 const DEFAULT_BADGE_TEXT = { album: 'Альбом', ep: 'EP', single: 'Сингл' };
 
+/* Жанры для табов. TODO: замените trackId на реальные ID треков жанра */
+const GENRES = [
+    { id: 'chillout',    label: 'Chillout',    trackId: '1094038954' },
+    { id: 'jazz',        label: 'Jazz',        trackId: '1094038954' },
+    { id: 'asian',       label: 'Asian',       trackId: '1094038954' },
+    { id: 'turkish',     label: 'Turkish',     trackId: '1094038954' },
+    { id: 'alternative', label: 'Alternative', trackId: '1094038954' },
+    { id: 'funk',        label: 'Funk',        trackId: '1094038954' },
+    { id: 'piano',       label: 'Piano',       trackId: '1094038954' }
+];
+
+function buildEmbedUrl(trackId) {
+    return `https://bandcamp.com/EmbeddedPlayer/track=${trackId}/size=large/bgcol=333333/linkcol=ffffff/tracklist=false/artwork=small/transparent=true/`;
+}
+
 const RELEASES = [
     {
         group: 'Альбомы',
@@ -1306,7 +1374,7 @@ function renderReleases() {
             <span class="track-eyebrow-label">Дискография</span>
             <i class="fas fa-compact-disc"></i>
         </div>
-        <div class="afisha-grid-header" data-reveal>Дискография <span class="accent">БИЭЛЭМ</span></div>
+        <div class="afisha-grid-header" data-reveal>Дискография <span class="accent accent-white">БИЭЛЭМ</span></div>
     `;
     for (const group of RELEASES) {
         html += `
@@ -1323,6 +1391,7 @@ function renderReleases() {
 
 function renderGenreCarousel() {
     const slidesContainer = document.getElementById('repertoireSlides');
+    const indicatorsContainer = document.getElementById('repertoireIndicators');
     if (!slidesContainer) return;
     slidesContainer.innerHTML = GENRE_SHOWCASE.map((item, i) => `
         <div class="repertoire-item${i === 0 ? ' active' : ''}" data-index="${i}">
@@ -1330,10 +1399,46 @@ function renderGenreCarousel() {
             <div class="repertoire-label">${item.label}</div>
         </div>
     `).join('');
+    if (indicatorsContainer) {
+        indicatorsContainer.innerHTML = GENRE_SHOWCASE.map((item, i) => `
+            <div class="repertoire-dot${i === 0 ? ' active' : ''}" data-index="${i}" role="button" aria-label="${item.label}"></div>
+        `).join('');
+    }
+}
+
+function renderGenreTabs(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = GENRES.map((g, i) => `
+        <button class="genre-tab${i === 0 ? ' active' : ''}"
+                type="button"
+                role="tab"
+                data-track="${g.trackId}"
+                data-label="${g.label}">
+            ${g.label}
+        </button>
+    `).join('');
+}
+
+function setupGenreTabs(containerId, iframeId, labelId) {
+    const container = document.getElementById(containerId);
+    const iframe = document.getElementById(iframeId);
+    const label = labelId ? document.getElementById(labelId) : null;
+    if (!container || !iframe) return;
+    container.addEventListener('click', (e) => {
+        const btn = e.target.closest('.genre-tab');
+        if (!btn) return;
+        container.querySelectorAll('.genre-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const track = btn.dataset.track;
+        const genreLabel = btn.dataset.label;
+        if (track) iframe.src = buildEmbedUrl(track);
+        if (label) label.textContent = `${genreLabel} · Бесплатная демо-версия`;
+    });
 }
 
 /* ================================================================
-   ЗВУКОВАЯ ВОЛНА — ФИКС: полупрозрачная, стильная
+   ЗВУКОВАЯ ВОЛНА
    ================================================================ */
 const waveCanvas = document.getElementById('audiowave');
 const wctx = waveCanvas.getContext('2d');
@@ -1343,7 +1448,6 @@ let BAR_COUNT = 80;
 let BOOST = 0, BOOST_TARGET = 0;
 let lastTime = 0, timeSec = 0;
 
-// ФИКС: было 1.15 (слишком ярко) → 0.6 (полупрозрачная)
 const WAVE_INTENSITY = 0.6;
 
 function createBars() {
@@ -1437,7 +1541,6 @@ function drawWave() {
             g = Math.round(58 + (185 - 58) * k);
             bl = Math.round(1 + (84 - 1) * k);
         }
-        // ФИКС: полупрозрачная волна (0.24–0.54 диапазон)
         const alpha = Math.min(0.85, (0.35 + b.current * 0.55) * WAVE_INTENSITY);
         const grad = wctx.createLinearGradient(0, y, 0, y + halfH * 2);
         grad.addColorStop(0, `rgba(${r},${g},${bl},${alpha * 0.45})`);
@@ -1515,7 +1618,7 @@ function setupLogoHideOnScroll() {
 }
 
 /* ================================================================
-   STICKY ТЕКСТ — ФИКС: startOffset, чтобы текст был скрыт при scroll=0
+   STICKY ТЕКСТ — плавное появление / удержание / исчезновение
    ================================================================ */
 function setupTextScrollAnimation() {
     if (IS_MOBILE) return;
@@ -1523,358 +1626,307 @@ function setupTextScrollAnimation() {
     const leftText = document.querySelector('.text-left');
     const rightText = document.querySelector('.text-right');
     if (!container || !leftText || !rightText) return;
+
+    function smoothstep(x) {
+        x = Math.max(0, Math.min(1, x));
+        return x * x * (3 - 2 * x);
+    }
+
     function update() {
         const rect = container.getBoundingClientRect();
         const windowHeight = window.innerHeight;
-        let progress = (windowHeight - rect.top) / (rect.height + windowHeight);
-        progress = Math.min(Math.max(progress, 0), 1);
-        // ФИКС: сдвигаем начало анимации на 0.2
-        // При scroll=0: progress≈0.085 → offset → 0 → текст полностью скрыт
-        const startOffset = 0.2;
-        progress = Math.max(0, (progress - startOffset) / (1 - startOffset));
+        const totalRange = rect.height + windowHeight;
+        if (totalRange <= 0) return;
 
-        let leftProgress, rightProgress;
-        if (progress < .3) { leftProgress = progress / .3; rightProgress = 0; }
-        else if (progress < .6) { leftProgress = 1 - (progress - .3) / .3; rightProgress = (progress - .3) / .3; }
-        else { leftProgress = 0; rightProgress = 1; }
-        leftText.style.opacity = leftProgress;
-        leftText.style.transform = `translateY(${30 * (1 - leftProgress)}px)`;
-        rightText.style.opacity = rightProgress;
-        rightText.style.transform = `translateY(${30 * (1 - rightProgress)}px)`;
+        const progress = Math.max(0, Math.min(1, (windowHeight - rect.top) / totalRange));
+
+        // Левая надпись: появление 0–0.22, удержание 0.22–0.42, исчезновение 0.42–0.58
+        let leftOpacity;
+        if (progress < 0.22)      leftOpacity = smoothstep(progress / 0.22);
+        else if (progress < 0.42) leftOpacity = 1;
+        else if (progress < 0.58) leftOpacity = 1 - smoothstep((progress - 0.42) / 0.16);
+        else                      leftOpacity = 0;
+
+        // Правая надпись: появление 0.45–0.65, удержание 0.65–0.78, исчезновение 0.78–0.95
+        let rightOpacity;
+        if (progress < 0.45)      rightOpacity = 0;
+        else if (progress < 0.65) rightOpacity = smoothstep((progress - 0.45) / 0.20);
+        else if (progress < 0.78) rightOpacity = 1;
+        else if (progress < 0.95) rightOpacity = 1 - smoothstep((progress - 0.78) / 0.17);
+        else                      rightOpacity = 0;
+
+        leftText.style.opacity = leftOpacity;
+        leftText.style.transform = `translateY(${40 * (1 - leftOpacity)}px)`;
+        rightText.style.opacity = rightOpacity;
+        rightText.style.transform = `translateY(${40 * (1 - rightOpacity)}px)`;
     }
+
     window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
     update();
-    let resizeTimer;
-    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(update, 100); });
 }
 
 /* ================================================================
-   REVEAL + 3D КАРТОЧКИ
+   REVEAL-НАБЛЮДАТЕЛИ (появление + исчезновение блоков)
    ================================================================ */
-function setupRevealAnimations() {
+function setupRevealObservers() {
+    // Обычные reveal-блоки
+    const revealEls = document.querySelectorAll('[data-reveal], [data-reveal-stagger]');
     const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+        entries.forEach((entry) => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('in');
-                revealObserver.unobserve(entry.target);
+            } else if (entry.boundingClientRect.top < 0) {
+                // блок ушёл вверх за пределы вьюпорта — гасим
+                entry.target.classList.remove('in');
             }
         });
-    }, { threshold: 0.12, rootMargin: '0px 0px -80px 0px' });
-    document.querySelectorAll('[data-reveal], [data-reveal-stagger]').forEach(el => revealObserver.observe(el));
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach((el) => revealObserver.observe(el));
 
+    // Карточки дискографии
+    const posterCards = document.querySelectorAll('.poster-card');
     const cardObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+        entries.forEach((entry) => {
             if (entry.isIntersecting) {
-                const card = entry.target;
-                const parent = card.parentElement;
-                const cardsInRow = parent ? Array.from(parent.querySelectorAll('.poster-card')) : [];
-                const idx = cardsInRow.indexOf(card);
-                const angle = IS_MOBILE ? 0 : (idx % 2 === 0 ? 35 : -35);
-                const delay = IS_MOBILE ? Math.min(idx * 0.03, 0.2) : Math.min(idx * 0.05, 0.35);
-                if (!IS_MOBILE) card.style.setProperty('--start-angle', angle + 'deg');
-                card.style.transitionDelay = `${delay}s`;
-                requestAnimationFrame(() => {
-                    requestAnimationFrame(() => card.classList.add('visible'));
-                });
-                setTimeout(() => { card.style.transitionDelay = '0s'; }, (IS_MOBILE ? 500 : 800) + delay * 1000);
-                cardObserver.unobserve(card);
+                entry.target.classList.add('visible');
+            } else if (entry.boundingClientRect.top < 0) {
+                entry.target.classList.remove('visible');
             }
         });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.poster-card').forEach(card => cardObserver.observe(card));
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    posterCards.forEach((el) => cardObserver.observe(el));
 }
 
 /* ================================================================
-   DOCK — АКТИВНОЕ СОСТОЯНИЕ
+   КАРУСЕЛЬ ЖАНРОВ
    ================================================================ */
-function getDocTop(el) {
-    let top = 0;
-    while (el) { top += el.offsetTop; el = el.offsetParent; }
-    return top;
-}
+function setupRepertoireCarousel() {
+    const items = document.querySelectorAll('.repertoire-item');
+    const dots = document.querySelectorAll('.repertoire-dot');
+    const carousel = document.getElementById('repertoireCarousel');
+    if (items.length === 0) return;
 
-function setupDock() {
-    const dockItems = document.querySelectorAll('.dock-item');
-    const sections = [];
-    dockItems.forEach(item => {
-        const target = item.getAttribute('data-target');
-        if (!target) return;
-        const el = document.getElementById(target);
-        if (el) sections.push({ id: target, el, item });
-    });
-    if (sections.length === 0) return;
+    let current = 0;
+    let interval;
+    const AUTO_DELAY = 4000;
 
-    let tops = [];
-    function cacheTops() { tops = sections.map(s => getDocTop(s.el)); }
-    cacheTops();
-    window.addEventListener('resize', cacheTops, { passive: true });
-    window.addEventListener('load', cacheTops);
-
-    function updateActive() {
-        const scrollY = window.scrollY + window.innerHeight * 0.35;
-        let active = sections[0];
-        for (let i = 0; i < sections.length; i++) {
-            if (tops[i] <= scrollY) active = sections[i];
-        }
-        dockItems.forEach(d => d.classList.remove('active'));
-        if (active) active.item.classList.add('active');
+    function updateClasses() {
+        items.forEach((item, i) => {
+            item.classList.remove('active', 'prev', 'next');
+            if (i === current) item.classList.add('active');
+            else if (i === (current - 1 + items.length) % items.length) item.classList.add('prev');
+            else if (i === (current + 1) % items.length) item.classList.add('next');
+        });
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === current);
+        });
     }
-    window.addEventListener('scroll', updateActive, { passive: true });
-    updateActive();
 
-    dockItems.forEach(item => {
-        item.addEventListener('click', (e) => {
-            const target = item.getAttribute('data-target');
-            const el = document.getElementById(target);
-            if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    function goto(index) {
+        current = (index + items.length) % items.length;
+        updateClasses();
+    }
+
+    function startAuto() {
+        stopAuto();
+        interval = setInterval(() => goto(current + 1), AUTO_DELAY);
+    }
+
+    function stopAuto() {
+        if (interval) { clearInterval(interval); interval = null; }
+    }
+
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+            goto(i);
+            startAuto();
         });
     });
-}
 
-/* ================================================================
-   ЖАНРЫ / ТРЕКИ
-   ================================================================ */
-const GENRES = [
-    { id: 'chillout', label: 'Chillout' }, { id: 'jazz', label: 'Jazz' },
-    { id: 'asian', label: 'Asian' }, { id: 'turkish', label: 'Turkish' },
-    { id: 'alternative', label: 'Alternative' }, { id: 'funk', label: 'Funk' },
-    { id: 'piano', label: 'Piano' }
-];
-const BC_BASE = 'https://bandcamp.com/EmbeddedPlayer/track=';
-const BC_PARAMS = '/size=large/bgcol=333333/linkcol=ffffff/tracklist=false/artwork=small/transparent=true/';
-const TRACKS = {
-    chillout: { url: BC_BASE + '1094038954' + BC_PARAMS, label: 'Chillout · Бесплатная демо-версия' },
-    jazz: { url: BC_BASE + '1281962718' + BC_PARAMS, label: 'Jazz · Бесплатная демо-версия' },
-    asian: { url: BC_BASE + '1278103208' + BC_PARAMS, label: 'Asian · Бесплатная демо-версия' },
-    turkish: { url: BC_BASE + '3390146074' + BC_PARAMS, label: 'Turkish · Бесплатная демо-версия' },
-    alternative: { url: BC_BASE + '575145445' + BC_PARAMS, label: 'Alternative · Бесплатная демо-версия' },
-    funk: { url: BC_BASE + '1888898478' + BC_PARAMS, label: 'Funk · Бесплатная демо-версия' },
-    piano: { url: BC_BASE + '3468308600' + BC_PARAMS, label: 'Piano · Бесплатная демо-версия' }
-};
+    if (carousel) {
+        carousel.addEventListener('mouseenter', stopAuto);
+        carousel.addEventListener('mouseleave', startAuto);
+    }
 
-function buildTabs(container, onSelect) {
-    if (!container) return;
-    container.innerHTML = GENRES.map(g => `<button class="genre-tab${g.id === 'chillout' ? ' active' : ''}" data-genre="${g.id}" role="tab" aria-selected="${g.id === 'chillout'}">${g.label}</button>`).join('');
-    container.addEventListener('click', (e) => {
-        const tab = e.target.closest('.genre-tab');
-        if (!tab) return;
-        container.querySelectorAll('.genre-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
-        tab.classList.add('active');
-        tab.setAttribute('aria-selected', 'true');
-        onSelect(tab.dataset.genre);
-    });
-}
-
-function setupGenreTabs() {
-    buildTabs(document.getElementById('heroGenreTabs'), (id) => {
-        const t = TRACKS[id]; if (!t) return;
-        const iframe = document.getElementById('playerIframe');
-        const label = document.getElementById('playerLabel');
-        if (iframe) iframe.src = t.url;
-        if (label) label.textContent = t.label;
-    });
-    buildTabs(document.getElementById('radioGenreTabs'), (id) => {
-        const t = TRACKS[id]; if (!t) return;
-        const iframe = document.getElementById('radioIframe');
-        if (iframe) iframe.src = t.url;
-    });
+    updateClasses();
+    startAuto();
 }
 
 /* ================================================================
    МОДАЛКИ
    ================================================================ */
+function openModal(id) {
+    document.querySelectorAll('.modal-overlay.open').forEach((m) => {
+        if (m.id !== id) m.classList.remove('open');
+    });
+    const modal = document.getElementById(id);
+    if (modal) modal.classList.add('open');
+}
+
+function closeModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) modal.classList.remove('open');
+}
+
 function setupModals() {
-    const modals = {};
-    document.querySelectorAll('.modal-overlay').forEach(el => { if (el.id) modals[el.id] = el; });
-    const openModal = (id) => { if (modals[id]) { modals[id].classList.add('open'); document.body.style.overflow = 'hidden'; } };
-    const closeModal = (id) => { if (modals[id]) { modals[id].classList.remove('open'); document.body.style.overflow = ''; } };
     document.addEventListener('click', (e) => {
-        const openBtn = e.target.closest('[data-open]');
-        if (openBtn) { e.preventDefault(); openModal(openBtn.dataset.open); return; }
-        const closeBtn = e.target.closest('[data-close]');
-        if (closeBtn && closeBtn.dataset.close) { e.preventDefault(); closeModal(closeBtn.dataset.close); return; }
-        const overlay = e.target.closest('.modal-overlay');
-        if (overlay && overlay === e.target && overlay.id) closeModal(overlay.id);
+        // Открытие
+        const openTrigger = e.target.closest('[data-open]');
+        if (openTrigger) {
+            e.preventDefault();
+            openModal(openTrigger.dataset.open);
+            return;
+        }
+        // Закрытие кнопкой
+        const closeTrigger = e.target.closest('[data-close]');
+        if (closeTrigger) {
+            e.preventDefault();
+            closeModal(closeTrigger.dataset.close);
+            return;
+        }
+        // Соглашение по data-agreement
+        const agreeTrigger = e.target.closest('[data-agreement]');
+        if (agreeTrigger) {
+            e.preventDefault();
+            openModal('agreementModal');
+            return;
+        }
+        // Клик по оверлею (не по внутреннему контенту)
+        if (e.target.classList.contains('modal-overlay')) {
+            e.target.classList.remove('open');
+        }
     });
+
+    // ESC закрывает
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { Object.keys(modals).forEach(closeModal); document.body.style.overflow = ''; }
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+        }
     });
+
+    // Политика конфиденциальности
+    const privacy = document.getElementById('privacyPolicyLink');
+    if (privacy && !privacy.hasAttribute('data-agreement')) {
+        privacy.addEventListener('click', (e) => {
+            e.preventDefault();
+            openModal('agreementModal');
+        });
+    }
+
+    // Кнопка "Заказать музыку" в футере
+    const footerOrderBtn = document.getElementById('footerOrderBtn');
+    if (footerOrderBtn) {
+        footerOrderBtn.addEventListener('click', () => openModal('buyModal'));
+    }
+
+    // Чекбокс в buyModal
     const agreeCheck = document.getElementById('agreeCheck');
     const payBtn = document.getElementById('payBtn');
     if (agreeCheck && payBtn) {
-        agreeCheck.addEventListener('change', () => payBtn.classList.toggle('btn-disabled', !agreeCheck.checked));
+        agreeCheck.addEventListener('change', () => {
+            payBtn.classList.toggle('btn-disabled', !agreeCheck.checked);
+        });
     }
-    document.querySelectorAll('[data-agreement]').forEach(el => {
-        el.addEventListener('click', (e) => { e.preventDefault(); openModal('agreementModal'); });
-    });
-    const footerOrderBtn = document.getElementById('footerOrderBtn');
-    if (footerOrderBtn) footerOrderBtn.addEventListener('click', (e) => { e.preventDefault(); openModal('buyModal'); });
-    const privacyLink = document.getElementById('privacyPolicyLink');
-    if (privacyLink) privacyLink.addEventListener('click', (e) => { e.preventDefault(); alert('Политика конфиденциальности: данные не передаются третьим лицам. По всем вопросам — Telegram @albe_spb'); });
 }
 
 /* ================================================================
-   КАРУСЕЛЬ
+   DOCK — активный пункт по скроллу
    ================================================================ */
-function setupRepertoireCarousel() {
-    const slides = document.querySelectorAll('.repertoire-item');
-    const indicatorsContainer = document.getElementById('repertoireIndicators');
-    if (!slides.length || !indicatorsContainer) return null;
-    let currentIndex = 0, interval = null, isVisible = false;
-    function createIndicators() {
-        indicatorsContainer.innerHTML = '';
-        slides.forEach((_, i) => {
-            const dot = document.createElement('span');
-            dot.classList.add('repertoire-dot');
-            if (i === currentIndex) dot.classList.add('active');
-            dot.addEventListener('click', () => goToSlide(i));
-            indicatorsContainer.appendChild(dot);
-        });
-    }
-    function updateIndicators() {
-        const dots = indicatorsContainer.querySelectorAll('.repertoire-dot');
-        dots.forEach((dot, i) => { if (i === currentIndex) dot.classList.add('active'); else dot.classList.remove('active'); });
-    }
-    function showItem(index) {
-        slides.forEach((item, i) => {
-            item.classList.remove('active', 'prev', 'next');
-            if (i === index) item.classList.add('active');
-            else if (i === (index - 1 + slides.length) % slides.length) item.classList.add('prev');
-            else if (i === (index + 1) % slides.length) item.classList.add('next');
-        });
-        currentIndex = index; updateIndicators();
-    }
-    function nextItem() { showItem((currentIndex + 1) % slides.length); }
-    function prevItem() { showItem((currentIndex - 1 + slides.length) % slides.length); }
-    function goToSlide(index) { if (index !== currentIndex) showItem(index); }
-    function startCarousel() { if (interval) clearInterval(interval); interval = setInterval(nextItem, IS_MOBILE ? 4500 : 3000); }
-    function stopCarousel() { if (interval) { clearInterval(interval); interval = null; } }
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) { isVisible = true; startCarousel(); }
-            else { isVisible = false; stopCarousel(); }
-        });
-    }, { threshold: .3 });
-    const carousel = document.querySelector('.repertoire-carousel');
-    observer.observe(carousel);
-    carousel.addEventListener('mouseenter', stopCarousel);
-    carousel.addEventListener('mouseleave', () => { if (isVisible) startCarousel(); });
-    let touchStartX = 0;
-    carousel.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
-    carousel.addEventListener('touchend', (e) => {
-        if (!touchStartX) return;
-        const diff = touchStartX - e.changedTouches[0].clientX;
-        if (Math.abs(diff) > 50) diff > 0 ? nextItem() : prevItem();
-        touchStartX = 0;
-    });
-    createIndicators();
-    showItem(0);
-    return { next: nextItem, prev: prevItem, goTo: goToSlide, stop: stopCarousel, start: startCarousel };
-}
+function setupDockScrollSpy() {
+    const items = Array.from(document.querySelectorAll('.dock-item[data-target]'));
+    const pairs = items.map((item) => ({
+        item,
+        el: document.getElementById(item.dataset.target)
+    })).filter(p => p.el);
 
-/* ================================================================
-   СОЦ ТРЕКИНГ
-   ================================================================ */
-function setupSocialTracking() {
-    document.querySelectorAll('.social-link').forEach(link => {
-        link.addEventListener('click', function () {
-            const social = this.dataset.social;
-            fetch('track_social.php', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: 'social=' + encodeURIComponent(social) + '&site=main',
-                keepalive: true
-            }).catch(err => console.log('Social track error:', err));
-        });
-    });
-}
+    let ticking = false;
 
-/* ================================================================
-   ВИДЕО
-   ================================================================ */
-function parseVideoUrl(url) {
-    let match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]+)/);
-    if (match) return `https://www.youtube-nocookie.com/embed/${match[1]}?autoplay=1&mute=1&controls=1&loop=0&rel=0&modestbranding=1`;
-    if (url.includes('vk.com')) {
-        match = url.match(/vk\.com\/video(-?\d+)_(\d+)/);
-        if (match) return `https://vk.com/video_ext.php?oid=${match[1]}&id=${match[2]}&autoplay=1&mute=1`;
-    }
-    match = url.match(/rutube\.ru\/video\/([a-zA-Z0-9]+)/);
-    if (match) return `https://rutube.ru/play/embed/${match[1]}?autoplay=1&mute=1&p=1`;
-    return null;
-}
-async function loadVideoSettings() {
-    try {
-        const response = await fetch('video_settings.json?' + Date.now());
-        if (!response.ok) throw new Error('no settings');
-        const data = await response.json();
-        const videoContainer = document.querySelector('.video-container');
-        const videoTitle = document.getElementById('videoTitle');
-        if (!videoContainer) return;
-        if (!data.enabled) { videoContainer.style.display = 'none'; return; }
-        videoContainer.style.display = 'block';
-        const videoWrapper = videoContainer.querySelector('.video-wrapper');
-        videoWrapper.innerHTML = '';
-        const loader = document.createElement('div');
-        loader.className = 'video-loader';
-        loader.innerHTML = '<div class="spinner"></div>';
-        videoWrapper.appendChild(loader);
-        if (data.type === 'url') {
-            const iframeSrc = parseVideoUrl(data.src);
-            if (iframeSrc) {
-                const iframe = document.createElement('iframe');
-                iframe.loading = 'lazy'; iframe.allowFullscreen = true; iframe.allow = 'autoplay; fullscreen';
-                iframe.src = iframeSrc;
-                videoWrapper.appendChild(iframe);
-                setTimeout(() => loader.remove(), 800);
+    function update() {
+        const center = window.innerHeight / 2;
+        let best = null;
+        let bestDist = Infinity;
+
+        pairs.forEach(({ item, el }) => {
+            const rect = el.getBoundingClientRect();
+            const visible = rect.bottom > 0 && rect.top < window.innerHeight;
+            if (!visible) return;
+            const mid = rect.top + rect.height / 2;
+            const dist = Math.abs(center - mid);
+            if (dist < bestDist) {
+                bestDist = dist;
+                best = item;
             }
-        }
-        if (data.title_enabled && data.title_text) { videoTitle.textContent = data.title_text; videoTitle.style.display = 'block'; }
-    } catch (e) {
-        const videoContainer = document.querySelector('.video-container');
-        if (videoContainer) videoContainer.style.display = 'none';
+        });
+
+        items.forEach((item) => item.classList.remove('active'));
+        if (best) best.classList.add('active');
+        ticking = false;
     }
+
+    function onScroll() {
+        if (!ticking) {
+            requestAnimationFrame(update);
+            ticking = true;
+        }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
 }
 
 /* ================================================================
-   ПОВОРОТ
+   ПРЕДУПРЕЖДЕНИЕ О ПОВОРОТЕ (мобильный ландшафт)
    ================================================================ */
 function setupRotateWarning() {
-    const isMobileUA = window.innerWidth < 768 || /Android|iPhone|iPad|iPod|BlackBerry|Opera Mini|IEMobile/i.test(navigator.userAgent);
-    if (!isMobileUA) return;
     const warning = document.getElementById('rotateWarning');
     if (!warning) return;
-    const check = () => warning.classList.toggle('active', window.innerWidth > window.innerHeight);
+    function check() {
+        const isMobile = window.innerWidth <= 900;
+        const isLandscape = window.innerWidth > window.innerHeight;
+        if (isMobile && isLandscape) {
+            warning.classList.add('active');
+        } else {
+            warning.classList.remove('active');
+        }
+    }
+    window.addEventListener('resize', check);
+    window.addEventListener('orientationchange', check);
     check();
-    window.addEventListener('resize', check, { passive: true });
-    window.addEventListener('orientationchange', () => setTimeout(check, 300), { passive: true });
 }
 
 /* ================================================================
    ИНИЦИАЛИЗАЦИЯ
    ================================================================ */
-document.addEventListener('DOMContentLoaded', function () {
-    renderReleases();
-    renderGenreCarousel();
-    resizeWave();
-    lastTime = performance.now();
-    requestAnimationFrame(animateWave);
-    updateScroll2();
-    setupLogoHideOnScroll();
-    setupTextScrollAnimation();
-    setupRevealAnimations();
-    setupDock();
-    setupRepertoireCarousel();
-    setupGenreTabs();
-    setupModals();
-    setupSocialTracking();
-    setupRotateWarning();
-    loadVideoSettings();
-    window.addEventListener('resize', () => { IS_MOBILE = window.innerWidth <= 768; resizeWave(); });
-});
+// Рендер динамического контента ДО observer'ов
+renderReleases();
+renderGenreCarousel();
+renderGenreTabs('heroGenreTabs');
+renderGenreTabs('radioGenreTabs');
+
+// Настройка табов жанров
+setupGenreTabs('heroGenreTabs', 'playerIframe', 'playerLabel');
+setupGenreTabs('radioGenreTabs', 'radioIframe', null);
+
+// Reveal-наблюдатели — после рендера!
+setupRevealObservers();
+
+// Остальные системы
+setupLogoHideOnScroll();
+setupTextScrollAnimation();
+setupRepertoireCarousel();
+setupModals();
+setupDockScrollSpy();
+setupRotateWarning();
+
+// Волна
+resizeWave();
 window.addEventListener('scroll', updateScroll2, { passive: true });
-fetch('track_visit.php?site=main', { method: 'GET', mode: 'no-cors' })
-    .catch(e => console.log('Статистика не отправлена', e));
+window.addEventListener('resize', () => {
+    resizeWave();
+}, { passive: true });
+requestAnimationFrame(animateWave);
 </script>
 </body>
 </html>
