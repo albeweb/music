@@ -59,7 +59,7 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .dock-item.active .dock-label{opacity:1;color:#fff}
 .dock-item.active::after{content:'';position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:30px;height:3px;border-radius:3px;background:linear-gradient(90deg,#FF3A01,#1DB954);box-shadow:0 0 14px rgba(29,185,84,.95)}
 @media(max-width:992px){.dock{padding:10px;gap:4px;border-radius:22px}.dock-item{width:68px;height:66px;gap:5px;padding:7px 5px;border-radius:14px}.dock-item i{font-size:22px}.dock-label{font-size:10px}.dock-item.active::after{width:24px;height:2.5px;bottom:3px}}
-/* [data-reveal] — только transform (opacity управляет секция через JS) */
+/* [data-reveal] — только transform */
 [data-reveal]{transform:perspective(1400px) rotateX(32deg) translateY(70px) translateZ(-100px) scale(.94);transform-origin:center bottom;transition:transform 1.2s var(--bn);will-change:transform}
 [data-reveal].in{transform:perspective(1400px) rotateX(0) translateY(0) translateZ(0) scale(1)}
 [data-reveal-stagger]>*{transform:perspective(900px) rotateY(-30deg) translateX(-40px) translateZ(-60px);transition:transform 1s var(--bn);will-change:transform}
@@ -98,32 +98,33 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .spinner{width:40px;height:40px;border:4px solid rgba(255,255,255,.3);border-top-color:#FF3A01;border-radius:50%;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .additional-sections{width:100%;position:relative;z-index:20;margin-top:60px;padding-top:20px;display:flex;flex-direction:column;align-items:center;perspective:1500px;perspective-origin:center 40%}
-/* Секции: opacity управляется через JS (fade-in / hold / fade-out). will-change для плавности. */
 .additional-sections > *{opacity:0;will-change:opacity}
-.section-block{margin:20px auto;position:relative;display:flex;flex-direction:column;align-items:center;width:calc(100% - 40px);max-width:1600px;padding:70px 40px;border-radius:40px;background:var(--gb);backdrop-filter:var(--gf);-webkit-backdrop-filter:var(--gf);border:1px solid var(--gl);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
-.player-section{width:100%;padding:100px 40px 140px;position:relative;display:flex;flex-direction:column;align-items:center}
-.player-section-inner{max-width:1000px;width:100%;margin:0 auto;display:flex;flex-direction:column;align-items:center}
-.player-title{font-family:var(--fm);font-size:clamp(32px,5vw,68px);font-weight:700;color:#fff;line-height:1.1;margin-bottom:30px;text-align:center;text-shadow:0 4px 30px rgba(0,0,0,.75),0 2px 10px rgba(0,0,0,.55);letter-spacing:-.01em}
-.genre-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px;padding:0 4px}
-.genre-tab{padding:8px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.25);background:rgba(15,12,30,.55);color:rgba(255,255,255,.85);font-size:13px;font-weight:500;font-family:var(--fm);cursor:pointer;transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s ease;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
-.genre-tab:hover{background:rgba(255,58,1,.28);border-color:rgba(255,58,1,.55);color:#fff;transform:translateY(-2px)}
-.genre-tab.active{background:var(--grd);border-color:transparent;color:#fff;box-shadow:0 4px 16px rgba(29,185,84,.35)}
-.player-box{width:100%;max-width:640px;background:rgba(18,13,34,.88);backdrop-filter:var(--gf);-webkit-backdrop-filter:var(--gf);border-radius:20px;padding:14px;border:1px solid rgba(255,255,255,.14);box-shadow:var(--sd);margin-bottom:20px}
-.player-box iframe{width:100%;height:120px;border:0;border-radius:12px;display:block}
-.player-label{text-align:center;font-size:12px;color:rgba(255,255,255,.65);margin-top:10px;letter-spacing:.5px;font-family:var(--fm)}
-.afisha-grid-header{grid-column:1/-1;font-family:var(--fm);font-size:clamp(40px,6vw,88px);font-weight:700;color:#fff;text-align:left;padding:0 0 20px 0;line-height:1;width:100%;text-shadow:0 4px 30px rgba(0,0,0,.7),0 2px 10px rgba(0,0,0,.5);letter-spacing:-.01em}
-.posters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px 18px;padding:0 40px;max-width:1500px;margin:0 auto;width:100%}
-.discography-subheader{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:26px 0 8px;text-align:left;width:100%}
-.discography-subheader:first-of-type{margin-top:0}
-.discography-subheader .sub-name{font-family:var(--fm);font-size:clamp(14px,1.6vw,18px);font-weight:700;color:var(--rd);text-transform:uppercase;letter-spacing:.1em;text-shadow:0 0 14px rgba(252,60,68,.45),0 2px 12px rgba(0,0,0,.6)}
-.discography-subheader .sub-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(252,60,68,.5),transparent)}
+.additional-sections > .discography-pin{opacity:1;will-change:auto}
+/* Discography pinned horizontal scroll */
+.discography-pin{position:relative;width:calc(100% - 40px);max-width:1600px;margin:20px auto;min-height:100vh}
+.discography-sticky{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;border-radius:40px;display:flex;flex-direction:column;background:var(--gb);backdrop-filter:var(--gf);-webkit-backdrop-filter:var(--gf);border:1px solid var(--gl);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+.discography-header{flex:0 0 auto;padding:60px 60px 30px;width:100%;box-sizing:border-box;text-align:left;position:relative;z-index:3}
+.discography-header .afisha-grid-header{grid-column:auto;font-size:clamp(32px,4vw,60px);padding:0;margin:0;text-align:left;width:auto}
+.discography-header .track-eyebrow{margin-bottom:14px}
+.discography-track-wrap{flex:1 1 auto;display:flex;align-items:center;overflow:hidden;padding:0 0 60px;mask-image:linear-gradient(90deg,transparent 0,#000 80px,#000 calc(100% - 80px),transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 80px,#000 calc(100% - 80px),transparent 100%)}
+.discography-track{display:flex;gap:28px;padding:0 80px;will-change:transform}
+.discography-track .poster-card{flex:0 0 auto;width:340px;opacity:1 !important;transform:none !important;transition:transform .35s var(--bn) !important;will-change:auto}
+.discography-track .poster-card:hover{transform:translateY(-6px) scale(1.03) !important}
+.discography-track .poster-card-cover{box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.discography-track .poster-card:hover .poster-card-cover{box-shadow:0 28px 60px rgba(29,185,84,.35),0 0 0 1px rgba(255,255,255,.1)}
+.discography-track .poster-card-cover img{transition:transform .4s ease}
+.discography-track .poster-card:hover .poster-card-cover img{transform:scale(1.06)}
+.discography-track .poster-card-meta{padding:12px 4px 4px}
+.discography-track .poster-card-title{font-size:15px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.discography-track .poster-card-sub{font-size:12.5px}
+.discography-track .poster-card-play{opacity:1;transform:translateY(0) scale(1);width:44px;height:44px;font-size:15px;bottom:12px;right:12px}
+.discography-progress{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:240px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;z-index:5}
+.discography-progress-bar{height:100%;width:0%;background:var(--grd);border-radius:2px;box-shadow:0 0 10px rgba(29,185,84,.6)}
 .poster-card{position:relative;background:transparent;border-radius:12px;display:flex;flex-direction:column;opacity:0;transform:perspective(1000px) rotateY(var(--start-angle,35deg)) translateZ(-80px) translateY(40px);transition:opacity .8s var(--sm),transform .9s var(--bn);will-change:opacity,transform}
 .poster-card.visible{opacity:1;transform:perspective(1000px) rotateY(0) translateZ(0) translateY(0)!important}
 .poster-card:hover{transform:perspective(1000px) rotateY(0) translateZ(20px) translateY(-4px)!important}
 .poster-card-cover{width:100%;aspect-ratio:1;position:relative;border-radius:12px;overflow:hidden;background:#1a1a1a;box-shadow:0 8px 24px rgba(0,0,0,.55);transition:box-shadow .35s ease}
-.poster-card:hover .poster-card-cover{box-shadow:0 24px 44px rgba(29,185,84,.28),0 0 0 1px rgba(255,255,255,.08)}
 .poster-card-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-.poster-card:hover .poster-card-cover img{transform:scale(1.08)}
 .poster-card-play{position:absolute;bottom:10px;right:10px;width:40px;height:40px;border-radius:50%;background:#1DB954;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;opacity:0;transform:translateY(8px) scale(.85);transition:opacity .3s var(--bn),transform .3s var(--bn);box-shadow:0 8px 20px rgba(29,185,84,.5);z-index:3}
 .poster-card:hover .poster-card-play{opacity:1;transform:translateY(0) scale(1)}
 .poster-card-play:hover{transform:scale(1.12)!important;box-shadow:0 12px 28px rgba(29,185,84,.7)}
@@ -134,6 +135,17 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .poster-card-meta{padding:10px 2px 2px;text-align:left}
 .poster-card-title{font-family:var(--fm);font-size:14px;font-weight:500;color:#fff;line-height:1.3;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;letter-spacing:-.005em}
 .poster-card-sub{font-family:var(--fm);font-size:12px;font-weight:400;color:#bbb;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-section{width:100%;padding:100px 40px 140px;position:relative;display:flex;flex-direction:column;align-items:center}
+.player-section-inner{max-width:1000px;width:100%;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.player-title{font-family:var(--fm);font-size:clamp(32px,5vw,68px);font-weight:700;color:#fff;line-height:1.1;margin-bottom:30px;text-align:center;text-shadow:0 4px 30px rgba(0,0,0,.75),0 2px 10px rgba(0,0,0,.55);letter-spacing:-.01em}
+.genre-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px;padding:0 4px}
+.genre-tab{padding:8px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.25);background:rgba(15,12,30,.55);color:rgba(255,255,255,.85);font-size:13px;font-weight:500;font-family:var(--fm);cursor:pointer;transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s ease;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.genre-tab:hover{background:rgba(255,58,1,.28);border-color:rgba(255,58,1,.55);color:#fff;transform:translateY(-2px)}
+.genre-tab.active{background:var(--grd);border-color:transparent;color:#fff;box-shadow:0 4px 16px rgba(29,185,84,.35)}
+.player-box{width:100%;max-width:640px;background:rgba(18,13,34,.88);backdrop-filter:var(--gf);-webkit-backdrop-filter:var(--gf);border-radius:20px;padding:14px;border:1px solid rgba(255,255,255,.14);box-shadow:var(--sd);margin-bottom:20px}
+.player-box iframe{width:100%;height:120px;border:0;border-radius:12px;display:block}
+.player-label{text-align:center;font-size:12px;color:rgba(255,255,255,.65);margin-top:10px;letter-spacing:.5px;font-family:var(--fm)}
+.afisha-grid-header{font-family:var(--fm);font-size:clamp(40px,6vw,88px);font-weight:700;color:#fff;text-align:left;padding:0 0 20px 0;line-height:1;width:100%;text-shadow:0 4px 30px rgba(0,0,0,.7),0 2px 10px rgba(0,0,0,.5);letter-spacing:-.01em}
 .repertoire-section{width:calc(100% - 40px);max-width:1600px;margin:20px auto;padding:100px 40px;display:flex;flex-direction:row;align-items:flex-start;justify-content:space-between;gap:10px;border-radius:40px;background:var(--gb);backdrop-filter:var(--gf);-webkit-backdrop-filter:var(--gf);border:1px solid var(--gl);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
 .repertoire-header{flex:1;text-align:left;padding-left:10%}
 .repertoire-badge{display:inline-flex;align-items:center;background:rgba(29,185,84,.15);border:1px solid rgba(29,185,84,.45);padding:7px 20px;border-radius:60px;font-size:12px;letter-spacing:.1em;color:var(--gr);text-transform:uppercase;margin-bottom:20px;font-family:var(--fm);font-weight:500}
@@ -291,13 +303,15 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .rotate-warning h2{font-size:1.8rem;font-weight:600;margin-bottom:12px}
 .rotate-warning p{color:#9a94b0;font-size:1rem;max-width:360px;line-height:1.6}
 @media(max-width:992px){
-.section-block{padding:50px 20px;border-radius:28px;width:calc(100% - 20px);margin:14px auto}
 .player-section{padding:70px 20px 120px}
 .player-box{padding:10px;border-radius:16px}
 .player-box iframe{height:100px}
 .genre-tab{padding:7px 14px;font-size:11px}
-.posters-grid{padding:0 20px;gap:18px 14px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 .afisha-grid-header{font-size:clamp(32px,6vw,52px)}
+.discography-header{padding:40px 30px 20px}
+.discography-track{gap:20px;padding:0 50px}
+.discography-track .poster-card{width:260px}
+.discography-progress{width:180px;bottom:22px}
 .repertoire-section{flex-direction:column;align-items:center;padding:60px 20px 40px;gap:0;width:calc(100% - 20px);margin:14px auto;border-radius:28px}
 .repertoire-header{text-align:center;padding-left:0}
 .repertoire-title-main{text-align:center;font-size:clamp(32px,7vw,56px)}
@@ -329,8 +343,8 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 }
 @media(max-width:768px){
 :root{--db:0}
-.section-block,.repertoire-section,.team-section,.player-box,.demo-radio,.faq-item,.track-eyebrow,.social-btn,.footer,.genre-tab,.poster-card-cover,.dock{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.section-block,.repertoire-section,.team-section{background:rgba(20,16,40,.94)}
+.repertoire-section,.team-section,.player-box,.demo-radio,.faq-item,.track-eyebrow,.social-btn,.footer,.genre-tab,.poster-card-cover,.dock{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.repertoire-section,.team-section{background:rgba(20,16,40,.94)}
 .player-box,.demo-radio{background:rgba(20,16,40,.96)}
 .faq-item{background:rgba(20,16,40,.92)}
 .track-eyebrow{background:rgba(15,12,30,.85);border-color:rgba(255,255,255,.22)}
@@ -339,7 +353,6 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .social-btn{background:rgba(15,12,30,.8)}
 .dock{background:rgba(12,10,26,.98)}
 .accent{filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}
-/* На мобилке opacity тоже через JS-фейд, оставляем transform-переходы. */
 [data-reveal]{transform:translateY(28px) scale(.97)!important;transition:transform .55s cubic-bezier(.2,.7,.3,1)!important;will-change:auto}
 [data-reveal].in{transform:translateY(0) scale(1)!important}
 [data-reveal-stagger]>*{transform:translateY(18px)!important;transition:transform .45s cubic-bezier(.2,.7,.3,1)!important;will-change:auto}
@@ -353,16 +366,17 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 [data-reveal-stagger].in>*:nth-child(7){transition-delay:.33s}
 [data-reveal-stagger].in>*:nth-child(8){transition-delay:.38s}
 [data-reveal-stagger].in>*:nth-child(n+9){transition-delay:.43s}
-.poster-card{transform:translateY(18px) scale(.97)!important;transition:opacity .45s ease-out,transform .45s cubic-bezier(.2,.7,.3,1)!important;will-change:auto}
-.poster-card.visible{transform:translateY(0) scale(1)!important}
-.poster-card:hover{transform:translateY(-2px) scale(1.02)!important}
+.discography-pin{width:calc(100% - 20px);margin:14px auto}
+.discography-sticky{border-radius:28px;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(20,16,40,.94)}
+.discography-header{padding:30px 20px 16px}
+.discography-track-wrap{padding:0 0 40px;mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%)}
+.discography-track{gap:16px;padding:0 40px}
+.discography-track .poster-card{width:200px}
+.discography-progress{width:160px;bottom:16px}
 .poster-card-cover{box-shadow:0 6px 18px rgba(0,0,0,.5)}
-.poster-card:hover .poster-card-cover{box-shadow:0 12px 28px rgba(29,185,84,.25)}
 .poster-card-play{opacity:1;transform:translateY(0) scale(1);width:32px;height:32px;font-size:12px;bottom:8px;right:8px}
 .poster-card-cover img{transition:transform .3s ease}
 .poster-card:hover .poster-card-cover img{transform:none}
-.poster-card-title{font-size:12.5px}
-.poster-card-sub{font-size:11px}
 .type-badge{font-size:8px;padding:2px 6px;top:6px;left:6px}
 .track-eyebrow{animation:none!important}
 .repertoire-carousel{perspective:none}
@@ -386,9 +400,6 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .genre-tab{padding:6px 11px;font-size:10px}
 .player-box iframe{height:90px}
 .afisha-grid-header{font-size:clamp(30px,7vw,44px);padding:8px 0 14px 0}
-.posters-grid{padding:0 12px;gap:14px 10px;grid-template-columns:repeat(3,1fr)}
-.discography-subheader{gap:10px;margin:18px 0 6px}
-.discography-subheader .sub-name{font-size:12px}
 .demo-radio{padding:14px}
 .demo-buttons{width:100%}
 .demo-buttons .btn{flex:1 1 200px;font-size:14px;min-height:48px}
@@ -432,11 +443,11 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 @media(max-width:480px){
 [data-reveal]{transform:translateY(18px)!important;transition-duration:.45s!important}
 [data-reveal-stagger]>*{transform:translateY(12px)!important;transition-duration:.4s!important}
-.poster-card{transform:translateY(12px)!important;transition-duration:.4s!important}
-.posters-grid{grid-template-columns:repeat(2,1fr);gap:12px 10px;padding:0 8px}
-.poster-card-title{font-size:11.5px}
-.poster-card-sub{font-size:10px}
-.poster-card-play{width:28px;height:28px;font-size:11px;bottom:6px;right:6px}
+.discography-track .poster-card{width:170px}
+.discography-track{gap:12px;padding:0 30px}
+.discography-header{padding:20px 14px 12px}
+.discography-track-wrap{padding:0 0 30px}
+.discography-progress{width:140px;bottom:12px}
 .repertoire-section{padding:40px 14px 30px}
 .repertoire-carousel{height:340px;margin-top:20px}
 .repertoire-slides{height:340px}
@@ -512,7 +523,18 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 </div>
 <a href="https://disk.yandex.com/d/-E67dJQXa2KYsg" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-reveal><i class="fas fa-download"></i> Скачать бесплатно</a>
 </div></section>
-<div class="section-block" id="discography"><div class="posters-grid" id="dynamic-posters-container"></div></div>
+<section class="discography-pin" id="discography">
+<div class="discography-sticky">
+<div class="discography-header">
+<div class="track-eyebrow" data-reveal><span class="track-eyebrow-num">03</span><span class="track-eyebrow-sep">—</span><span class="track-eyebrow-label">Дискография</span></div>
+<h2 class="afisha-grid-header" data-reveal>Дискография <span class="accent accent-white">БИЭЛЭМ</span></h2>
+</div>
+<div class="discography-track-wrap">
+<div class="discography-track" id="discographyTrack"></div>
+</div>
+<div class="discography-progress"><div class="discography-progress-bar" id="discographyProgress"></div></div>
+</div>
+</section>
 <div class="repertoire-section" id="copyright-free">
 <div class="repertoire-header">
 <div class="track-eyebrow" data-reveal><span class="track-eyebrow-num">04</span><span class="track-eyebrow-sep">—</span><span class="track-eyebrow-label">Без авторских прав</span></div>
@@ -734,12 +756,9 @@ function card(it){
   return `<div class="poster-card"><div class="poster-card-cover"><img src="${it.img}" alt="${it.title}" loading="lazy">${bh}<a href="${YANDEX_URL}" target="_blank" rel="noopener noreferrer" class="poster-card-play" aria-label="Слушать ${it.title}"><i class="fas fa-play"></i></a></div><div class="poster-card-meta"><div class="poster-card-title">${it.title}</div><div class="poster-card-sub">${it.sub}</div></div></div>`;
 }
 function renderReleases(){
-  const c=$('dynamic-posters-container');if(!c)return;
-  let h=`<div class="track-eyebrow" data-reveal style="grid-column:1/-1;justify-self:start;margin-bottom:0"><span class="track-eyebrow-num">03</span><span class="track-eyebrow-sep">—</span><span class="track-eyebrow-label">Дискография</span></div><div class="afisha-grid-header" data-reveal>Дискография <span class="accent accent-white">БИЭЛЭМ</span></div>`;
-  for(const g of RELEASES){
-    h+=`<div class="discography-subheader" data-reveal><span class="sub-name">${g.group}</span><span class="sub-line"></span></div>`;
-    for(const i of g.items)h+=card(i);
-  }
+  const c=$('discographyTrack');if(!c)return;
+  let h='';
+  for(const g of RELEASES){for(const i of g.items)h+=card(i);}
   c.innerHTML=h;
 }
 function renderCarousel(){
@@ -842,7 +861,6 @@ function setupLogo(){
   },{passive:true});
 }
 
-/* Hero-текст: fade-in → hold → fade-out */
 function setupTextAnim(){
   if(IS_MOBILE)return;
   const c=qs('.text-sticky-container'),l=qs('.text-left'),r=qs('.text-right');
@@ -863,26 +881,26 @@ function setupTextAnim(){
   upd();
 }
 
-/* Секции: fade-in → hold → fade-out как у hero-текста */
+/* Секции: fade-in → hold → fade-out (кроме discography-pin) */
 function setupSectionFade(){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const sections=qsa('.additional-sections > *');
-  if(!sections.length) return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const sections=qsa('.additional-sections > *:not(.discography-pin)');
+  if(!sections.length)return;
   let ticking=false;
   const ss=x=>x*x*(3-2*x);
-  const inEnd=IS_MOBILE?0.10:0.15;   // к этому прогрессу секция полностью видна
-  const outStart=IS_MOBILE?0.90:0.85; // с этого прогресса секция начинает угасать
+  const inEnd=IS_MOBILE?0.10:0.15;
+  const outStart=IS_MOBILE?0.90:0.85;
   function update(){
     const wh=innerHeight;
     for(const el of sections){
       const rect=el.getBoundingClientRect();
       const range=rect.height+wh;
-      if(range<=0) continue;
+      if(range<=0)continue;
       let p=(wh-rect.top)/range;
       p=Math.max(0,Math.min(1,p));
       let o;
-      if(p<inEnd) o=ss(p/inEnd);
-      else if(p>outStart) o=1-ss((p-outStart)/(1-outStart));
+      if(p<inEnd)o=ss(p/inEnd);
+      else if(p>outStart)o=1-ss((p-outStart)/(1-outStart));
       else o=1;
       el.style.opacity=o;
     }
@@ -896,20 +914,41 @@ function setupSectionFade(){
   update();
 }
 
-/* Reveal внутри секций — только transform (opacity общий через секцию) */
+/* Discography: scroll-jack (вертикальный скролл → горизонтальное движение ленты) */
+function setupDiscographyPin(){
+  const pin=$('discography'),track=$('discographyTrack'),bar=$('discographyProgress');
+  if(!pin||!track)return;
+  let needed=0;
+  function compute(){
+    const tw=track.scrollWidth,vw=innerWidth;
+    needed=Math.max(0,tw-vw);
+    const factor=IS_MOBILE?2.5:1.5;
+    const scrollDist=Math.ceil(needed/factor);
+    pin.style.height=`calc(100vh + ${scrollDist}px)`;
+  }
+  function update(){
+    const rect=pin.getBoundingClientRect(),vh=innerHeight,range=pin.offsetHeight-vh;
+    if(range<=0){track.style.transform='translateX(0)';if(bar)bar.style.width='0%';return;}
+    const scrolled=Math.max(0,Math.min(range,-rect.top));
+    const progress=scrolled/range;
+    track.style.transform=`translateX(${-progress*needed}px)`;
+    if(bar)bar.style.width=`${progress*100}%`;
+  }
+  addEventListener('scroll',update,{passive:true});
+  addEventListener('resize',()=>{compute();update();},{passive:true});
+  addEventListener('load',()=>{compute();update();});
+  if(window.ResizeObserver){
+    const ro=new ResizeObserver(()=>{compute();update();});
+    ro.observe(track);
+  }
+  compute();update();
+}
+
 function setupReveal(){
   const ro=new IntersectionObserver(es=>{
-    es.forEach(e=>{
-      if(e.isIntersecting) e.target.classList.add('in');
-    });
+    es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});
   },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   qsa('[data-reveal],[data-reveal-stagger]').forEach(el=>ro.observe(el));
-  const co=new IntersectionObserver(es=>{
-    es.forEach(e=>{
-      if(e.isIntersecting) e.target.classList.add('visible');
-    });
-  },{threshold:.1,rootMargin:'0px 0px -6% 0px'});
-  qsa('.poster-card').forEach(el=>co.observe(el));
 }
 
 function setupCarousel(){
@@ -959,12 +998,12 @@ function setupScrollSpy(){
   const pairs=items.map(it=>({item:it,el:$(it.dataset.target)})).filter(p=>p.el);
   let tick=false;
   const upd=()=>{
-    const center=innerHeight/2;let best=null,bd=Infinity;
+    let best=null,bd=0;
     pairs.forEach(({item,el})=>{
       const r=el.getBoundingClientRect();
       if(r.bottom<=0||r.top>=innerHeight)return;
-      const d=Math.abs(center-(r.top+r.height/2));
-      if(d<bd){bd=d;best=item;}
+      const visible=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);
+      if(visible>bd){bd=visible;best=item;}
     });
     items.forEach(i=>i.classList.remove('active'));
     if(best)best.classList.add('active');
@@ -994,7 +1033,8 @@ renderTabs('radioGenreTabs');
 setupTabs('heroGenreTabs','playerIframe','playerLabel');
 setupTabs('radioGenreTabs','radioIframe',null);
 setupReveal();
-setupSectionFade();   // ← новый плавный fade-in/hold/fade-out секций
+setupSectionFade();
+setupDiscographyPin();
 setupLogo();
 setupTextAnim();
 setupCarousel();
