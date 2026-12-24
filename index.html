@@ -112,9 +112,8 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .posters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px 18px;padding:0 40px;max-width:1500px;margin:0 auto;width:100%}
 .discography-subheader{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:26px 0 8px;text-align:left;width:100%}
 .discography-subheader:first-of-type{margin-top:0}
-.discography-subheader .sub-name{font-family:var(--fm);font-size:clamp(14px,1.6vw,18px);font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.1em;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.discography-subheader .sub-count{font-family:var(--fm);font-size:10px;font-weight:700;color:#fff;padding:3px 10px;background:var(--grd);border-radius:20px;white-space:nowrap;letter-spacing:.05em}
-.discography-subheader .sub-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(29,185,84,.5),transparent)}
+.discography-subheader .sub-name{font-family:var(--fm);font-size:clamp(14px,1.6vw,18px);font-weight:700;color:var(--rd);text-transform:uppercase;letter-spacing:.1em;text-shadow:0 0 14px rgba(252,60,68,.45),0 2px 12px rgba(0,0,0,.6)}
+.discography-subheader .sub-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(252,60,68,.5),transparent)}
 .poster-card{position:relative;background:transparent;border-radius:12px;display:flex;flex-direction:column;opacity:0;transform:perspective(1000px) rotateY(var(--start-angle,35deg)) translateZ(-80px) translateY(40px);transition:opacity .8s var(--sm),transform .9s var(--bn);will-change:opacity,transform}
 .poster-card.visible{opacity:1;transform:perspective(1000px) rotateY(0) translateZ(0) translateY(0)!important}
 .poster-card:hover{transform:perspective(1000px) rotateY(0) translateZ(20px) translateY(-4px)!important}
@@ -386,7 +385,6 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .posters-grid{padding:0 12px;gap:14px 10px;grid-template-columns:repeat(3,1fr)}
 .discography-subheader{gap:10px;margin:18px 0 6px}
 .discography-subheader .sub-name{font-size:12px}
-.discography-subheader .sub-count{font-size:9px;padding:2px 8px}
 .demo-radio{padding:14px}
 .demo-buttons{width:100%}
 .demo-buttons .btn{flex:1 1 200px;font-size:14px;min-height:48px}
@@ -734,7 +732,7 @@ function renderReleases(){
   const c=$('dynamic-posters-container');if(!c)return;
   let h=`<div class="track-eyebrow" data-reveal style="grid-column:1/-1;justify-self:start;margin-bottom:0"><span class="track-eyebrow-num">03</span><span class="track-eyebrow-sep">—</span><span class="track-eyebrow-label">Дискография</span></div><div class="afisha-grid-header" data-reveal>Дискография <span class="accent accent-white">БИЭЛЭМ</span></div>`;
   for(const g of RELEASES){
-    h+=`<div class="discography-subheader" data-reveal><span class="sub-name">${g.group}</span><span class="sub-count">${g.items.length}</span><span class="sub-line"></span></div>`;
+    h+=`<div class="discography-subheader" data-reveal><span class="sub-name">${g.group}</span><span class="sub-line"></span></div>`;
     for(const i of g.items)h+=card(i);
   }
   c.innerHTML=h;
@@ -824,7 +822,6 @@ function animWave(n){
   updBars(dt,tSec);drawWave();
 }
 
-/* LOGO */
 function setupLogo(){
   const lc=$('logoContainer');if(!lc)return;
   const st=100,lh=250;
@@ -840,7 +837,6 @@ function setupLogo(){
   },{passive:true});
 }
 
-/* STICKY TEXT */
 function setupTextAnim(){
   if(IS_MOBILE)return;
   const c=qs('.text-sticky-container'),l=qs('.text-left'),r=qs('.text-right');
@@ -861,7 +857,6 @@ function setupTextAnim(){
   upd();
 }
 
-/* REVEAL */
 function setupReveal(){
   const ro=new IntersectionObserver(es=>{
     es.forEach(e=>{
@@ -879,7 +874,6 @@ function setupReveal(){
   qsa('.poster-card').forEach(el=>co.observe(el));
 }
 
-/* CAROUSEL */
 function setupCarousel(){
   const items=qsa('.repertoire-item'),dots=qsa('.repertoire-dot'),car=$('repertoireCarousel');
   if(!items.length)return;
@@ -901,7 +895,6 @@ function setupCarousel(){
   upd();start();
 }
 
-/* MODALS */
 const openM=id=>{qsa('.modal-overlay.open').forEach(m=>{if(m.id!==id)m.classList.remove('open')});const m=$(id);if(m)m.classList.add('open');},
 closeM=id=>{const m=$(id);if(m)m.classList.remove('open');};
 function setupModals(){
@@ -923,7 +916,6 @@ function setupModals(){
   if(ac&&pb)ac.addEventListener('change',()=>pb.classList.toggle('btn-disabled',!ac.checked));
 }
 
-/* SCROLLSPY */
 function setupScrollSpy(){
   const items=qsa('.dock-item[data-target]');
   const pairs=items.map(it=>({item:it,el:$(it.dataset.target)})).filter(p=>p.el);
@@ -946,7 +938,6 @@ function setupScrollSpy(){
   upd();
 }
 
-/* ROTATE */
 function setupRotate(){
   const w=$('rotateWarning');if(!w)return;
   const ck=()=>{
@@ -958,7 +949,6 @@ function setupRotate(){
   ck();
 }
 
-/* INIT */
 renderReleases();
 renderCarousel();
 renderTabs('heroGenreTabs');
