@@ -810,6 +810,28 @@ function setupHeroSequence(){
   addEventListener('resize',onScroll,{passive:true});
   update();
 }
+function setupHeroMobileSteps(){
+  if(!IS_MOBILE)return;
+  const scene=qs('.hero-scene');
+  if(!scene)return;
+  let range=scene.offsetHeight-innerHeight;
+  let TARGETS={0:0,1:Math.round(range*0.40),2:Math.round(range*0.88)};
+  let step=0,transitioning=false,active=true;
+  function calc(){range=scene.offsetHeight-innerHeight;TARGETS={0:0,1:Math.round(range*0.40),2:Math.round(range*0.88)};}
+  function syncStep(){if(scrollY<TARGETS[1]/2)step=0;else if(scrollY<(TARGETS[1]+TARGETS[2])/2)step=1;else step=2;}
+  function goTo(n){n=Math.max(0,Math.min(2,n));if(n===step)return;step=n;transitioning=true;scrollTo({top:TARGETS[n],behavior:'smooth'});setTimeout(()=>{transitioning=false;},750);}
+  function release(){step=3;transitioning=true;active=false;scrollTo({top:range+1,behavior:'smooth'});setTimeout(()=>{transitioning=false;},750);}
+  function tryGo(dir){if(transitioning)return;if(dir>0){if(step>=2){release();return;}goTo(step+1);}else{if(step<=0)return;goTo(step-1);}}
+  addEventListener('wheel',e=>{if(!active)return;e.preventDefault();if(Math.abs(e.deltaY)<4)return;tryGo(e.deltaY>0?1:-1);},{passive:false});
+  let tY=null,tX=null,touchInteractive=false;
+  addEventListener('touchstart',e=>{if(!active)return;tY=e.touches[0].clientY;tX=e.touches[0].clientX;touchInteractive=!!e.target.closest('button, a, input, .genre-tab, .player-box, iframe, .genre-tabs');},{passive:true});
+  addEventListener('touchmove',e=>{if(!active)return;if(tY===null)return;const dy=tY-e.touches[0].clientY;const dx=tX-e.touches[0].clientX;if(Math.abs(dx)>Math.abs(dy))return;e.preventDefault();if(transitioning)return;const th=touchInteractive?80:40;if(Math.abs(dy)>th){tryGo(dy>0?1:-1);tY=null;}},{passive:false});
+  addEventListener('touchend',()=>{tY=null;tX=null;touchInteractive=false;},{passive:true});
+  addEventListener('touchcancel',()=>{tY=null;tX=null;touchInteractive=false;},{passive:true});
+  addEventListener('scroll',()=>{if(active)return;if(scrollY<range-5){active=true;transitioning=false;syncStep();}},{passive:true});
+  addEventListener('resize',calc,{passive:true});
+  syncStep();
+}
 function setupSectionFade(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const sections=qsa('.additional-sections > *:not(.discography-pin)');if(!sections.length)return;let ticking=false;const ss=x=>x*x*(3-2*x);const inEnd=IS_MOBILE?0.10:0.15;const outStart=IS_MOBILE?0.90:0.85;function update(){const wh=innerHeight;const rects=[];for(let i=0;i<sections.length;i++)rects.push(sections[i].getBoundingClientRect());for(let i=0;i<sections.length;i++){const rect=rects[i],range=rect.height+wh;if(range<=0){sections[i].style.opacity=1;continue;}let p=(wh-rect.top)/range;p=Math.max(0,Math.min(1,p));let o;if(p<inEnd)o=ss(p/inEnd);else if(p>outStart)o=1-ss((p-outStart)/(1-outStart));else o=1;sections[i].style.opacity=o;}ticking=false;}function onScroll(){if(!ticking){requestAnimationFrame(update);ticking=true;}}addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});update();}
 function setupDiscographyPin(){if(IS_MOBILE)return;const pin=$('discography'),track=$('discographyTrack'),bar=$('discographyProgress');if(!pin||!track)return;let needed=0,targetX=0,currentX=0,running=false;function compute(){const cards=qsa('.poster-card',track);if(!cards.length){needed=0;pin.style.height='100vh';return;}const last=cards[cards.length-1];const vw=innerWidth;const buffer=IS_MOBILE?20:40;const lastRight=last.offsetLeft+last.offsetWidth;needed=Math.max(0,lastRight+buffer-vw);const factor=IS_MOBILE?2.5:1.5;const scrollDist=Math.ceil(needed/factor);pin.style.height=`calc(100vh + ${scrollDist}px)`;}function computeTarget(){const rect=pin.getBoundingClientRect(),vh=innerHeight,range=pin.offsetHeight-vh;if(range<=0){targetX=0;return;}const scrolled=Math.max(0,Math.min(range,-rect.top));const progress=scrolled/range;targetX=-progress*needed;}function tick(){const diff=targetX-currentX;if(Math.abs(diff)<0.3){currentX=targetX;track.style.transform=`translateX(${currentX.toFixed(2)}px)`;if(bar&&needed>0)bar.style.width=`${Math.min(100,Math.max(0,-currentX/needed*100))}%`;running=false;return;}currentX+=diff*0.15;track.style.transform=`translateX(${currentX.toFixed(2)}px)`;if(bar&&needed>0)bar.style.width=`${Math.min(100,Math.max(0,-currentX/needed*100))}%`;requestAnimationFrame(tick);}function ensureAnim(){if(!running){running=true;requestAnimationFrame(tick);}}function onScroll(){computeTarget();ensureAnim();}addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{compute();computeTarget();ensureAnim();},{passive:true});addEventListener('load',()=>{compute();computeTarget();ensureAnim();});if(window.ResizeObserver){const ro=new ResizeObserver(()=>{compute();computeTarget();ensureAnim();});ro.observe(track);}compute();computeTarget();}
 function setupReveal(){const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});qsa('[data-reveal],[data-reveal-stagger]').forEach(el=>ro.observe(el));}
@@ -825,6 +847,7 @@ function initRadio(){renderTabs('radioGenreTabs');setupTabs('radioGenreTabs','ra
 function initDiscography(){renderReleases();setupDiscographyPin();}
 function initCarousel(){renderCarousel();setupCarousel();}
 setupHeroSequence();
+setupHeroMobileSteps();
 setupReveal();
 setupSectionFade();
 setupModals();
