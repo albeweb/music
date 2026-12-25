@@ -44,7 +44,6 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
   --bn:cubic-bezier(.34,1.56,.64,1);
   --sm:cubic-bezier(.2,.8,.2,1);
   --fm:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-  --sw:#d8d8d8;
   --dock-h:130px;
 }
 ::-webkit-scrollbar{width:6px;height:6px}
@@ -112,14 +111,6 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .text-left,.text-right{opacity:0;transform:translateY(30px);font-size:clamp(37px,7vw,92px);font-weight:700;line-height:1;color:#fff;text-shadow:var(--ts)}
 .text-left{text-align:left}
 .text-right{text-align:right;margin-top:.2em}
-.video-container{width:100%;margin:0;padding:0;position:relative;z-index:20;display:none}
-.video-wrapper{width:100%;aspect-ratio:16/9;margin:0;border:none;border-radius:0;overflow:hidden;position:relative;background:#000}
-.video-wrapper iframe,.video-wrapper video{width:100%;height:100%;display:block;border:none}
-.video-wrapper video{object-fit:cover}
-.video-title{width:100%;text-align:center;margin-top:20px;font-size:clamp(18px,4vw,28px);font-weight:500;color:#fff;padding:0 20px}
-.video-loader{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:10}
-.spinner{width:40px;height:40px;border:4px solid rgba(255,255,255,.3);border-top-color:#FF3A01;border-radius:50%;animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
 .additional-sections{width:100%;position:relative;z-index:20;margin-top:60px;padding-top:20px;display:flex;flex-direction:column;align-items:center;perspective:1500px;perspective-origin:center 40%}
 .additional-sections > *{opacity:0;will-change:opacity}
 .additional-sections > .discography-pin{opacity:1;will-change:auto}
@@ -129,7 +120,6 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .discography-header{flex:0 0 auto;padding:60px 60px 30px;width:100%;box-sizing:border-box;text-align:left;position:relative;z-index:3}
 .discography-header .afisha-grid-header{grid-column:auto;font-size:clamp(32px,4vw,60px);padding:0;margin:0;text-align:left;width:auto}
 .discography-header .track-eyebrow{margin-bottom:14px}
-/* PC: сдвигаем sticky под dock */
 @media(min-width:769px){
   .discography-sticky{top:var(--dock-h);height:calc(100vh - var(--dock-h))}
   .discography-header{padding-top:30px}
@@ -148,13 +138,10 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .discography-track .poster-card-play{opacity:1;transform:translateY(0) scale(1);width:48px;height:48px;font-size:16px;bottom:14px;right:14px}
 .discography-progress{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:240px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;z-index:5}
 .discography-progress-bar{height:100%;width:0%;background:var(--grd);border-radius:2px;box-shadow:0 0 10px rgba(29,185,84,.6)}
-.poster-card{position:relative;background:transparent;border-radius:12px;display:flex;flex-direction:column;opacity:0;transform:perspective(1000px) rotateY(var(--start-angle,35deg)) translateZ(-80px) translateY(40px);transition:opacity .8s var(--sm),transform .9s var(--bn);will-change:opacity,transform}
-.poster-card.visible{opacity:1;transform:perspective(1000px) rotateY(0) translateZ(0) translateY(0)!important}
-.poster-card:hover{transform:perspective(1000px) rotateY(0) translateZ(20px) translateY(-4px)!important}
+.poster-card{position:relative;background:transparent;border-radius:12px;display:flex;flex-direction:column}
 .poster-card-cover{width:100%;aspect-ratio:1;position:relative;border-radius:12px;overflow:hidden;background:#1a1a1a;box-shadow:0 8px 24px rgba(0,0,0,.55);transition:box-shadow .35s ease}
 .poster-card-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
 .poster-card-play{position:absolute;bottom:10px;right:10px;width:40px;height:40px;border-radius:50%;background:#1DB954;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;opacity:0;transform:translateY(8px) scale(.85);transition:opacity .3s var(--bn),transform .3s var(--bn);box-shadow:0 8px 20px rgba(29,185,84,.5);z-index:3}
-.poster-card:hover .poster-card-play{opacity:1;transform:translateY(0) scale(1)}
 .poster-card-play:hover{transform:scale(1.12)!important;box-shadow:0 12px 28px rgba(29,185,84,.7)}
 .type-badge{position:absolute;top:8px;left:8px;font-family:var(--fm);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:3px 7px;border-radius:10px;z-index:4;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .type-badge.album{background:rgba(0,0,0,.75);color:#fff;border:1px solid rgba(255,255,255,.15)}
@@ -469,7 +456,6 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .modal{padding:24px 16px;border-radius:20px}
 .modal.agree-modal{padding:20px 14px;border-radius:20px}
 .track-eyebrow{font-size:10px;padding:6px 12px;letter-spacing:.18em;margin-bottom:14px;gap:8px}
-.discography-track-wrap{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40px);mask-image:linear-gradient(90deg,transparent 0,#000 40px)}
 }
 @media(max-width:480px){
 [data-reveal]{transform:translateY(18px)!important;transition-duration:.45s!important}
@@ -525,7 +511,6 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs><linearGradient id="grad-icon" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF3A01"/><stop offset="100%" stop-color="#1DB954"/></linearGradient></defs></svg>
 <nav class="dock" id="dock" aria-label="Навигация по секциям">
 <a href="#hero" class="dock-item" data-target="hero"><i class="fas fa-home"></i><span class="dock-label">Главная</span></a>
 <a href="#player" class="dock-item" data-target="player"><i class="fas fa-play-circle"></i><span class="dock-label">Плеер</span></a>
@@ -539,12 +524,11 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 <canvas id="audiowave"></canvas>
 <main class="cw">
 <div class="main-content" id="hero">
-<div class="logo-container" id="logoContainer"><div class="main-logo" id="mainLogo">БИЭЛЭМ</div></div>
-<div class="text-sticky-container"><div class="sticky"><div class="text-wrapper" id="mainHeading">
+<div class="logo-container" id="logoContainer"><div class="main-logo">БИЭЛЭМ</div></div>
+<div class="text-sticky-container"><div class="sticky"><div class="text-wrapper">
 <div class="text-left">Фоновая музыка<br>без <span class="accent">авторских</span> прав</div>
 <div class="text-right">— для бизнеса<br>и видео</div>
 </div></div></div>
-<div class="video-container"><div class="video-wrapper"></div><div class="video-title" id="videoTitle" style="display:none"></div></div>
 </div>
 <div class="additional-sections">
 <section class="player-section" id="player"><div class="player-section-inner">
@@ -831,7 +815,7 @@ function renderCarousel(){
 }
 function renderTabs(id){
   const c=$(id);if(!c)return;
-  c.innerHTML=GENRES.map((g,i)=>`<button class="genre-tab${i?'':' active'}" type="button" role="tab" data-track="${g.trackId||DEFAULT_TRACK}" data-label="${g.label}">${g.label}</button>`).join('');
+  c.innerHTML=GENRES.map((g,i)=>`<button class="genre-tab${i?'':' active'}" type="button" role="tab" data-track="${DEFAULT_TRACK}" data-label="${g.label}">${g.label}</button>`).join('');
 }
 function setupTabs(cid,fid,lid){
   const c=$(cid),f=$(fid),l=lid?$(lid):null;if(!c||!f)return;
@@ -999,9 +983,7 @@ function setupDiscographyPin(){
     needed=Math.max(0,lastRight+buffer-vw);
     const factor=IS_MOBILE?2.5:1.5;
     const scrollDist=Math.ceil(needed/factor);
-    // На ПК sticky сдвинут вниз на --dock-h, поэтому высота пин-секции меньше
-    const dockOffset=IS_MOBILE?0:130;
-    pin.style.height=`calc(100vh + ${scrollDist - dockOffset}px)`;
+    pin.style.height=`calc(100vh + ${scrollDist}px)`;
   }
 
   function computeTarget(){
@@ -1128,7 +1110,6 @@ renderTabs('heroGenreTabs');
 renderTabs('radioGenreTabs');
 setupTabs('heroGenreTabs','playerIframe','playerLabel');
 setupTabs('radioGenreTabs','radioIframe',null);
-// Устанавливаем начальные src для iframe через embedUrl (убирает дублирование URL в HTML)
 $('playerIframe').src=embedUrl(DEFAULT_TRACK);
 $('radioIframe').src=embedUrl(DEFAULT_TRACK);
 setupReveal();
