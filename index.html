@@ -24,36 +24,15 @@ html{scroll-behavior:smooth}
 body{min-height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center;font-family:var(--fm);background:#000;color:#fff;overflow-x:hidden;position:relative}
 .cw{flex:1 0 auto;display:flex;flex-direction:column;width:100%}
 img,iframe,video{max-width:100%;display:block}
-body::before{content:'';position:fixed;inset:0;background:#0a0514 url('baner.webp')center/cover no-repeat;z-index:0;pointer-events:none}
-body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,rgba(5,3,12,.55)0,rgba(5,3,12,.4)50%,rgba(5,3,12,.65)100%);z-index:0;pointer-events:none}
-:root{
-  --ac:#FF3A01;
-  --gr:#1DB954;
-  --rd:#FC3C44;
-  --dg:#ef4444;
-  --tx:#e6e4ea;
-  --tx2:#c2bcd6;
-  --gb:rgba(12,10,26,.55);
-  --gl:rgba(255,255,255,.1);
-  --gf:blur(20px) saturate(140%);
-  --grd:linear-gradient(135deg,#FF3A01,#1DB954);
-  --so:0 4px 20px rgba(255,58,1,.35);
-  --sg:0 4px 20px rgba(29,185,84,.35);
-  --sd:0 16px 50px rgba(0,0,0,.5);
-  --ts:0 4px 30px rgba(0,0,0,.75),0 2px 10px rgba(0,0,0,.5);
-  --bn:cubic-bezier(.34,1.56,.64,1);
-  --sm:cubic-bezier(.2,.8,.2,1);
-  --fm:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-  --dock-h:130px;
-}
+body::before{content:'';position:fixed;inset:0;background:#0a0514 url('baner.webp')center/cover no-repeat;z-index:0;pointer-events:none;transform:translate3d(0,0,0);backface-visibility:hidden;will-change:transform}
+body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,rgba(5,3,12,.55)0,rgba(5,3,12,.4)50%,rgba(5,3,12,.65)100%);z-index:0;pointer-events:none;transform:translate3d(0,0,0);backface-visibility:hidden;will-change:transform}
+:root{--ac:#FF3A01;--gr:#1DB954;--rd:#FC3C44;--dg:#ef4444;--tx:#e6e4ea;--tx2:#c2bcd6;--gb:rgba(12,10,26,.55);--gl:rgba(255,255,255,.1);--gf:blur(20px) saturate(140%);--grd:linear-gradient(135deg,#FF3A01,#1DB954);--so:0 4px 20px rgba(255,58,1,.35);--sg:0 4px 20px rgba(29,185,84,.35);--sd:0 16px 50px rgba(0,0,0,.5);--ts:0 4px 30px rgba(0,0,0,.75),0 2px 10px rgba(0,0,0,.5);--bn:cubic-bezier(.34,1.56,.64,1);--sm:cubic-bezier(.2,.8,.2,1);--fm:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--dock-h:130px}
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-track{background:#0b0716}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#FC3C44,#1DB954);border-radius:10px}
 *{scrollbar-width:thin;scrollbar-color:#FC3C44 #0b0716}
 #hero,#player,#discography,#copyright-free,#radio,#about,#faq,#platforms{scroll-margin-top:var(--dock-h)}
-@media(max-width:768px){
-  #hero,#player,#discography,#copyright-free,#radio,#about,#faq,#platforms{scroll-margin-top:20px}
-}
+@media(max-width:768px){#hero,#player,#discography,#copyright-free,#radio,#about,#faq,#platforms{scroll-margin-top:20px}}
 .accent{color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.025em rgba(255,255,255,.7);paint-order:stroke fill;background:none;-webkit-background-clip:initial;background-clip:initial;text-shadow:none;filter:drop-shadow(0 0 10px rgba(255,255,255,.1))drop-shadow(0 2px 8px rgba(0,0,0,.6))}
 .accent-red{color:var(--ac)!important;-webkit-text-fill-color:var(--ac)!important;-webkit-text-stroke:0!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;filter:drop-shadow(0 0 20px rgba(255,58,1,.45))drop-shadow(0 2px 8px rgba(0,0,0,.6))!important}
 .accent-white{color:#d8d8d8!important;-webkit-text-fill-color:#d8d8d8!important;-webkit-text-stroke:0!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;filter:drop-shadow(0 0 12px rgba(255,255,255,.15))drop-shadow(0 2px 8px rgba(0,0,0,.6))!important}
@@ -68,7 +47,6 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .btn-full{width:100%}
 .btn-disabled{opacity:.4;pointer-events:none}
 #audiowave{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none}
-/* === DOCK: PC сверху === */
 .dock{position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:1000;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;background:rgba(15,12,30,.85);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.15);border-radius:26px;box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.12),0 0 60px rgba(29,185,84,.12);max-width:calc(100vw - 20px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
 .dock::-webkit-scrollbar{display:none}
 .dock-item{position:relative;width:84px;height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 6px;text-decoration:none;color:rgba(255,255,255,.75);border-radius:16px;transition:transform .3s var(--bn),background .25s ease,color .25s ease;flex-shrink:0;-webkit-tap-highlight-color:transparent}
@@ -114,16 +92,12 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .additional-sections{width:100%;position:relative;z-index:20;margin-top:60px;padding-top:20px;display:flex;flex-direction:column;align-items:center;perspective:1500px;perspective-origin:center 40%}
 .additional-sections > *{opacity:0;will-change:opacity}
 .additional-sections > .discography-pin{opacity:1;will-change:auto}
-/* Discography pinned horizontal scroll */
 .discography-pin{position:relative;width:calc(100% - 40px);max-width:1600px;margin:20px auto;min-height:100vh}
 .discography-sticky{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;border-radius:40px;display:flex;flex-direction:column;background:var(--gb);backdrop-filter:var(--gf);-webkit-backdrop-filter:var(--gf);border:1px solid var(--gl);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
 .discography-header{flex:0 0 auto;padding:60px 60px 30px;width:100%;box-sizing:border-box;text-align:left;position:relative;z-index:3}
 .discography-header .afisha-grid-header{grid-column:auto;font-size:clamp(32px,4vw,60px);padding:0;margin:0;text-align:left;width:auto}
 .discography-header .track-eyebrow{margin-bottom:14px}
-@media(min-width:769px){
-  .discography-sticky{top:var(--dock-h);height:calc(100vh - var(--dock-h))}
-  .discography-header{padding-top:30px}
-}
+@media(min-width:769px){.discography-sticky{top:var(--dock-h);height:calc(100vh - var(--dock-h))}.discography-header{padding-top:30px}}
 .discography-track-wrap{flex:1 1 auto;display:flex;align-items:center;overflow:hidden;padding:0 0 60px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 80px);mask-image:linear-gradient(90deg,transparent 0,#000 80px)}
 .discography-track{position:relative;display:flex;gap:32px;padding:0 40px 0 80px;will-change:transform}
 .discography-track .poster-card{flex:0 0 auto;width:420px;opacity:1!important;transform:none!important;transition:transform .35s var(--bn)!important;will-change:auto}
@@ -320,7 +294,7 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 @media(max-width:992px){
 .player-section{padding:70px 20px 120px}
 .player-box{padding:10px;border-radius:16px}
-.player-box iframe{height:100px}
+.player-box iframe{height:120px;min-height:120px}
 .genre-tab{padding:7px 14px;font-size:11px}
 .afisha-grid-header{font-size:clamp(32px,6vw,52px)}
 .discography-header{padding:40px 30px 20px}
@@ -365,7 +339,6 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .footer{background:rgba(0,0,0,.98)}
 .genre-tab{background:rgba(15,12,30,.75)}
 .social-btn{background:rgba(15,12,30,.8)}
-/* dock: возвращаем вниз на мобильных */
 .dock{top:auto;bottom:0;left:0;right:0;transform:none;width:100%;max-width:100%;border-radius:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));gap:0;justify-content:space-around;align-items:stretch;overflow:visible;border-left:0;border-right:0;border-bottom:0;border-top:1px solid rgba(255,255,255,.14);background:rgba(12,10,26,.98);box-shadow:0 -10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
 .dock-item{flex:1 1 0;width:auto;min-width:0;height:52px;gap:3px;padding:6px 2px;border-radius:10px}
 .dock-item i{font-size:18px}
@@ -388,16 +361,16 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 [data-reveal-stagger].in>*:nth-child(7){transition-delay:.33s}
 [data-reveal-stagger].in>*:nth-child(8){transition-delay:.38s}
 [data-reveal-stagger].in>*:nth-child(n+9){transition-delay:.43s}
-.discography-pin{width:calc(100% - 20px);margin:14px auto}
-.discography-sticky{border-radius:28px;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(20,16,40,.94)}
+.discography-pin{width:calc(100% - 20px);margin:14px auto;min-height:0!important;height:auto!important}
+.discography-sticky{position:relative!important;top:auto!important;height:auto!important;border-radius:28px;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(20,16,40,.94)}
 .discography-header{padding:30px 20px 16px}
-.discography-track-wrap{padding:0 0 40px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40px);mask-image:linear-gradient(90deg,transparent 0,#000 40px)}
-.discography-track{gap:20px;padding:0 24px 0 40px}
-.discography-track .poster-card{width:240px}
+.discography-track-wrap{flex:0 0 auto;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scroll-padding-inline:20px;padding:0 0 30px!important;-webkit-mask-image:none!important;mask-image:none!important}
+.discography-track{will-change:auto!important;flex:0 0 auto;gap:16px!important;padding:0 20px!important}
+.discography-track .poster-card{scroll-snap-align:start;width:240px}
 .discography-track .poster-card-title{font-size:13px}
 .discography-track .poster-card-sub{font-size:11.5px}
 .discography-track .poster-card-play{width:36px;height:36px;font-size:13px;bottom:10px;right:10px}
-.discography-progress{width:160px;bottom:16px}
+.discography-progress{display:none!important}
 .poster-card-cover{box-shadow:0 6px 18px rgba(0,0,0,.5)}
 .poster-card-play{opacity:1;transform:translateY(0) scale(1);width:32px;height:32px;font-size:12px;bottom:8px;right:8px}
 .poster-card-cover img{transition:transform .3s ease}
@@ -456,30 +429,21 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .modal{padding:24px 16px;border-radius:20px}
 .modal.agree-modal{padding:20px 14px;border-radius:20px}
 .track-eyebrow{font-size:10px;padding:6px 12px;letter-spacing:.18em;margin-bottom:14px;gap:8px}
-}
-/* === Оптимизации для мобильных: дискография — нативный скролл, без пин-скроллджека === */
-@media(max-width:768px){
-  .additional-sections > *{will-change:auto}
-  .discography-pin{height:auto!important;min-height:auto!important}
-  .discography-sticky{position:relative!important;top:auto!important;height:auto!important}
-  .discography-track-wrap{overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
-  .discography-track-wrap::-webkit-scrollbar{display:none}
-  .discography-track .poster-card{scroll-snap-align:start}
-  .discography-track{will-change:auto!important}
-  .discography-progress{display:none!important}
-  .main-logo{filter:drop-shadow(0 4px 20px rgba(0,0,0,.75))!important}
+.player-box{padding:12px}
+.player-box iframe{height:120px;min-height:120px;border-radius:14px}
+.genre-tabs{gap:6px;margin-bottom:16px}
+.genre-tab{padding:7px 12px;font-size:11px;letter-spacing:.03em}
 }
 @media(max-width:480px){
 [data-reveal]{transform:translateY(18px)!important;transition-duration:.45s!important}
 [data-reveal-stagger]>*{transform:translateY(12px)!important;transition-duration:.4s!important}
 .discography-track .poster-card{width:200px}
-.discography-track{gap:16px;padding:0 20px 0 30px}
+.discography-track{gap:16px;padding:0 20px!important}
 .discography-track .poster-card-title{font-size:12px}
 .discography-track .poster-card-sub{font-size:10.5px}
 .discography-track .poster-card-play{width:32px;height:32px;font-size:12px;bottom:8px;right:8px}
 .discography-header{padding:20px 14px 12px}
-.discography-track-wrap{padding:0 0 30px}
-.discography-progress{width:140px;bottom:12px}
+.discography-track-wrap{padding:0 0 24px!important}
 .repertoire-section{padding:40px 14px 30px}
 .repertoire-carousel{height:340px;margin-top:20px}
 .repertoire-slides{height:340px}
@@ -504,7 +468,7 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .demo-art{width:44px;height:44px;font-size:1.1rem}
 .demo-meta .name{font-size:.9rem}
 .demo-meta .artist{font-size:.75rem}
-.player-section{padding:40px 10px 110px}
+.player-section{padding:40px 8px 110px}
 .social-section{padding-left:14px;padding-right:14px;padding-top:50px;padding-bottom:130px}
 .footer{padding:28px 14px calc(80px + env(safe-area-inset-bottom,0px))}
 .accent{-webkit-text-stroke-width:1px}
@@ -514,6 +478,16 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 .dock-item.active::after{width:16px;height:2px;bottom:0}
 .footer-made-by-link{font-size:18px}
 .footer-made-by-text{font-size:13px}
+.player-box{padding:10px}
+.player-box iframe{height:120px;min-height:120px;border-radius:12px}
+.genre-tabs{gap:5px}
+.genre-tab{padding:6px 10px;font-size:10px;letter-spacing:.02em}
+.player-label{font-size:11px;margin-top:8px;padding:0 6px}
+}
+@media(hover:none){
+.discography-track .poster-card:hover{transform:none!important}
+.discography-track .poster-card:hover .poster-card-cover{box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.discography-track .poster-card:hover .poster-card-cover img{transform:none}
 }
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -762,476 +736,62 @@ body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,
 </div>
 <script>
 'use strict';
-
-let IS_MOBILE = innerWidth <= 768;
-
-const YANDEX_URL = 'https://music.yandex.ru/artist/26625510',
-  DEFAULT_TRACK = '1094038954',
-  BANDCAMP_BASE = 'https://bandcamp.com/EmbeddedPlayer/track=',
-  BANDCAMP_PARAMS = '/size=large/bgcol=333333/linkcol=ffffff/tracklist=false/artwork=small/transparent=true/',
-  BADGE = {album:'Альбом', ep:'EP', single:'Сингл'},
-  GENRES = [
-    {id:'chillout', label:'Chillout'},
-    {id:'jazz', label:'Jazz'},
-    {id:'asian', label:'Asian'},
-    {id:'turkish', label:'Turkish'},
-    {id:'alternative', label:'Alternative'},
-    {id:'funk', label:'Funk'},
-    {id:'piano', label:'Piano'}
-  ],
-  embedUrl = id => BANDCAMP_BASE + id + BANDCAMP_PARAMS,
-  RELEASES = [
-    {group:'Альбомы', items:[
-      {title:'Signal acquired (Funky Break)', sub:'2026 · Фанк', img:'signal.webp', badge:'album'},
-      {title:'Jazz', sub:'2026 · Джаз', img:'Jazz.webp', badge:'album'},
-      {title:'Альтерэго (Rock)', sub:'2026 · Рок', img:'alterego.webp', badge:'album'}
-    ]},
-    {group:'EP и мульти-синглы', items:[
-      {title:'К звездам (Rock / Jazz / Piano)', sub:'2026 · Rock · Jazz · Piano', img:'stars.webp', badge:'ep', badgeText:'Трипл-сингл'},
-      {title:'Последняя любовь', sub:'2026 · Поп', img:'last.webp', badge:'ep', badgeText:'Двойной сингл'}
-    ]},
-    {group:'Синглы', items:[
-      {title:'Клуб на дне (Минимал-техно)', sub:'2026 · Техно', img:'rage.webp', badge:'single'},
-      {title:'Beautiful (Rock)', sub:'2026 · Рок', img:'beautiful.webp', badge:'single'},
-      {title:'Chance English ver. (Rock)', sub:'2026 · Рок', img:'chance.webp', badge:'single'},
-      {title:'Облака (Rock)', sub:'2026 · Рок', img:'cloud.webp', badge:'single'},
-      {title:'Жги моё сердце (Pop)', sub:'2026 · Поп', img:'Heart.webp', badge:'single'},
-      {title:"It's My Life (Hip-hop)", sub:'2026 · Хип-хоп', img:'its-my-life.webp', badge:'single'},
-      {title:'Смысл жизни любовь (Pop)', sub:'2026 · Поп', img:'love.webp', badge:'single'},
-      {title:'Ну почему? (Breaks)', sub:'2026 · Breaks', img:'what.webp', badge:'single'},
-      {title:'Мой маленький мир (Pop)', sub:'2026 · Поп', img:'world.webp', badge:'single'},
-      {title:'Моя красивая (Pop)', sub:'2026 · Поп', img:'beautifulRU.webp', badge:'single'},
-      {title:'Шанс (Rock)', sub:'2026 · Рок', img:'chanceRU.webp', badge:'single'}
-    ]}
-  ],
-  SHOWCASE = [{label:'Chillout'}, {label:'Jazz'}, {label:'Turkish'}, {label:'Alternative'}];
-
-const $ = id => document.getElementById(id),
-  qs = (s, r = document) => r.querySelector(s),
-  qsa = (s, r = document) => [...r.querySelectorAll(s)],
-  interp = (a, b, t) => a + (b - a) * t;
-
-/* ============================================================
- * ЕДИНЫЙ СКРОЛЛ-ОРКЕСТРАТОР (rAF-троттлинг всех обработчиков)
- * ============================================================ */
-const _scrollListeners = [];
-const _addScroll = fn => _scrollListeners.push(fn);
-let _scrollRaf = false;
-let _lastScrollY = 0;
-
-function _processScroll() {
-  const y = _lastScrollY;
-  for (let i = 0; i < _scrollListeners.length; i++) _scrollListeners[i](y);
-  _scrollRaf = false;
-}
-function _onScroll() {
-  _lastScrollY = scrollY;
-  if (_scrollRaf) return;
-  _scrollRaf = true;
-  requestAnimationFrame(_processScroll);
-}
-addEventListener('scroll', _onScroll, {passive:true});
-
-/* ============================================================
- * РЕНДЕР КАРТОЧЕК / ТАБОВ
- * ============================================================ */
-function card(it) {
-  const bt = it.badgeText || BADGE[it.badge] || '',
-    bh = it.badge ? `<span class="type-badge ${it.badge}">${bt}</span>` : '';
-  return `<div class="poster-card"><div class="poster-card-cover"><img src="${it.img}" alt="${it.title}" loading="lazy">${bh}<a href="${YANDEX_URL}" target="_blank" rel="noopener noreferrer" class="poster-card-play" aria-label="Слушать ${it.title}"><i class="fas fa-play"></i></a></div><div class="poster-card-meta"><div class="poster-card-title">${it.title}</div><div class="poster-card-sub">${it.sub}</div></div></div>`;
-}
-function renderReleases() {
-  const c = $('discographyTrack'); if (!c) return;
-  let h = '';
-  for (const g of RELEASES) { for (const i of g.items) h += card(i); }
-  c.innerHTML = h;
-}
-function renderCarousel() {
-  const s = $('repertoireSlides'), d = $('repertoireIndicators'); if (!s) return;
-  s.innerHTML = SHOWCASE.map((it, i) => `<div class="repertoire-item${i ? '' : ' active'}" data-index="${i}"><div class="repertoire-label">${it.label}</div></div>`).join('');
-  if (d) d.innerHTML = SHOWCASE.map((it, i) => `<div class="repertoire-dot${i ? '' : ' active'}" data-index="${i}" role="button" aria-label="${it.label}"></div>`).join('');
-}
-function renderTabs(id) {
-  const c = $(id); if (!c) return;
-  c.innerHTML = GENRES.map((g, i) => `<button class="genre-tab${i ? '' : ' active'}" type="button" role="tab" data-track="${DEFAULT_TRACK}" data-label="${g.label}">${g.label}</button>`).join('');
-}
-function setupTabs(cid, fid, lid) {
-  const c = $(cid), f = $(fid), l = lid ? $(lid) : null; if (!c || !f) return;
-  c.addEventListener('click', e => {
-    const b = e.target.closest('.genre-tab'); if (!b) return;
-    qsa('.genre-tab', c).forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    f.src = embedUrl(b.dataset.track || DEFAULT_TRACK);
-    if (l) l.textContent = `${b.dataset.label} · Бесплатная демо-версия`;
-  });
-}
-
-/* ============================================================
- * CANVAS ВОЛНА
- * На мобилке: solid fill, без теней/градиентов, 24 fps, пауза при скрытой вкладке.
- * ============================================================ */
-const wc = $('audiowave'), ctx = wc.getContext('2d');
-let W = 0, H = 0, DPR = 1, bars = [], N = 80, BOOST = 0, BT = 0, tPrev = 0, tSec = 0, tDraw = 0;
-let wavePaused = false;
-const WI = .6;
-
-const mkBars = () => {
-  bars = [];
-  const c = (N - 1) / 2;
-  for (let i = 0; i < N; i++) {
-    const dist = Math.abs(i - c) / c;
-    bars.push({
-      cur: .1, tgt: .1,
-      p1: Math.random() * 6.283, p2: Math.random() * 6.283, p3: Math.random() * 6.283,
-      f1: .7 + Math.random() * .9, f2: 1.8 + Math.random() * 2.2, f3: 3.5 + Math.random() * 4,
-      ec: Math.pow(1 - dist * .85, 1.4)
-    });
-  }
-};
-
-function resizeWave() {
-  W = innerWidth; H = innerHeight; IS_MOBILE = W <= 768;
-  DPR = Math.min(devicePixelRatio || 1, IS_MOBILE ? 1.5 : 2);
-  wc.width = W * DPR; wc.height = H * DPR;
-  wc.style.width = W + 'px'; wc.style.height = H + 'px';
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  N = IS_MOBILE ? Math.max(24, Math.round(W / 16)) : Math.max(40, Math.min(140, Math.round(W / 9)));
-  if (bars.length !== N) mkBars();
-}
-
-function updBars(dt, t) {
-  BOOST += (BT - BOOST) * Math.min(1, dt * 4);
-  for (let i = 0; i < N; i++) {
-    const b = bars[i], tt = t * (1 + BOOST * 1.8);
-    const raw = .5 + (Math.sin(tt * b.f1 + b.p1) * .5 + Math.sin(tt * b.f2 + b.p2) * .3 + Math.sin(tt * b.f3 + b.p3) * .2) * .5;
-    b.tgt = Math.max(.04, Math.pow(Math.max(0, raw), 1.5) * b.ec * (1 + BOOST * .6));
-  }
-  const sm = Math.min(1, dt * 8);
-  for (let i = 0; i < N; i++) bars[i].cur += (bars[i].tgt - bars[i].cur) * sm;
-}
-
-function rr(x, y, w, h, r) {
-  if (h < r * 2) r = h / 2; if (w < r * 2) r = w / 2;
-  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
-}
-
-function drawWave() {
-  ctx.clearRect(0, 0, W, H);
-  const cy = H / 2, mh = H * .42, sw = W / N, bw = Math.max(2, sw * .55), bg = sw - bw, r = Math.min(3, bw / 2);
-  for (let i = 0; i < N; i++) {
-    const b = bars[i], hh = Math.max(2, b.cur * mh), x = i * sw + bg / 2, y = cy - hh, ratio = i / (N - 1);
-    let rr_, gg, bb;
-    if (ratio < .5) {
-      const k = ratio * 2;
-      rr_ = 255; gg = Math.round(interp(58, 185, k * .35)); bb = Math.round(interp(1, 84, k * .6));
-    } else {
-      const k = (ratio - .5) * 2;
-      rr_ = Math.round(interp(255, 29, k)); gg = Math.round(interp(58, 185, k)); bb = Math.round(interp(1, 84, k));
-    }
-    const a = Math.min(.85, (.35 + b.cur * .55) * WI);
-    if (IS_MOBILE) {
-      // Мобилка: solid fill — без градиента и без тени
-      ctx.fillStyle = `rgba(${rr_},${gg},${bb},${a})`;
-    } else {
-      const g = ctx.createLinearGradient(0, y, 0, y + hh * 2);
-      g.addColorStop(0, `rgba(${rr_},${gg},${bb},${a * .45})`);
-      g.addColorStop(.5, `rgba(${rr_},${gg},${bb},${a})`);
-      g.addColorStop(1, `rgba(${rr_},${gg},${bb},${a * .45})`);
-      if (b.cur > .15) { ctx.shadowBlur = 5 + b.cur * 10; ctx.shadowColor = `rgba(${rr_},${gg},${bb},${a * .75})`; } else ctx.shadowBlur = 0;
-      ctx.fillStyle = g;
-    }
-    rr(x, y, bw, hh * 2, r); ctx.fill();
-  }
-  if (!IS_MOBILE) ctx.shadowBlur = 0;
-}
-
-/* Скорость скролла (для усиления волны) */
-let _lsY = scrollY, _lsT = performance.now(), scSp = 0, scTm = null, isSc = false;
-function _waveOnScroll(y) {
-  const n = performance.now(), dt = Math.max(1, n - _lsT), d = Math.abs(y - _lsY);
-  scSp = d / dt * 16; isSc = scSp > .1; _lsY = y; _lsT = n;
-  clearTimeout(scTm);
-  scTm = setTimeout(() => { isSc = false; scSp = 0; BT = 0; }, 150);
-}
-_addScroll(_waveOnScroll);
-
-function animWave(n) {
-  requestAnimationFrame(animWave);
-  if (wavePaused) return;
-  const mf = IS_MOBILE ? 41 : 16; // 24fps mobile / 60fps desktop
-  if (n - tDraw < mf) return;
-  tDraw = n;
-  let dt = (n - tPrev) / 1000; if (!isFinite(dt) || dt <= 0) dt = .016; dt = Math.min(dt, .05);
-  tPrev = n; tSec += dt;
-  if (isSc) { const ms = IS_MOBILE ? 20 : 30; BT = Math.min(1, scSp / ms); }
-  updBars(dt, tSec); drawWave();
-}
-
-document.addEventListener('visibilitychange', () => { wavePaused = document.hidden; });
-
-/* ============================================================
- * LOGO SCROLL
- * ============================================================ */
-function setupLogo() {
-  const lc = $('logoContainer'); if (!lc) return;
-  const st = 100, lh = 250;
-  _addScroll(y => {
-    if (y > st) {
-      document.body.classList.add('logo-hidden');
-      if (y <= lh) {
-        const p = (y - st) / (lh - st);
-        lc.style.opacity = Math.max(0, 1 - p);
-        lc.style.transform = `translateY(${-50 * p - 40}px) scale(${1 - .7 * p})`;
-      }
-    } else {
-      document.body.classList.remove('logo-hidden');
-      lc.style.opacity = 1;
-      lc.style.transform = 'translateY(0) scale(1)';
-    }
-  });
-}
-
-/* ============================================================
- * ТЕКСТОВАЯ СТИКИ-АНИМАЦИЯ (только десктоп)
- * ============================================================ */
-function setupTextAnim() {
-  if (IS_MOBILE) return;
-  const c = qs('.text-sticky-container'), l = qs('.text-left'), r = qs('.text-right');
-  if (!c || !l || !r) return;
-  const ss = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-  function upd() {
-    const rect = c.getBoundingClientRect(), wh = innerHeight, tr = rect.height + wh;
-    if (tr <= 0) return;
-    const p = Math.max(0, Math.min(1, (wh - rect.top) / tr));
-    let lo, ro;
-    if (p < .22) lo = ss(p / .22); else if (p < .42) lo = 1; else if (p < .58) lo = 1 - ss((p - .42) / .16); else lo = 0;
-    if (p < .45) ro = 0; else if (p < .65) ro = ss((p - .45) / .20); else if (p < .78) ro = 1; else if (p < .95) ro = 1 - ss((p - .78) / .17); else ro = 0;
-    l.style.opacity = lo; l.style.transform = `translateY(${40 * (1 - lo)}px)`;
-    r.style.opacity = ro; r.style.transform = `translateY(${40 * (1 - ro)}px)`;
-  }
-  _addScroll(upd);
-  addEventListener('resize', upd, {passive:true});
-  upd();
-}
-
-/* ============================================================
- * ФЕЙД СЕКЦИЙ
- * На мобилке — отключён (секции сразу opacity:1), иначе мигают.
- * ============================================================ */
-function setupSectionFade() {
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const sections = qsa('.additional-sections > *:not(.discography-pin)');
-  if (!sections.length) return;
-  const ss = x => x * x * (3 - 2 * x);
-  const inEnd = 0.15, outStart = 0.85;
-  function update() {
-    if (IS_MOBILE) {
-      for (const el of sections) el.style.opacity = 1;
-      return;
-    }
-    const wh = innerHeight;
-    for (const el of sections) {
-      const rect = el.getBoundingClientRect();
-      const range = rect.height + wh;
-      if (range <= 0) continue;
-      let p = (wh - rect.top) / range;
-      p = Math.max(0, Math.min(1, p));
-      let o;
-      if (p < inEnd) o = ss(p / inEnd);
-      else if (p > outStart) o = 1 - ss((p - outStart) / (1 - outStart));
-      else o = 1;
-      el.style.opacity = o;
-    }
-  }
-  _addScroll(update);
-  addEventListener('resize', update, {passive:true});
-  update();
-}
-
-/* ============================================================
- * ДИСКОГРАФИЯ
- * Десктоп: sticky + lerp-скроллджек.
- * Мобилка: нативный горизонтальный скролл (CSS), здесь ничего не делаем.
- * ============================================================ */
-function setupDiscographyPin() {
-  const pin = $('discography'), track = $('discographyTrack'), bar = $('discographyProgress');
-  if (!pin || !track) return;
-  let needed = 0, targetX = 0, currentX = 0, running = false;
-  const noAnim = () => IS_MOBILE || matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-  function compute() {
-    if (noAnim()) {
-      track.style.transform = '';
-      pin.style.height = '';
-      needed = 0;
-      return;
-    }
-    const cards = qsa('.poster-card', track);
-    if (!cards.length) { needed = 0; pin.style.height = '100vh'; return; }
-    const last = cards[cards.length - 1];
-    const vw = innerWidth;
-    const lastRight = last.offsetLeft + last.offsetWidth;
-    needed = Math.max(0, lastRight + 40 - vw);
-    const scrollDist = Math.ceil(needed / 1.5);
-    pin.style.height = `calc(100vh + ${scrollDist}px)`;
-  }
-
-  function computeTarget() {
-    if (noAnim()) { targetX = 0; return; }
-    const rect = pin.getBoundingClientRect(), vh = innerHeight, range = pin.offsetHeight - vh;
-    if (range <= 0) { targetX = 0; return; }
-    const scrolled = Math.max(0, Math.min(range, -rect.top));
-    targetX = -scrolled / range * needed;
-  }
-
-  function tick() {
-    if (noAnim()) { running = false; return; }
-    const diff = targetX - currentX;
-    if (Math.abs(diff) < 0.3) {
-      currentX = targetX;
-      track.style.transform = `translateX(${currentX.toFixed(2)}px)`;
-      if (bar && needed > 0) bar.style.width = `${Math.min(100, Math.max(0, -currentX / needed * 100))}%`;
-      running = false;
-      return;
-    }
-    currentX += diff * 0.15;
-    track.style.transform = `translateX(${currentX.toFixed(2)}px)`;
-    if (bar && needed > 0) bar.style.width = `${Math.min(100, Math.max(0, -currentX / needed * 100))}%`;
-    requestAnimationFrame(tick);
-  }
-
-  function ensureAnim() { if (!running) { running = true; requestAnimationFrame(tick); } }
-  function onScroll() { computeTarget(); ensureAnim(); }
-
-  _addScroll(onScroll);
-  addEventListener('resize', () => { compute(); computeTarget(); ensureAnim(); }, {passive:true});
-  addEventListener('load', () => { compute(); computeTarget(); ensureAnim(); });
-  if (window.ResizeObserver) {
-    const ro = new ResizeObserver(() => { compute(); computeTarget(); ensureAnim(); });
-    ro.observe(track);
-  }
-  compute(); computeTarget();
-}
-
-/* ============================================================
- * REVEAL (IntersectionObserver)
- * ============================================================ */
-function setupReveal() {
-  const ro = new IntersectionObserver(es => {
-    es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-  }, {threshold: .12, rootMargin: '0px 0px -6% 0px'});
-  qsa('[data-reveal],[data-reveal-stagger]').forEach(el => ro.observe(el));
-}
-
-/* ============================================================
- * КАРУСЕЛЬ РЕПЕРТУАРА
- * ============================================================ */
-function setupCarousel() {
-  const items = qsa('.repertoire-item'), dots = qsa('.repertoire-dot'), car = $('repertoireCarousel');
-  if (!items.length) return;
-  let cur = 0, iv;
-  const upd = () => {
-    items.forEach((it, i) => {
-      it.classList.remove('active', 'prev', 'next');
-      if (i === cur) it.classList.add('active');
-      else if (i === (cur - 1 + items.length) % items.length) it.classList.add('prev');
-      else if (i === (cur + 1) % items.length) it.classList.add('next');
-    });
-    dots.forEach((d, i) => d.classList.toggle('active', i === cur));
-  };
-  const go = i => { cur = (i + items.length) % items.length; upd(); };
-  const stop = () => { if (iv) { clearInterval(iv); iv = null; } };
-  const start = () => { stop(); iv = setInterval(() => go(cur + 1), 4000); };
-  dots.forEach((d, i) => d.addEventListener('click', () => { go(i); start(); }));
-  if (car) { car.addEventListener('mouseenter', stop); car.addEventListener('mouseleave', start); }
-  upd(); start();
-}
-
-/* ============================================================
- * МОДАЛКИ
- * ============================================================ */
-const openM = id => { qsa('.modal-overlay.open').forEach(m => { if (m.id !== id) m.classList.remove('open'); }); const m = $(id); if (m) m.classList.add('open'); },
-  closeM = id => { const m = $(id); if (m) m.classList.remove('open'); };
-function setupModals() {
-  document.addEventListener('click', e => {
-    const ot = e.target.closest('[data-open]');
-    if (ot) { e.preventDefault(); openM(ot.dataset.open); return; }
-    const ct = e.target.closest('[data-close]');
-    if (ct) { e.preventDefault(); closeM(ct.dataset.close); return; }
-    const at = e.target.closest('[data-agreement]');
-    if (at) { e.preventDefault(); openM('agreementModal'); return; }
-    if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('open');
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') qsa('.modal-overlay.open').forEach(m => m.classList.remove('open')); });
-  const pp = $('privacyPolicyLink');
-  if (pp && !pp.hasAttribute('data-agreement')) pp.addEventListener('click', e => { e.preventDefault(); openM('agreementModal'); });
-  const fb = $('footerOrderBtn');
-  if (fb) fb.addEventListener('click', () => openM('buyModal'));
-  const ac = $('agreeCheck'), pb = $('payBtn');
-  if (ac && pb) ac.addEventListener('change', () => pb.classList.toggle('btn-disabled', !ac.checked));
-}
-
-/* ============================================================
- * SCROLLSPY (в общем rAF-оркестраторе)
- * ============================================================ */
-function setupScrollSpy() {
-  const items = qsa('.dock-item[data-target]');
-  const pairs = items.map(it => ({item: it, el: $(it.dataset.target)})).filter(p => p.el);
-  if (!pairs.length) return;
-  function upd() {
-    let best = null, bd = 0;
-    pairs.forEach(({item, el}) => {
-      const r = el.getBoundingClientRect();
-      if (r.bottom <= 0 || r.top >= innerHeight) return;
-      const visible = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
-      if (visible > bd) { bd = visible; best = item; }
-    });
-    items.forEach(i => i.classList.remove('active'));
-    if (best) best.classList.add('active');
-  }
-  _addScroll(upd);
-  upd();
-}
-
-/* ============================================================
- * ПОВОРОТ ТЕЛЕФОНА
- * ============================================================ */
-function setupRotate() {
-  const w = $('rotateWarning'); if (!w) return;
-  const ck = () => {
-    const m = innerWidth <= 900, ls = innerWidth > innerHeight;
-    w.classList.toggle('active', m && ls);
-  };
-  addEventListener('resize', ck);
-  addEventListener('orientationchange', ck);
-  ck();
-}
-
-/* ============================================================
- * INIT
- * ============================================================ */
-renderReleases();
-renderCarousel();
-renderTabs('heroGenreTabs');
-renderTabs('radioGenreTabs');
-setupTabs('heroGenreTabs', 'playerIframe', 'playerLabel');
-setupTabs('radioGenreTabs', 'radioIframe', null);
-$('playerIframe').src = embedUrl(DEFAULT_TRACK);
-$('radioIframe').src = embedUrl(DEFAULT_TRACK);
+let IS_MOBILE=innerWidth<=768;
+const YANDEX_URL='https://music.yandex.ru/artist/26625510',DEFAULT_TRACK='1094038954',BANDCAMP_BASE='https://bandcamp.com/EmbeddedPlayer/track=',BANDCAMP_PARAMS='/size=large/bgcol=333333/linkcol=ffffff/tracklist=false/artwork=small/transparent=true/',BADGE={album:'Альбом',ep:'EP',single:'Сингл'},GENRES=[{id:'chillout',label:'Chillout'},{id:'jazz',label:'Jazz'},{id:'asian',label:'Asian'},{id:'turkish',label:'Turkish'},{id:'alternative',label:'Alternative'},{id:'funk',label:'Funk'},{id:'piano',label:'Piano'}],embedUrl=id=>BANDCAMP_BASE+id+BANDCAMP_PARAMS,RELEASES=[{group:'Альбомы',items:[{title:'Signal acquired (Funky Break)',sub:'2026 · Фанк',img:'signal.webp',badge:'album'},{title:'Jazz',sub:'2026 · Джаз',img:'Jazz.webp',badge:'album'},{title:'Альтерэго (Rock)',sub:'2026 · Рок',img:'alterego.webp',badge:'album'}]},{group:'EP и мульти-синглы',items:[{title:'К звездам (Rock / Jazz / Piano)',sub:'2026 · Rock · Jazz · Piano',img:'stars.webp',badge:'ep',badgeText:'Трипл-сингл'},{title:'Последняя любовь',sub:'2026 · Поп',img:'last.webp',badge:'ep',badgeText:'Двойной сингл'}]},{group:'Синглы',items:[{title:'Клуб на дне (Минимал-техно)',sub:'2026 · Техно',img:'rage.webp',badge:'single'},{title:'Beautiful (Rock)',sub:'2026 · Рок',img:'beautiful.webp',badge:'single'},{title:'Chance English ver. (Rock)',sub:'2026 · Рок',img:'chance.webp',badge:'single'},{title:'Облака (Rock)',sub:'2026 · Рок',img:'cloud.webp',badge:'single'},{title:'Жги моё сердце (Pop)',sub:'2026 · Поп',img:'Heart.webp',badge:'single'},{title:"It's My Life (Hip-hop)",sub:'2026 · Хип-хоп',img:'its-my-life.webp',badge:'single'},{title:'Смысл жизни любовь (Pop)',sub:'2026 · Поп',img:'love.webp',badge:'single'},{title:'Ну почему? (Breaks)',sub:'2026 · Breaks',img:'what.webp',badge:'single'},{title:'Мой маленький мир (Pop)',sub:'2026 · Поп',img:'world.webp',badge:'single'},{title:'Моя красивая (Pop)',sub:'2026 · Поп',img:'beautifulRU.webp',badge:'single'},{title:'Шанс (Rock)',sub:'2026 · Рок',img:'chanceRU.webp',badge:'single'}]}],SHOWCASE=[{label:'Chillout'},{label:'Jazz'},{label:'Turkish'},{label:'Alternative'}];
+const $=id=>document.getElementById(id),qs=(s,r=document)=>r.querySelector(s),qsa=(s,r=document)=>[...r.querySelectorAll(s)],interp=(a,b,t)=>a+(b-a)*t;
+function card(it){const bt=it.badgeText||BADGE[it.badge]||'',bh=it.badge?`<span class="type-badge ${it.badge}">${bt}</span>`:'';return `<div class="poster-card"><div class="poster-card-cover"><img src="${it.img}" alt="${it.title}" loading="lazy">${bh}<a href="${YANDEX_URL}" target="_blank" rel="noopener noreferrer" class="poster-card-play" aria-label="Слушать ${it.title}"><i class="fas fa-play"></i></a></div><div class="poster-card-meta"><div class="poster-card-title">${it.title}</div><div class="poster-card-sub">${it.sub}</div></div></div>`;}
+function renderReleases(){const c=$('discographyTrack');if(!c)return;let h='';for(const g of RELEASES){for(const i of g.items)h+=card(i);}c.innerHTML=h;}
+function renderCarousel(){const s=$('repertoireSlides'),d=$('repertoireIndicators');if(!s)return;s.innerHTML=SHOWCASE.map((it,i)=>`<div class="repertoire-item${i?'':' active'}" data-index="${i}"><div class="repertoire-label">${it.label}</div></div>`).join('');if(d)d.innerHTML=SHOWCASE.map((it,i)=>`<div class="repertoire-dot${i?'':' active'}" data-index="${i}" role="button" aria-label="${it.label}"></div>`).join('');}
+function renderTabs(id){const c=$(id);if(!c)return;c.innerHTML=GENRES.map((g,i)=>`<button class="genre-tab${i?'':' active'}" type="button" role="tab" data-track="${DEFAULT_TRACK}" data-label="${g.label}">${g.label}</button>`).join('');}
+function setupTabs(cid,fid,lid){const c=$(cid),f=$(fid),l=lid?$(lid):null;if(!c||!f)return;c.addEventListener('click',e=>{const b=e.target.closest('.genre-tab');if(!b)return;qsa('.genre-tab',c).forEach(x=>x.classList.remove('active'));b.classList.add('active');f.src=embedUrl(b.dataset.track||DEFAULT_TRACK);if(l)l.textContent=`${b.dataset.label} · Бесплатная демо-версия`;});}
+const wc=$('audiowave'),ctx=wc.getContext('2d');
+let W=0,H=0,DPR=1,bars=[],N=80,BOOST=0,BT=0,tPrev=0,tSec=0,tDraw=0;
+const WI=.6;
+const mkBars=()=>{bars=[];for(let i=0;i<N;i++)bars.push({cur:.1,tgt:.1,p1:Math.random()*6.283,p2:Math.random()*6.283,p3:Math.random()*6.283,f1:.7+Math.random()*.9,f2:1.8+Math.random()*2.2,f3:3.5+Math.random()*4})};
+function resizeWave(){W=innerWidth;H=innerHeight;IS_MOBILE=W<=768;DPR=Math.min(devicePixelRatio||1,IS_MOBILE?1.5:2);wc.width=W*DPR;wc.height=H*DPR;wc.style.width=W+'px';wc.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);N=IS_MOBILE?Math.max(24,Math.round(W/16)):Math.max(40,Math.min(140,Math.round(W/9)));if(bars.length!==N)mkBars();}
+function updBars(dt,t){const c=(N-1)/2;BOOST+=(BT-BOOST)*Math.min(1,dt*4);for(let i=0;i<N;i++){const b=bars[i],dist=Math.abs(i-c)/c,ec=Math.pow(1-dist*.85,1.4),tt=t*(1+BOOST*1.8);const raw=.5+(Math.sin(tt*b.f1+b.p1)*.5+Math.sin(tt*b.f2+b.p2)*.3+Math.sin(tt*b.f3+b.p3)*.2)*.5;b.tgt=Math.max(.04,Math.pow(Math.max(0,raw),1.5)*ec*(1+BOOST*.6));}const sm=Math.min(1,dt*8);for(let i=0;i<N;i++)bars[i].cur+=(bars[i].tgt-bars[i].cur)*sm;}
+function rr(x,y,w,h,r){if(h<r*2)r=h/2;if(w<r*2)r=w/2;ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
+function drawWave(){ctx.clearRect(0,0,W,H);const cy=H/2,mh=H*.42,sw=W/N,bw=Math.max(2,sw*.55),bg=sw-bw,r=Math.min(3,bw/2);for(let i=0;i<N;i++){const b=bars[i],hh=Math.max(2,b.cur*mh),x=i*sw+bg/2,y=cy-hh,ratio=i/(N-1);let rr_,gg,bb;if(ratio<.5){const k=ratio*2;rr_=255;gg=Math.round(interp(58,185,k*.35));bb=Math.round(interp(1,84,k*.6));}else{const k=(ratio-.5)*2;rr_=Math.round(interp(255,29,k));gg=Math.round(interp(58,185,k));bb=Math.round(interp(1,84,k));}const a=Math.min(.85,(.35+b.cur*.55)*WI);const g=ctx.createLinearGradient(0,y,0,y+hh*2);g.addColorStop(0,`rgba(${rr_},${gg},${bb},${a*.45})`);g.addColorStop(.5,`rgba(${rr_},${gg},${bb},${a})`);g.addColorStop(1,`rgba(${rr_},${gg},${bb},${a*.45})`);if(!IS_MOBILE&&b.cur>.15){ctx.shadowBlur=5+b.cur*10;ctx.shadowColor=`rgba(${rr_},${gg},${bb},${a*.75})`;}else ctx.shadowBlur=0;ctx.fillStyle=g;rr(x,y,bw,hh*2,r);ctx.fill();}ctx.shadowBlur=0;}
+let lsY=scrollY,lsT=performance.now(),scSp=0,scTm=null,isSc=false;
+function updateScroll(){const y=scrollY,n=performance.now(),dt=Math.max(1,n-lsT),d=Math.abs(y-lsY);scSp=d/dt*16;isSc=scSp>.1;lsY=y;lsT=n;clearTimeout(scTm);scTm=setTimeout(()=>{isSc=false;scSp=0;BT=0},150);}
+function animWave(n){requestAnimationFrame(animWave);const mf=IS_MOBILE?33:16;if(n-tDraw<mf)return;tDraw=n;let dt=(n-tPrev)/1000;if(!isFinite(dt)||dt<=0)dt=.016;dt=Math.min(dt,.05);tPrev=n;tSec+=dt;if(isSc){const ms=IS_MOBILE?20:30;BT=Math.min(1,scSp/ms);}updBars(dt,tSec);drawWave();}
+function setupLogo(){const lc=$('logoContainer');if(!lc)return;const st=100,lh=250;let ticking=false;function update(){const y=pageYOffset||document.documentElement.scrollTop;if(y>st){document.body.classList.add('logo-hidden');if(y<=lh){const p=(y-st)/(lh-st);lc.style.opacity=Math.max(0,1-p);lc.style.transform=`translateY(${-50*p-40}px) scale(${1-.7*p})`;}}else{document.body.classList.remove('logo-hidden');lc.style.opacity=1;lc.style.transform='translateY(0) scale(1)';}ticking=false;}addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true;}},{passive:true});}
+function setupTextAnim(){if(IS_MOBILE)return;const c=qs('.text-sticky-container'),l=qs('.text-left'),r=qs('.text-right');if(!c||!l||!r)return;const ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};function upd(){const rect=c.getBoundingClientRect(),wh=innerHeight,tr=rect.height+wh;if(tr<=0)return;const p=Math.max(0,Math.min(1,(wh-rect.top)/tr));let lo,ro;if(p<.22)lo=ss(p/.22);else if(p<.42)lo=1;else if(p<.58)lo=1-ss((p-.42)/.16);else lo=0;if(p<.45)ro=0;else if(p<.65)ro=ss((p-.45)/.20);else if(p<.78)ro=1;else if(p<.95)ro=1-ss((p-.78)/.17);else ro=0;l.style.opacity=lo;l.style.transform=`translateY(${40*(1-lo)}px)`;r.style.opacity=ro;r.style.transform=`translateY(${40*(1-ro)}px)`;}addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd,{passive:true});upd();}
+function setupSectionFade(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const sections=qsa('.additional-sections > *:not(.discography-pin)');if(!sections.length)return;let ticking=false;const ss=x=>x*x*(3-2*x);const inEnd=IS_MOBILE?0.10:0.15;const outStart=IS_MOBILE?0.90:0.85;function update(){const wh=innerHeight;const rects=[];for(let i=0;i<sections.length;i++)rects.push(sections[i].getBoundingClientRect());for(let i=0;i<sections.length;i++){const rect=rects[i],range=rect.height+wh;if(range<=0){sections[i].style.opacity=1;continue;}let p=(wh-rect.top)/range;p=Math.max(0,Math.min(1,p));let o;if(p<inEnd)o=ss(p/inEnd);else if(p>outStart)o=1-ss((p-outStart)/(1-outStart));else o=1;sections[i].style.opacity=o;}ticking=false;}function onScroll(){if(!ticking){requestAnimationFrame(update);ticking=true;}}addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});update();}
+function setupDiscographyPin(){if(IS_MOBILE)return;const pin=$('discography'),track=$('discographyTrack'),bar=$('discographyProgress');if(!pin||!track)return;let needed=0,targetX=0,currentX=0,running=false;function compute(){const cards=qsa('.poster-card',track);if(!cards.length){needed=0;pin.style.height='100vh';return;}const last=cards[cards.length-1];const vw=innerWidth;const buffer=IS_MOBILE?20:40;const lastRight=last.offsetLeft+last.offsetWidth;needed=Math.max(0,lastRight+buffer-vw);const factor=IS_MOBILE?2.5:1.5;const scrollDist=Math.ceil(needed/factor);pin.style.height=`calc(100vh + ${scrollDist}px)`;}function computeTarget(){const rect=pin.getBoundingClientRect(),vh=innerHeight,range=pin.offsetHeight-vh;if(range<=0){targetX=0;return;}const scrolled=Math.max(0,Math.min(range,-rect.top));const progress=scrolled/range;targetX=-progress*needed;}function tick(){const diff=targetX-currentX;if(Math.abs(diff)<0.3){currentX=targetX;track.style.transform=`translateX(${currentX.toFixed(2)}px)`;if(bar&&needed>0)bar.style.width=`${Math.min(100,Math.max(0,-currentX/needed*100))}%`;running=false;return;}currentX+=diff*0.15;track.style.transform=`translateX(${currentX.toFixed(2)}px)`;if(bar&&needed>0)bar.style.width=`${Math.min(100,Math.max(0,-currentX/needed*100))}%`;requestAnimationFrame(tick);}function ensureAnim(){if(!running){running=true;requestAnimationFrame(tick);}}function onScroll(){computeTarget();ensureAnim();}addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{compute();computeTarget();ensureAnim();},{passive:true});addEventListener('load',()=>{compute();computeTarget();ensureAnim();});if(window.ResizeObserver){const ro=new ResizeObserver(()=>{compute();computeTarget();ensureAnim();});ro.observe(track);}compute();computeTarget();}
+function setupReveal(){const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});qsa('[data-reveal],[data-reveal-stagger]').forEach(el=>ro.observe(el));}
+function setupCarousel(){const items=qsa('.repertoire-item'),dots=qsa('.repertoire-dot'),car=$('repertoireCarousel');if(!items.length)return;let cur=0,iv;const upd=()=>{items.forEach((it,i)=>{it.classList.remove('active','prev','next');if(i===cur)it.classList.add('active');else if(i===(cur-1+items.length)%items.length)it.classList.add('prev');else if(i===(cur+1)%items.length)it.classList.add('next');});dots.forEach((d,i)=>d.classList.toggle('active',i===cur));};const go=i=>{cur=(i+items.length)%items.length;upd();};const stop=()=>{if(iv){clearInterval(iv);iv=null;}};const start=()=>{stop();iv=setInterval(()=>go(cur+1),4000);};dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);start();}));if(car){car.addEventListener('mouseenter',stop);car.addEventListener('mouseleave',start);}upd();start();}
+const openM=id=>{qsa('.modal-overlay.open').forEach(m=>{if(m.id!==id)m.classList.remove('open')});const m=$(id);if(m)m.classList.add('open');},closeM=id=>{const m=$(id);if(m)m.classList.remove('open');};
+function setupModals(){document.addEventListener('click',e=>{const ot=e.target.closest('[data-open]');if(ot){e.preventDefault();openM(ot.dataset.open);return;}const ct=e.target.closest('[data-close]');if(ct){e.preventDefault();closeM(ct.dataset.close);return;}const at=e.target.closest('[data-agreement]');if(at){e.preventDefault();openM('agreementModal');return;}if(e.target.classList.contains('modal-overlay'))e.target.classList.remove('open');});document.addEventListener('keydown',e=>{if(e.key==='Escape')qsa('.modal-overlay.open').forEach(m=>m.classList.remove('open'))});const pp=$('privacyPolicyLink');if(pp&&!pp.hasAttribute('data-agreement'))pp.addEventListener('click',e=>{e.preventDefault();openM('agreementModal')});const fb=$('footerOrderBtn');if(fb)fb.addEventListener('click',()=>openM('buyModal'));const ac=$('agreeCheck'),pb=$('payBtn');if(ac&&pb)ac.addEventListener('change',()=>pb.classList.toggle('btn-disabled',!ac.checked));}
+function setupScrollSpy(){const items=qsa('.dock-item[data-target]');const pairs=items.map(it=>({item:it,el:$(it.dataset.target)})).filter(p=>p.el);let tick=false;const upd=()=>{let best=null,bd=0;pairs.forEach(({item,el})=>{const r=el.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight)return;const visible=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(visible>bd){bd=visible;best=item;}});items.forEach(i=>i.classList.remove('active'));if(best)best.classList.add('active');tick=false;};const on=()=>{if(!tick){requestAnimationFrame(upd);tick=true;}};addEventListener('scroll',on,{passive:true});addEventListener('resize',on,{passive:true});upd();}
+function setupRotate(){const w=$('rotateWarning');if(!w)return;const ck=()=>{const m=innerWidth<=900,ls=innerWidth>innerHeight;w.classList.toggle('active',m&&ls);};addEventListener('resize',ck);addEventListener('orientationchange',ck);ck();}
+function whenNear(id,cb,margin){margin=margin||'200px';const el=$(id);if(!el)return;if(!('IntersectionObserver'in window)){cb();return;}const io=new IntersectionObserver(function(en){for(let i=0;i<en.length;i++){if(en[i].isIntersecting){io.disconnect();cb();return;}}},{rootMargin:margin});io.observe(el);}
+function initPlayer(){renderTabs('heroGenreTabs');setupTabs('heroGenreTabs','playerIframe','playerLabel');const f=$('playerIframe');if(f&&!f.getAttribute('src'))f.src=embedUrl(DEFAULT_TRACK);}
+function initRadio(){renderTabs('radioGenreTabs');setupTabs('radioGenreTabs','radioIframe',null);const f=$('radioIframe');if(f&&!f.getAttribute('src'))f.src=embedUrl(DEFAULT_TRACK);}
+function initDiscography(){renderReleases();setupDiscographyPin();}
+function initCarousel(){renderCarousel();setupCarousel();}
 setupReveal();
 setupSectionFade();
-setupDiscographyPin();
 setupLogo();
 setupTextAnim();
-setupCarousel();
 setupModals();
 setupScrollSpy();
 setupRotate();
 resizeWave();
-addEventListener('resize', resizeWave, {passive:true});
+addEventListener('scroll',updateScroll,{passive:true});
+addEventListener('resize',resizeWave,{passive:true});
 requestAnimationFrame(animWave);
+if(IS_MOBILE){
+whenNear('player',initPlayer);
+whenNear('discography',initDiscography);
+whenNear('copyright-free',initCarousel);
+whenNear('radio',initRadio);
+}else{
+initPlayer();
+initDiscography();
+initCarousel();
+initRadio();
+}
 </script>
 </body>
 </html>
