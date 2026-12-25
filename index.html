@@ -24,8 +24,8 @@ html{scroll-behavior:smooth}
 body{min-height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center;font-family:var(--fm);background:#000;color:#fff;overflow-x:hidden;position:relative}
 .cw{flex:1 0 auto;display:flex;flex-direction:column;width:100%}
 img,iframe,video{max-width:100%;display:block}
-body::before{content:'';position:fixed;inset:0;background:#0a0514 url('baner.webp')center/cover no-repeat;z-index:0;pointer-events:none;transform:translate3d(0,0,0);backface-visibility:hidden;will-change:transform}
-body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,rgba(5,3,12,.55)0,rgba(5,3,12,.4)50%,rgba(5,3,12,.65)100%);z-index:0;pointer-events:none;transform:translate3d(0,0,0);backface-visibility:hidden;will-change:transform}
+body::before{content:'';position:fixed;inset:0;background:#0a0514 url('baner.webp')center/cover no-repeat;z-index:0;pointer-events:none}
+body::after{content:'';position:fixed;inset:0;background:linear-gradient(180deg,rgba(5,3,12,.55)0,rgba(5,3,12,.4)50%,rgba(5,3,12,.65)100%);z-index:0;pointer-events:none}
 :root{--ac:#FF3A01;--gr:#1DB954;--rd:#FC3C44;--dg:#ef4444;--tx:#e6e4ea;--tx2:#c2bcd6;--gb:rgba(12,10,26,.55);--gl:rgba(255,255,255,.1);--gf:blur(20px) saturate(140%);--grd:linear-gradient(135deg,#FF3A01,#1DB954);--so:0 4px 20px rgba(255,58,1,.35);--sg:0 4px 20px rgba(29,185,84,.35);--sd:0 16px 50px rgba(0,0,0,.5);--ts:0 4px 30px rgba(0,0,0,.75),0 2px 10px rgba(0,0,0,.5);--bn:cubic-bezier(.34,1.56,.64,1);--sm:cubic-bezier(.2,.8,.2,1);--fm:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--dock-h:130px}
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-track{background:#0b0716}
@@ -816,19 +816,48 @@ function setupHeroMobileSteps(){
   if(!scene)return;
   let range=scene.offsetHeight-innerHeight;
   let TARGETS={0:0,1:Math.round(range*0.40),2:Math.round(range*0.88)};
-  let step=0,transitioning=false,active=true;
+  let step=0,transitioning=false,active=true,animRAF=null;
   function calc(){range=scene.offsetHeight-innerHeight;TARGETS={0:0,1:Math.round(range*0.40),2:Math.round(range*0.88)};}
   function syncStep(){if(scrollY<TARGETS[1]/2)step=0;else if(scrollY<(TARGETS[1]+TARGETS[2])/2)step=1;else step=2;}
-  function goTo(n){n=Math.max(0,Math.min(2,n));if(n===step)return;step=n;transitioning=true;scrollTo({top:TARGETS[n],behavior:'smooth'});setTimeout(()=>{transitioning=false;},750);}
-  function release(){step=3;transitioning=true;active=false;scrollTo({top:range+1,behavior:'smooth'});setTimeout(()=>{transitioning=false;},750);}
-  function tryGo(dir){if(transitioning)return;if(dir>0){if(step>=2){release();return;}goTo(step+1);}else{if(step<=0)return;goTo(step-1);}}
+  function animScrollTo(to,duration){
+    if(animRAF){cancelAnimationFrame(animRAF);animRAF=null;}
+    const from=scrollY,dist=to-from;
+    if(Math.abs(dist)<1){transitioning=false;return;}
+    const start=performance.now();
+    transitioning=true;
+    function frame(now){
+      const t=Math.min(1,(now-start)/duration);
+      const ease=t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+      window.scrollTo(0,Math.round(from+dist*ease));
+      if(t<1){animRAF=requestAnimationFrame(frame);}
+      else{animRAF=null;window.scrollTo(0,to);transitioning=false;}
+    }
+    animRAF=requestAnimationFrame(frame);
+  }
+  function goTo(n){n=Math.max(0,Math.min(2,n));if(n===step)return;step=n;animScrollTo(TARGETS[n],420);}
+  function release(){step=3;active=false;animScrollTo(range+2,420);}
+  function tryGo(dir){
+    if(transitioning)return;
+    if(dir>0){if(step>=2){release();return;}goTo(step+1);}
+    else{if(step<=0)return;goTo(step-1);}
+  }
+  addEventListener('scroll',()=>{if(active||animRAF)return;if(scrollY<range-5){active=true;transitioning=false;syncStep();}},{passive:true});
   addEventListener('wheel',e=>{if(!active)return;e.preventDefault();if(Math.abs(e.deltaY)<4)return;tryGo(e.deltaY>0?1:-1);},{passive:false});
   let tY=null,tX=null,touchInteractive=false;
   addEventListener('touchstart',e=>{if(!active)return;tY=e.touches[0].clientY;tX=e.touches[0].clientX;touchInteractive=!!e.target.closest('button, a, input, .genre-tab, .player-box, iframe, .genre-tabs');},{passive:true});
-  addEventListener('touchmove',e=>{if(!active)return;if(tY===null)return;const dy=tY-e.touches[0].clientY;const dx=tX-e.touches[0].clientX;if(Math.abs(dx)>Math.abs(dy))return;e.preventDefault();if(transitioning)return;const th=touchInteractive?80:40;if(Math.abs(dy)>th){tryGo(dy>0?1:-1);tY=null;}},{passive:false});
+  addEventListener('touchmove',e=>{
+    if(!active)return;
+    if(tY===null)return;
+    const dy=tY-e.touches[0].clientY;
+    const dx=tX-e.touches[0].clientX;
+    if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>10)return;
+    e.preventDefault();
+    if(transitioning)return;
+    const th=touchInteractive?80:40;
+    if(Math.abs(dy)>th){tryGo(dy>0?1:-1);tY=null;}
+  },{passive:false});
   addEventListener('touchend',()=>{tY=null;tX=null;touchInteractive=false;},{passive:true});
   addEventListener('touchcancel',()=>{tY=null;tX=null;touchInteractive=false;},{passive:true});
-  addEventListener('scroll',()=>{if(active)return;if(scrollY<range-5){active=true;transitioning=false;syncStep();}},{passive:true});
   addEventListener('resize',calc,{passive:true});
   syncStep();
 }
