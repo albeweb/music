@@ -420,6 +420,9 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;height:100vh;height:1
 .player-box iframe{height:120px;min-height:120px;border-radius:14px}
 .genre-tabs{gap:6px;margin-bottom:16px}
 .genre-tab{padding:7px 12px;font-size:11px;letter-spacing:.03em}
+.additional-sections > .discography-pin{opacity:0;will-change:opacity}
+[data-reveal]{transform:perspective(900px) rotateX(24deg) translateY(50px) scale(.96)}
+[data-reveal].in{transform:perspective(900px) rotateX(0) translateY(0) scale(1)}
 }
 @media(max-width:480px){
 .discography-track .poster-card{width:280px}
@@ -929,16 +932,14 @@ function setupHeroSequence(){
 
 function setupSectionFade(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const sections=qsa('.additional-sections > *:not(.discography-pin)');
+  const sections=qsa(IS_MOBILE
+    ? '.additional-sections > *'
+    : '.additional-sections > *:not(.discography-pin)');
   if(!sections.length)return;
-  if(IS_MOBILE){
-    sections.forEach(s=>{s.style.opacity='1';s.style.willChange='auto';});
-    return;
-  }
   let ticking=false;
   const ss=x=>x*x*(3-2*x);
-  const inEnd=0.15;
-  const outStart=0.85;
+  const inEnd=IS_MOBILE?0.22:0.15;
+  const outStart=IS_MOBILE?0.88:0.85;
   function update(){
     const wh=innerHeight;
     const rects=[];
