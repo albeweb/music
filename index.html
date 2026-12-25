@@ -766,7 +766,7 @@ function setupHeroSequence(){
   if(!scene||!logo||!text||!player)return;
   const ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
 
-  // ============ УНИВЕРСАЛЬНЫЙ РЕНДЕР ============
+  // Универсальный рендер (mob=true — мобильные пороги, false — ПК как в оригинале)
   function applyProgress(p, mob){
     const LFS=mob?0.04:0.12, LE=mob?0.10:0.22;
     const TAS=mob?0.10:0.18, TAE=mob?0.20:0.35, TFS=mob?0.32:0.50, TFE=mob?0.42:0.62;
@@ -809,7 +809,7 @@ function setupHeroSequence(){
     player.style.pointerEvents=(playerOp>0.5)?'auto':'none';
   }
 
-  // ============ ПК: оригинальное поведение ============
+  // ПК — оригинальное поведение (не тронуто)
   function initDesktop(){
     let ticking=false;
     function update(){
@@ -826,87 +826,128 @@ function setupHeroSequence(){
     update();
   }
 
-  // ============ МОБИЛЬНЫЕ: пошаговый скролл ============
+  // МОБИЛЬНЫЕ — пошаговый слайдер (3 шага + выход за пределы hero)
   function initMobile(){
-    const STEP_VP=[0, 0.26, 0.70];
+    // Визуальный прогресс для каждого шага
+    const stepVP = [0, 0.26, 0.70];
+    // Шаг 3 = "за пределами hero" (обычный скролл доп. секций)
 
-    let currentStep=0;
-    let vp=0;
-    let targetVp=0;
-    let animating=false;
-    let stepLocked=false;
-    let schedScroll=false;
+    const getRange = () => Math.max(1, scene.offsetHeight - innerHeight);
+    const getStepScroll = () => {
+      const r = getRange();
+      return [0, r * 0.26, r * 0.70];
+    };
+    const getPastHeroScroll = () => getRange() + 80;
 
-    function rawProgress(){
-      const rect=scene.getBoundingClientRect(),wh=innerHeight,range=scene.offsetHeight-wh;
-      if(range<=0)return 0;
-      const scrolled=Math.max(0,Math.min(range,-rect.top));
-      return scrolled/range;
-    }
+    let currentStep = 0;         // 0, 1, 2, 3
+    let vp = 0, targetVp = 0, animating = false;
+    let isSnapping = false;
+    let lastGestureTime = 0;
 
     function animate(){
-      const diff=targetVp-vp;
-      if(Math.abs(diff)<0.001){
-        vp=targetVp;
+      const diff = targetVp - vp;
+      if(Math.abs(diff) < 0.002){
+        vp = targetVp;
         applyProgress(vp, true);
-        animating=false;
+        animating = false;
         return;
       }
-      vp+=diff*0.09;
+      vp += diff * 0.12;
       applyProgress(vp, true);
       requestAnimationFrame(animate);
     }
-    function startAnim(){
-      if(animating)return;
-      animating=true;
-      requestAnimationFrame(animate);
-    }
-    function stepTo(step){
-      if(step<0)step=0;
-      if(step>2)step=2;
-      if(step===currentStep)return;
-      currentStep=step;
-      targetVp=STEP_VP[step];
-      startAnim();
+    function startAnim(){ if(!animating){ animating = true; requestAnimationFrame(animate); } }
+
+    function rawP(){
+      const r = getRange();
+      return -scene.getBoundingClientRect().top / r;
     }
 
-    function unlock(){
-      stepLocked=false;
+    function updateTouchAction(){
+      // В hero-регионе управляем скроллом сами; за пределами — разрешаем нативный
+      scene.style.touchAction = (currentStep >= 3) ? 'pan-y' : 'none';
     }
 
-    function processScroll(){
-      schedScroll=false;
-      if(stepLocked)return;
-      const p=rawProgress();
-      let desired;
-      if(p<0.30)      desired=0;
-      else if(p<0.60) desired=1;
-      else            desired=2;
+    function snapToStep(step){
+      if(step < 0) step = 0;
+      if(step > 3) step = 3;
+      if(step === currentStep) return;
+      currentStep = step;
+      updateTouchAction();
 
-      if(desired===currentStep)return;
-
-      if(desired>currentStep) stepTo(currentStep+1);
-      else                    stepTo(currentStep-1);
-      stepLocked=true;
+      if(step <= 2){
+        targetVp = stepVP[step];
+        startAnim();
+        const target = getStepScroll()[step];
+        if(Math.abs(window.scrollY - target) > 2){
+          isSnapping = true;
+          window.scrollTo({ top: target, behavior: 'smooth' });
+          setTimeout(() => { isSnapping = false; }, 500);
+        }
+      } else {
+        const target = getPastHeroScroll();
+        isSnapping = true;
+        window.scrollTo({ top: target, behavior: 'smooth' });
+        setTimeout(() => { isSnapping = false; }, 500);
+      }
     }
 
-    function onScroll(){
-      if(stepLocked||schedScroll)return;
-      schedScroll=true;
-      requestAnimationFrame(processScroll);
+    let touchStartY = 0, touchStartX = 0, hasSwiped = false, gestureStepStart = 0;
+
+    scene.addEventListener('touchstart', (e) => {
+      touchStartY = e.touches[0].clientY;
+      touchStartX = e.touches[0].clientX;
+      hasSwiped = false;
+      gestureStepStart = currentStep;
+      lastGestureTime = Date.now();
+    }, { passive: true });
+
+    scene.addEventListener('touchmove', (e) => {
+      if(hasSwiped) return;
+      if(gestureStepStart >= 3) return;  // за hero — нативный скролл
+      const dy = touchStartY - e.touches[0].clientY;
+      const dx = Math.abs(touchStartX - e.touches[0].clientX);
+      if(dx > Math.abs(dy)) return;      // горизонтальный жест
+      if(Math.abs(dy) < 40) return;      // не дотянули
+      hasSwiped = true;
+      lastGestureTime = Date.now();
+      if(dy > 0){
+        snapToStep(gestureStepStart + 1);
+      } else {
+        snapToStep(gestureStepStart - 1);
+      }
+    }, { passive: true });
+
+    // Синхронизация визуала при "нативном" скролле обратно из доп. секций
+    addEventListener('scroll', () => {
+      if(isSnapping) return;
+      if(Date.now() - lastGestureTime < 600) return;
+      const p = rawP();
+      if(p >= 0.90 || p < 0) return;
+      const step = p < 0.30 ? 0 : p < 0.60 ? 1 : 2;
+      if(step !== currentStep || Math.abs(vp - stepVP[step]) > 0.05){
+        currentStep = step;
+        vp = targetVp = stepVP[step];
+        applyProgress(vp, true);
+        updateTouchAction();
+      }
+    }, { passive: true });
+
+    // Начальное состояние (учитываем возможную позицию скролла после reload)
+    const initP = rawP();
+    if(initP > 0 && initP < 0.90){
+      currentStep = initP < 0.30 ? 0 : initP < 0.60 ? 1 : 2;
+      vp = targetVp = stepVP[currentStep];
+      applyProgress(vp, true);
+    } else {
+      vp = 0; targetVp = 0;
+      applyProgress(0, true);
     }
-
-    addEventListener('touchstart', unlock, {passive:true});
-    addEventListener('wheel',      unlock, {passive:true});
-    addEventListener('scroll',     onScroll, {passive:true});
-    addEventListener('resize',     ()=>{ if(!stepLocked){ onScroll(); } }, {passive:true});
-
-    vp=0; targetVp=0; currentStep=0;
-    applyProgress(0, true);
+    updateTouchAction();
   }
 
   if(matchMedia('(max-width:768px)').matches) initMobile();
-  else                                         initDesktop();
+  else initDesktop();
 }
 
 function setupSectionFade(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const sections=qsa('.additional-sections > *:not(.discography-pin)');if(!sections.length)return;let ticking=false;const ss=x=>x*x*(3-2*x);const inEnd=IS_MOBILE?0.10:0.15;const outStart=IS_MOBILE?0.90:0.85;function update(){const wh=innerHeight;const rects=[];for(let i=0;i<sections.length;i++)rects.push(sections[i].getBoundingClientRect());for(let i=0;i<sections.length;i++){const rect=rects[i],range=rect.height+wh;if(range<=0){sections[i].style.opacity=1;continue;}let p=(wh-rect.top)/range;p=Math.max(0,Math.min(1,p));let o;if(p<inEnd)o=ss(p/inEnd);else if(p>outStart)o=1-ss((p-outStart)/(1-outStart));else o=1;sections[i].style.opacity=o;}ticking=false;}function onScroll(){if(!ticking){requestAnimationFrame(update);ticking=true;}}addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});update();}
