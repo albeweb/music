@@ -347,28 +347,15 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;height:100vh;height:1
 .dock-item.active{transform:translateY(0);background:linear-gradient(135deg,rgba(255,58,1,.22),rgba(29,185,84,.22));box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
 .dock-item.active::after{width:18px;height:2px;bottom:1px;border-radius:2px}
 .accent{filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}
-[data-reveal]{transform:translateY(28px) scale(.97)!important;transition:transform .55s cubic-bezier(.2,.7,.3,1)!important;will-change:auto}
-[data-reveal].in{transform:translateY(0) scale(1)!important}
-[data-reveal-stagger]>*{transform:translateY(18px)!important;transition:transform .45s cubic-bezier(.2,.7,.3,1)!important;will-change:auto}
-[data-reveal-stagger].in>*{transform:translateY(0)!important}
-[data-reveal-stagger].in>*:nth-child(1){transition-delay:.03s}
-[data-reveal-stagger].in>*:nth-child(2){transition-delay:.08s}
-[data-reveal-stagger].in>*:nth-child(3){transition-delay:.13s}
-[data-reveal-stagger].in>*:nth-child(4){transition-delay:.18s}
-[data-reveal-stagger].in>*:nth-child(5){transition-delay:.23s}
-[data-reveal-stagger].in>*:nth-child(6){transition-delay:.28s}
-[data-reveal-stagger].in>*:nth-child(7){transition-delay:.33s}
-[data-reveal-stagger].in>*:nth-child(8){transition-delay:.38s}
-[data-reveal-stagger].in>*:nth-child(n+9){transition-delay:.43s}
 .discography-pin{width:calc(100% - 20px);margin:14px auto;min-height:0!important;height:auto!important}
 .discography-sticky{position:relative!important;top:auto!important;height:auto!important;border-radius:28px;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(20,16,40,.94)}
 .discography-header{padding:30px 20px 16px}
 .discography-track-wrap{flex:0 0 auto;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scroll-padding-inline:20px;padding:0 0 30px!important;-webkit-mask-image:none!important;mask-image:none!important}
 .discography-track{will-change:auto!important;flex:0 0 auto;gap:16px!important;padding:0 20px!important}
-.discography-track .poster-card{scroll-snap-align:start;width:240px}
-.discography-track .poster-card-title{font-size:13px}
-.discography-track .poster-card-sub{font-size:11.5px}
-.discography-track .poster-card-play{width:36px;height:36px;font-size:13px;bottom:10px;right:10px}
+.discography-track .poster-card{scroll-snap-align:start;width:320px}
+.discography-track .poster-card-title{font-size:14.5px}
+.discography-track .poster-card-sub{font-size:12.5px}
+.discography-track .poster-card-play{width:44px;height:44px;font-size:15px;bottom:12px;right:12px}
 .discography-progress{display:none!important}
 .poster-card-cover{box-shadow:0 6px 18px rgba(0,0,0,.5)}
 .poster-card-play{opacity:1;transform:translateY(0) scale(1);width:32px;height:32px;font-size:12px;bottom:8px;right:8px}
@@ -435,13 +422,11 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;height:100vh;height:1
 .genre-tab{padding:7px 12px;font-size:11px;letter-spacing:.03em}
 }
 @media(max-width:480px){
-[data-reveal]{transform:translateY(18px)!important;transition-duration:.45s!important}
-[data-reveal-stagger]>*{transform:translateY(12px)!important;transition-duration:.4s!important}
-.discography-track .poster-card{width:200px}
-.discography-track{gap:16px;padding:0 20px!important}
-.discography-track .poster-card-title{font-size:12px}
-.discography-track .poster-card-sub{font-size:10.5px}
-.discography-track .poster-card-play{width:32px;height:32px;font-size:12px;bottom:8px;right:8px}
+.discography-track .poster-card{width:280px}
+.discography-track{gap:18px;padding:0 20px!important}
+.discography-track .poster-card-title{font-size:13.5px}
+.discography-track .poster-card-sub{font-size:12px}
+.discography-track .poster-card-play{width:40px;height:40px;font-size:14px;bottom:10px;right:10px}
 .discography-header{padding:20px 14px 12px}
 .discography-track-wrap{padding:0 0 24px!important}
 .repertoire-section{padding:40px 14px 30px}
@@ -766,7 +751,6 @@ function setupHeroSequence(){
   if(!scene||!logo||!text||!player)return;
   const ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
 
-  // Универсальный рендер (mob=true — мобильные пороги, false — ПК как в оригинале)
   function applyProgress(p, mob){
     const LFS=mob?0.04:0.12, LE=mob?0.10:0.22;
     const TAS=mob?0.10:0.18, TAE=mob?0.20:0.35, TFS=mob?0.32:0.50, TFE=mob?0.42:0.62;
@@ -809,7 +793,6 @@ function setupHeroSequence(){
     player.style.pointerEvents=(playerOp>0.5)?'auto':'none';
   }
 
-  // ПК — оригинальное поведение (не тронуто)
   function initDesktop(){
     let ticking=false;
     function update(){
@@ -826,11 +809,8 @@ function setupHeroSequence(){
     update();
   }
 
-  // МОБИЛЬНЫЕ — пошаговый слайдер (3 шага + выход за пределы hero)
   function initMobile(){
-    // Визуальный прогресс для каждого шага
     const stepVP = [0, 0.26, 0.70];
-    // Шаг 3 = "за пределами hero" (обычный скролл доп. секций)
 
     const getRange = () => Math.max(1, scene.offsetHeight - innerHeight);
     const getStepScroll = () => {
@@ -839,7 +819,7 @@ function setupHeroSequence(){
     };
     const getPastHeroScroll = () => getRange() + 80;
 
-    let currentStep = 0;         // 0, 1, 2, 3
+    let currentStep = 0;
     let vp = 0, targetVp = 0, animating = false;
     let isSnapping = false;
     let lastGestureTime = 0;
@@ -864,7 +844,6 @@ function setupHeroSequence(){
     }
 
     function updateTouchAction(){
-      // В hero-регионе управляем скроллом сами; за пределами — разрешаем нативный
       scene.style.touchAction = (currentStep >= 3) ? 'pan-y' : 'none';
     }
 
@@ -904,11 +883,11 @@ function setupHeroSequence(){
 
     scene.addEventListener('touchmove', (e) => {
       if(hasSwiped) return;
-      if(gestureStepStart >= 3) return;  // за hero — нативный скролл
+      if(gestureStepStart >= 3) return;
       const dy = touchStartY - e.touches[0].clientY;
       const dx = Math.abs(touchStartX - e.touches[0].clientX);
-      if(dx > Math.abs(dy)) return;      // горизонтальный жест
-      if(Math.abs(dy) < 40) return;      // не дотянули
+      if(dx > Math.abs(dy)) return;
+      if(Math.abs(dy) < 40) return;
       hasSwiped = true;
       lastGestureTime = Date.now();
       if(dy > 0){
@@ -918,7 +897,6 @@ function setupHeroSequence(){
       }
     }, { passive: true });
 
-    // Синхронизация визуала при "нативном" скролле обратно из доп. секций
     addEventListener('scroll', () => {
       if(isSnapping) return;
       if(Date.now() - lastGestureTime < 600) return;
@@ -933,7 +911,6 @@ function setupHeroSequence(){
       }
     }, { passive: true });
 
-    // Начальное состояние (учитываем возможную позицию скролла после reload)
     const initP = rawP();
     if(initP > 0 && initP < 0.90){
       currentStep = initP < 0.30 ? 0 : initP < 0.60 ? 1 : 2;
